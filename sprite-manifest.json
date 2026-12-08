@@ -1,0 +1,4081 @@
+{
+  "schema_version": 3,
+  "map": {
+    "filename": "seven-cs-overworld(5).webp",
+    "width": 1672,
+    "height": 941,
+    "sha256": "8f526dcfc2e38941f110f125080c575188b95e4e9f56cf0fa0e0ea9a4c86828b"
+  },
+  "reference_map_code": {
+    "filename": "map(20261207-142019).html",
+    "sha256": "34b6e96f2799ae0865336fa9d03a2bc51f3687817a44553a440213918ce89690",
+    "raster_href": "Media/seven-cs-overworld.webp",
+    "viewBox": [
+      0,
+      0,
+      800,
+      450
+    ],
+    "preserveAspectRatio": "none"
+  },
+  "placement_in_svg": "Use the supplied svg rectangle and preserveAspectRatio none. Place above raster, below navigation and hotspots.",
+  "activation": "Play awakening once on the first return after encounter completion, then switch to living. Later returns mount living. With reduced motion use the registered static PNG. Host decides completion and reset behavior.",
+  "assets": [
+    {
+      "slug": "kidd-island",
+      "destination_identifier": 0,
+      "encounter_href": "landscape.html",
+      "hotspot_selector": ".stop[data-i=\"0\"]",
+      "activation_type": "awakening",
+      "production_completion_key": "kidd-debrief",
+      "asset": "Media/Sprites/Awakening/kidd-island.webp",
+      "frames": [
+        {
+          "filename": "Source-Frames/kidd-island/awakening/00.png",
+          "duration_ms": 102,
+          "size_bytes": 285
+        },
+        {
+          "filename": "Source-Frames/kidd-island/awakening/01.png",
+          "duration_ms": 103,
+          "size_bytes": 18344
+        },
+        {
+          "filename": "Source-Frames/kidd-island/awakening/02.png",
+          "duration_ms": 103,
+          "size_bytes": 28941
+        },
+        {
+          "filename": "Source-Frames/kidd-island/awakening/03.png",
+          "duration_ms": 102,
+          "size_bytes": 33110
+        },
+        {
+          "filename": "Source-Frames/kidd-island/awakening/04.png",
+          "duration_ms": 102,
+          "size_bytes": 35701
+        },
+        {
+          "filename": "Source-Frames/kidd-island/awakening/05.png",
+          "duration_ms": 103,
+          "size_bytes": 36836
+        },
+        {
+          "filename": "Source-Frames/kidd-island/awakening/06.png",
+          "duration_ms": 103,
+          "size_bytes": 37216
+        },
+        {
+          "filename": "Source-Frames/kidd-island/awakening/07.png",
+          "duration_ms": 102,
+          "size_bytes": 37053
+        },
+        {
+          "filename": "Source-Frames/kidd-island/awakening/08.png",
+          "duration_ms": 102,
+          "size_bytes": 36749
+        },
+        {
+          "filename": "Source-Frames/kidd-island/awakening/09.png",
+          "duration_ms": 103,
+          "size_bytes": 36711
+        },
+        {
+          "filename": "Source-Frames/kidd-island/awakening/10.png",
+          "duration_ms": 103,
+          "size_bytes": 36825
+        },
+        {
+          "filename": "Source-Frames/kidd-island/awakening/11.png",
+          "duration_ms": 102,
+          "size_bytes": 37154
+        },
+        {
+          "filename": "Source-Frames/kidd-island/awakening/12.png",
+          "duration_ms": 102,
+          "size_bytes": 37216
+        },
+        {
+          "filename": "Source-Frames/kidd-island/awakening/13.png",
+          "duration_ms": 103,
+          "size_bytes": 37016
+        },
+        {
+          "filename": "Source-Frames/kidd-island/awakening/14.png",
+          "duration_ms": 103,
+          "size_bytes": 37025
+        },
+        {
+          "filename": "Source-Frames/kidd-island/awakening/15.png",
+          "duration_ms": 102,
+          "size_bytes": 35735
+        },
+        {
+          "filename": "Source-Frames/kidd-island/awakening/16.png",
+          "duration_ms": 102,
+          "size_bytes": 34725
+        },
+        {
+          "filename": "Source-Frames/kidd-island/awakening/17.png",
+          "duration_ms": 103,
+          "size_bytes": 33817
+        },
+        {
+          "filename": "Source-Frames/kidd-island/awakening/18.png",
+          "duration_ms": 103,
+          "size_bytes": 32691
+        },
+        {
+          "filename": "Source-Frames/kidd-island/awakening/19.png",
+          "duration_ms": 102,
+          "size_bytes": 31566
+        },
+        {
+          "filename": "Source-Frames/kidd-island/awakening/20.png",
+          "duration_ms": 102,
+          "size_bytes": 30660
+        },
+        {
+          "filename": "Source-Frames/kidd-island/awakening/21.png",
+          "duration_ms": 103,
+          "size_bytes": 30987
+        },
+        {
+          "filename": "Source-Frames/kidd-island/awakening/22.png",
+          "duration_ms": 103,
+          "size_bytes": 30985
+        },
+        {
+          "filename": "Source-Frames/kidd-island/awakening/23.png",
+          "duration_ms": 102,
+          "size_bytes": 30643
+        },
+        {
+          "filename": "Source-Frames/kidd-island/awakening/24.png",
+          "duration_ms": 102,
+          "size_bytes": 30732
+        },
+        {
+          "filename": "Source-Frames/kidd-island/awakening/25.png",
+          "duration_ms": 103,
+          "size_bytes": 30771
+        },
+        {
+          "filename": "Source-Frames/kidd-island/awakening/26.png",
+          "duration_ms": 103,
+          "size_bytes": 30685
+        },
+        {
+          "filename": "Source-Frames/kidd-island/awakening/27.png",
+          "duration_ms": 102,
+          "size_bytes": 30601
+        },
+        {
+          "filename": "Source-Frames/kidd-island/awakening/28.png",
+          "duration_ms": 102,
+          "size_bytes": 30511
+        },
+        {
+          "filename": "Source-Frames/kidd-island/awakening/29.png",
+          "duration_ms": 103,
+          "size_bytes": 30786
+        },
+        {
+          "filename": "Source-Frames/kidd-island/awakening/30.png",
+          "duration_ms": 103,
+          "size_bytes": 30821
+        },
+        {
+          "filename": "Source-Frames/kidd-island/awakening/31.png",
+          "duration_ms": 102,
+          "size_bytes": 30879
+        },
+        {
+          "filename": "Source-Frames/kidd-island/awakening/32.png",
+          "duration_ms": 102,
+          "size_bytes": 30921
+        },
+        {
+          "filename": "Source-Frames/kidd-island/awakening/33.png",
+          "duration_ms": 103,
+          "size_bytes": 31023
+        },
+        {
+          "filename": "Source-Frames/kidd-island/awakening/34.png",
+          "duration_ms": 103,
+          "size_bytes": 30949
+        },
+        {
+          "filename": "Source-Frames/kidd-island/awakening/35.png",
+          "duration_ms": 102,
+          "size_bytes": 31019
+        },
+        {
+          "filename": "Source-Frames/kidd-island/awakening/36.png",
+          "duration_ms": 102,
+          "size_bytes": 31533
+        },
+        {
+          "filename": "Source-Frames/kidd-island/awakening/37.png",
+          "duration_ms": 103,
+          "size_bytes": 32174
+        },
+        {
+          "filename": "Source-Frames/kidd-island/awakening/38.png",
+          "duration_ms": 103,
+          "size_bytes": 33218
+        },
+        {
+          "filename": "Source-Frames/kidd-island/awakening/39.png",
+          "duration_ms": 102,
+          "size_bytes": 34548
+        }
+      ],
+      "map_width": 1672,
+      "map_height": 941,
+      "map_sha256": "8f526dcfc2e38941f110f125080c575188b95e4e9f56cf0fa0e0ea9a4c86828b",
+      "x": 106,
+      "y": 310,
+      "width": 240,
+      "height": 220,
+      "percent": {
+        "left": 6.339712918660287,
+        "top": 32.94367693942614,
+        "width": 14.354066985645932,
+        "height": 23.379383634431456
+      },
+      "svg": {
+        "x": 50.717703349282296,
+        "y": 148.24654622741764,
+        "width": 114.83253588516746,
+        "height": 105.20722635494155
+      },
+      "duration_ms": 4100,
+      "frame_count": 40,
+      "frame_durations_ms": [
+        102,
+        103,
+        103,
+        102,
+        102,
+        103,
+        103,
+        102,
+        102,
+        103,
+        103,
+        102,
+        102,
+        103,
+        103,
+        102,
+        102,
+        103,
+        103,
+        102,
+        102,
+        103,
+        103,
+        102,
+        102,
+        103,
+        103,
+        102,
+        102,
+        103,
+        103,
+        102,
+        102,
+        103,
+        103,
+        102,
+        102,
+        103,
+        103,
+        102
+      ],
+      "loop": "once",
+      "stacking_order": 20,
+      "pointer_events": "none",
+      "background_replacement": "Embedded in the moving frame pixels where needed. No separate patch.",
+      "transition": "Final awakening PNG equals first living PNG at identical registration.",
+      "reduced_motion_frame": "Media/Sprites/Reduced-Motion/kidd-island.png",
+      "reduced_motion_bytes": 35933,
+      "file_size_bytes": 888644,
+      "png_total_bytes": 1279162
+    },
+    {
+      "slug": "kidd-island",
+      "destination_identifier": 0,
+      "encounter_href": "landscape.html",
+      "hotspot_selector": ".stop[data-i=\"0\"]",
+      "activation_type": "living",
+      "production_completion_key": "kidd-debrief",
+      "asset": "Media/Sprites/Living/kidd-island.webp",
+      "frames": [
+        {
+          "filename": "Source-Frames/kidd-island/living/00.png",
+          "duration_ms": 166,
+          "size_bytes": 34548
+        },
+        {
+          "filename": "Source-Frames/kidd-island/living/01.png",
+          "duration_ms": 166,
+          "size_bytes": 35213
+        },
+        {
+          "filename": "Source-Frames/kidd-island/living/02.png",
+          "duration_ms": 167,
+          "size_bytes": 35615
+        },
+        {
+          "filename": "Source-Frames/kidd-island/living/03.png",
+          "duration_ms": 166,
+          "size_bytes": 35553
+        },
+        {
+          "filename": "Source-Frames/kidd-island/living/04.png",
+          "duration_ms": 166,
+          "size_bytes": 35724
+        },
+        {
+          "filename": "Source-Frames/kidd-island/living/05.png",
+          "duration_ms": 167,
+          "size_bytes": 35933
+        },
+        {
+          "filename": "Source-Frames/kidd-island/living/06.png",
+          "duration_ms": 166,
+          "size_bytes": 35960
+        },
+        {
+          "filename": "Source-Frames/kidd-island/living/07.png",
+          "duration_ms": 166,
+          "size_bytes": 35986
+        },
+        {
+          "filename": "Source-Frames/kidd-island/living/08.png",
+          "duration_ms": 166,
+          "size_bytes": 36258
+        },
+        {
+          "filename": "Source-Frames/kidd-island/living/09.png",
+          "duration_ms": 166,
+          "size_bytes": 36126
+        },
+        {
+          "filename": "Source-Frames/kidd-island/living/10.png",
+          "duration_ms": 167,
+          "size_bytes": 35985
+        },
+        {
+          "filename": "Source-Frames/kidd-island/living/11.png",
+          "duration_ms": 166,
+          "size_bytes": 35825
+        },
+        {
+          "filename": "Source-Frames/kidd-island/living/12.png",
+          "duration_ms": 166,
+          "size_bytes": 36044
+        },
+        {
+          "filename": "Source-Frames/kidd-island/living/13.png",
+          "duration_ms": 167,
+          "size_bytes": 36197
+        },
+        {
+          "filename": "Source-Frames/kidd-island/living/14.png",
+          "duration_ms": 166,
+          "size_bytes": 36094
+        },
+        {
+          "filename": "Source-Frames/kidd-island/living/15.png",
+          "duration_ms": 166,
+          "size_bytes": 36036
+        },
+        {
+          "filename": "Source-Frames/kidd-island/living/16.png",
+          "duration_ms": 166,
+          "size_bytes": 35684
+        },
+        {
+          "filename": "Source-Frames/kidd-island/living/17.png",
+          "duration_ms": 166,
+          "size_bytes": 35601
+        },
+        {
+          "filename": "Source-Frames/kidd-island/living/18.png",
+          "duration_ms": 167,
+          "size_bytes": 35737
+        },
+        {
+          "filename": "Source-Frames/kidd-island/living/19.png",
+          "duration_ms": 166,
+          "size_bytes": 35555
+        },
+        {
+          "filename": "Source-Frames/kidd-island/living/20.png",
+          "duration_ms": 166,
+          "size_bytes": 34548
+        },
+        {
+          "filename": "Source-Frames/kidd-island/living/21.png",
+          "duration_ms": 167,
+          "size_bytes": 33122
+        },
+        {
+          "filename": "Source-Frames/kidd-island/living/22.png",
+          "duration_ms": 166,
+          "size_bytes": 32165
+        },
+        {
+          "filename": "Source-Frames/kidd-island/living/23.png",
+          "duration_ms": 166,
+          "size_bytes": 31144
+        },
+        {
+          "filename": "Source-Frames/kidd-island/living/24.png",
+          "duration_ms": 166,
+          "size_bytes": 30473
+        },
+        {
+          "filename": "Source-Frames/kidd-island/living/25.png",
+          "duration_ms": 166,
+          "size_bytes": 29803
+        },
+        {
+          "filename": "Source-Frames/kidd-island/living/26.png",
+          "duration_ms": 167,
+          "size_bytes": 29288
+        },
+        {
+          "filename": "Source-Frames/kidd-island/living/27.png",
+          "duration_ms": 166,
+          "size_bytes": 28970
+        },
+        {
+          "filename": "Source-Frames/kidd-island/living/28.png",
+          "duration_ms": 166,
+          "size_bytes": 29394
+        },
+        {
+          "filename": "Source-Frames/kidd-island/living/29.png",
+          "duration_ms": 167,
+          "size_bytes": 29417
+        },
+        {
+          "filename": "Source-Frames/kidd-island/living/30.png",
+          "duration_ms": 166,
+          "size_bytes": 29439
+        },
+        {
+          "filename": "Source-Frames/kidd-island/living/31.png",
+          "duration_ms": 166,
+          "size_bytes": 29176
+        },
+        {
+          "filename": "Source-Frames/kidd-island/living/32.png",
+          "duration_ms": 166,
+          "size_bytes": 29362
+        },
+        {
+          "filename": "Source-Frames/kidd-island/living/33.png",
+          "duration_ms": 166,
+          "size_bytes": 29340
+        },
+        {
+          "filename": "Source-Frames/kidd-island/living/34.png",
+          "duration_ms": 167,
+          "size_bytes": 29623
+        },
+        {
+          "filename": "Source-Frames/kidd-island/living/35.png",
+          "duration_ms": 166,
+          "size_bytes": 29971
+        },
+        {
+          "filename": "Source-Frames/kidd-island/living/36.png",
+          "duration_ms": 166,
+          "size_bytes": 30464
+        },
+        {
+          "filename": "Source-Frames/kidd-island/living/37.png",
+          "duration_ms": 167,
+          "size_bytes": 31202
+        },
+        {
+          "filename": "Source-Frames/kidd-island/living/38.png",
+          "duration_ms": 166,
+          "size_bytes": 32297
+        },
+        {
+          "filename": "Source-Frames/kidd-island/living/39.png",
+          "duration_ms": 166,
+          "size_bytes": 33455
+        }
+      ],
+      "map_width": 1672,
+      "map_height": 941,
+      "map_sha256": "8f526dcfc2e38941f110f125080c575188b95e4e9f56cf0fa0e0ea9a4c86828b",
+      "x": 106,
+      "y": 310,
+      "width": 240,
+      "height": 220,
+      "percent": {
+        "left": 6.339712918660287,
+        "top": 32.94367693942614,
+        "width": 14.354066985645932,
+        "height": 23.379383634431456
+      },
+      "svg": {
+        "x": 50.717703349282296,
+        "y": 148.24654622741764,
+        "width": 114.83253588516746,
+        "height": 105.20722635494155
+      },
+      "duration_ms": 6650,
+      "frame_count": 40,
+      "frame_durations_ms": [
+        166,
+        166,
+        167,
+        166,
+        166,
+        167,
+        166,
+        166,
+        166,
+        166,
+        167,
+        166,
+        166,
+        167,
+        166,
+        166,
+        166,
+        166,
+        167,
+        166,
+        166,
+        167,
+        166,
+        166,
+        166,
+        166,
+        167,
+        166,
+        166,
+        167,
+        166,
+        166,
+        166,
+        166,
+        167,
+        166,
+        166,
+        167,
+        166,
+        166
+      ],
+      "loop": "infinite",
+      "stacking_order": 20,
+      "pointer_events": "none",
+      "background_replacement": "Embedded in the moving frame pixels where needed. No separate patch.",
+      "transition": "Begin at frame 00 after awakening. On later returns use living directly.",
+      "reduced_motion_frame": "Media/Sprites/Reduced-Motion/kidd-island.png",
+      "reduced_motion_bytes": 35933,
+      "file_size_bytes": 902908,
+      "png_total_bytes": 1328327
+    },
+    {
+      "slug": "navigators-point",
+      "destination_identifier": 1,
+      "encounter_href": "compass.html",
+      "hotspot_selector": ".stop[data-i=\"1\"]",
+      "activation_type": "awakening",
+      "production_completion_key": "7c-turing-compass-complete",
+      "asset": "Media/Sprites/Awakening/navigators-point.webp",
+      "frames": [
+        {
+          "filename": "Source-Frames/navigators-point/awakening/00.png",
+          "duration_ms": 108,
+          "size_bytes": 128
+        },
+        {
+          "filename": "Source-Frames/navigators-point/awakening/01.png",
+          "duration_ms": 107,
+          "size_bytes": 15729
+        },
+        {
+          "filename": "Source-Frames/navigators-point/awakening/02.png",
+          "duration_ms": 107,
+          "size_bytes": 22757
+        },
+        {
+          "filename": "Source-Frames/navigators-point/awakening/03.png",
+          "duration_ms": 108,
+          "size_bytes": 24480
+        },
+        {
+          "filename": "Source-Frames/navigators-point/awakening/04.png",
+          "duration_ms": 108,
+          "size_bytes": 24908
+        },
+        {
+          "filename": "Source-Frames/navigators-point/awakening/05.png",
+          "duration_ms": 107,
+          "size_bytes": 25546
+        },
+        {
+          "filename": "Source-Frames/navigators-point/awakening/06.png",
+          "duration_ms": 107,
+          "size_bytes": 25771
+        },
+        {
+          "filename": "Source-Frames/navigators-point/awakening/07.png",
+          "duration_ms": 108,
+          "size_bytes": 25756
+        },
+        {
+          "filename": "Source-Frames/navigators-point/awakening/08.png",
+          "duration_ms": 108,
+          "size_bytes": 25699
+        },
+        {
+          "filename": "Source-Frames/navigators-point/awakening/09.png",
+          "duration_ms": 107,
+          "size_bytes": 25755
+        },
+        {
+          "filename": "Source-Frames/navigators-point/awakening/10.png",
+          "duration_ms": 107,
+          "size_bytes": 25805
+        },
+        {
+          "filename": "Source-Frames/navigators-point/awakening/11.png",
+          "duration_ms": 108,
+          "size_bytes": 25767
+        },
+        {
+          "filename": "Source-Frames/navigators-point/awakening/12.png",
+          "duration_ms": 108,
+          "size_bytes": 25946
+        },
+        {
+          "filename": "Source-Frames/navigators-point/awakening/13.png",
+          "duration_ms": 107,
+          "size_bytes": 26034
+        },
+        {
+          "filename": "Source-Frames/navigators-point/awakening/14.png",
+          "duration_ms": 107,
+          "size_bytes": 25954
+        },
+        {
+          "filename": "Source-Frames/navigators-point/awakening/15.png",
+          "duration_ms": 108,
+          "size_bytes": 25882
+        },
+        {
+          "filename": "Source-Frames/navigators-point/awakening/16.png",
+          "duration_ms": 108,
+          "size_bytes": 25747
+        },
+        {
+          "filename": "Source-Frames/navigators-point/awakening/17.png",
+          "duration_ms": 107,
+          "size_bytes": 25796
+        },
+        {
+          "filename": "Source-Frames/navigators-point/awakening/18.png",
+          "duration_ms": 107,
+          "size_bytes": 25810
+        },
+        {
+          "filename": "Source-Frames/navigators-point/awakening/19.png",
+          "duration_ms": 108,
+          "size_bytes": 25834
+        },
+        {
+          "filename": "Source-Frames/navigators-point/awakening/20.png",
+          "duration_ms": 108,
+          "size_bytes": 25781
+        },
+        {
+          "filename": "Source-Frames/navigators-point/awakening/21.png",
+          "duration_ms": 107,
+          "size_bytes": 25647
+        },
+        {
+          "filename": "Source-Frames/navigators-point/awakening/22.png",
+          "duration_ms": 107,
+          "size_bytes": 25690
+        },
+        {
+          "filename": "Source-Frames/navigators-point/awakening/23.png",
+          "duration_ms": 108,
+          "size_bytes": 25858
+        },
+        {
+          "filename": "Source-Frames/navigators-point/awakening/24.png",
+          "duration_ms": 108,
+          "size_bytes": 25885
+        },
+        {
+          "filename": "Source-Frames/navigators-point/awakening/25.png",
+          "duration_ms": 107,
+          "size_bytes": 25853
+        },
+        {
+          "filename": "Source-Frames/navigators-point/awakening/26.png",
+          "duration_ms": 107,
+          "size_bytes": 25869
+        },
+        {
+          "filename": "Source-Frames/navigators-point/awakening/27.png",
+          "duration_ms": 108,
+          "size_bytes": 25926
+        },
+        {
+          "filename": "Source-Frames/navigators-point/awakening/28.png",
+          "duration_ms": 108,
+          "size_bytes": 25877
+        },
+        {
+          "filename": "Source-Frames/navigators-point/awakening/29.png",
+          "duration_ms": 107,
+          "size_bytes": 25825
+        },
+        {
+          "filename": "Source-Frames/navigators-point/awakening/30.png",
+          "duration_ms": 107,
+          "size_bytes": 25778
+        },
+        {
+          "filename": "Source-Frames/navigators-point/awakening/31.png",
+          "duration_ms": 108,
+          "size_bytes": 25727
+        },
+        {
+          "filename": "Source-Frames/navigators-point/awakening/32.png",
+          "duration_ms": 108,
+          "size_bytes": 25760
+        },
+        {
+          "filename": "Source-Frames/navigators-point/awakening/33.png",
+          "duration_ms": 107,
+          "size_bytes": 25735
+        },
+        {
+          "filename": "Source-Frames/navigators-point/awakening/34.png",
+          "duration_ms": 107,
+          "size_bytes": 25577
+        },
+        {
+          "filename": "Source-Frames/navigators-point/awakening/35.png",
+          "duration_ms": 108,
+          "size_bytes": 25531
+        },
+        {
+          "filename": "Source-Frames/navigators-point/awakening/36.png",
+          "duration_ms": 108,
+          "size_bytes": 25378
+        },
+        {
+          "filename": "Source-Frames/navigators-point/awakening/37.png",
+          "duration_ms": 107,
+          "size_bytes": 25352
+        },
+        {
+          "filename": "Source-Frames/navigators-point/awakening/38.png",
+          "duration_ms": 107,
+          "size_bytes": 25240
+        },
+        {
+          "filename": "Source-Frames/navigators-point/awakening/39.png",
+          "duration_ms": 108,
+          "size_bytes": 25214
+        }
+      ],
+      "map_width": 1672,
+      "map_height": 941,
+      "map_sha256": "8f526dcfc2e38941f110f125080c575188b95e4e9f56cf0fa0e0ea9a4c86828b",
+      "x": 299,
+      "y": 203,
+      "width": 137,
+      "height": 91,
+      "percent": {
+        "left": 17.882775119617225,
+        "top": 21.572794899043572,
+        "width": 8.19377990430622,
+        "height": 9.670563230605739
+      },
+      "svg": {
+        "x": 143.0622009569378,
+        "y": 97.07757704569607,
+        "width": 65.55023923444976,
+        "height": 43.51753453772582
+      },
+      "duration_ms": 4300,
+      "frame_count": 40,
+      "frame_durations_ms": [
+        108,
+        107,
+        107,
+        108,
+        108,
+        107,
+        107,
+        108,
+        108,
+        107,
+        107,
+        108,
+        108,
+        107,
+        107,
+        108,
+        108,
+        107,
+        107,
+        108,
+        108,
+        107,
+        107,
+        108,
+        108,
+        107,
+        107,
+        108,
+        108,
+        107,
+        107,
+        108,
+        108,
+        107,
+        107,
+        108,
+        108,
+        107,
+        107,
+        108
+      ],
+      "loop": "once",
+      "stacking_order": 20,
+      "pointer_events": "none",
+      "background_replacement": "Embedded in the moving frame pixels where needed. No separate patch.",
+      "transition": "Final awakening PNG equals first living PNG at identical registration.",
+      "reduced_motion_frame": "Media/Sprites/Reduced-Motion/navigators-point.png",
+      "reduced_motion_bytes": 24977,
+      "file_size_bytes": 767538,
+      "png_total_bytes": 988607
+    },
+    {
+      "slug": "navigators-point",
+      "destination_identifier": 1,
+      "encounter_href": "compass.html",
+      "hotspot_selector": ".stop[data-i=\"1\"]",
+      "activation_type": "living",
+      "production_completion_key": "7c-turing-compass-complete",
+      "asset": "Media/Sprites/Living/navigators-point.webp",
+      "frames": [
+        {
+          "filename": "Source-Frames/navigators-point/living/00.png",
+          "duration_ms": 187,
+          "size_bytes": 25214
+        },
+        {
+          "filename": "Source-Frames/navigators-point/living/01.png",
+          "duration_ms": 187,
+          "size_bytes": 25140
+        },
+        {
+          "filename": "Source-Frames/navigators-point/living/02.png",
+          "duration_ms": 186,
+          "size_bytes": 24994
+        },
+        {
+          "filename": "Source-Frames/navigators-point/living/03.png",
+          "duration_ms": 187,
+          "size_bytes": 25016
+        },
+        {
+          "filename": "Source-Frames/navigators-point/living/04.png",
+          "duration_ms": 187,
+          "size_bytes": 25003
+        },
+        {
+          "filename": "Source-Frames/navigators-point/living/05.png",
+          "duration_ms": 186,
+          "size_bytes": 24977
+        },
+        {
+          "filename": "Source-Frames/navigators-point/living/06.png",
+          "duration_ms": 187,
+          "size_bytes": 25038
+        },
+        {
+          "filename": "Source-Frames/navigators-point/living/07.png",
+          "duration_ms": 187,
+          "size_bytes": 25116
+        },
+        {
+          "filename": "Source-Frames/navigators-point/living/08.png",
+          "duration_ms": 187,
+          "size_bytes": 25217
+        },
+        {
+          "filename": "Source-Frames/navigators-point/living/09.png",
+          "duration_ms": 187,
+          "size_bytes": 25235
+        },
+        {
+          "filename": "Source-Frames/navigators-point/living/10.png",
+          "duration_ms": 186,
+          "size_bytes": 25287
+        },
+        {
+          "filename": "Source-Frames/navigators-point/living/11.png",
+          "duration_ms": 187,
+          "size_bytes": 25335
+        },
+        {
+          "filename": "Source-Frames/navigators-point/living/12.png",
+          "duration_ms": 187,
+          "size_bytes": 25359
+        },
+        {
+          "filename": "Source-Frames/navigators-point/living/13.png",
+          "duration_ms": 186,
+          "size_bytes": 25334
+        },
+        {
+          "filename": "Source-Frames/navigators-point/living/14.png",
+          "duration_ms": 187,
+          "size_bytes": 25322
+        },
+        {
+          "filename": "Source-Frames/navigators-point/living/15.png",
+          "duration_ms": 187,
+          "size_bytes": 25327
+        },
+        {
+          "filename": "Source-Frames/navigators-point/living/16.png",
+          "duration_ms": 187,
+          "size_bytes": 25358
+        },
+        {
+          "filename": "Source-Frames/navigators-point/living/17.png",
+          "duration_ms": 187,
+          "size_bytes": 25364
+        },
+        {
+          "filename": "Source-Frames/navigators-point/living/18.png",
+          "duration_ms": 186,
+          "size_bytes": 25327
+        },
+        {
+          "filename": "Source-Frames/navigators-point/living/19.png",
+          "duration_ms": 187,
+          "size_bytes": 25318
+        },
+        {
+          "filename": "Source-Frames/navigators-point/living/20.png",
+          "duration_ms": 187,
+          "size_bytes": 25316
+        },
+        {
+          "filename": "Source-Frames/navigators-point/living/21.png",
+          "duration_ms": 186,
+          "size_bytes": 25231
+        },
+        {
+          "filename": "Source-Frames/navigators-point/living/22.png",
+          "duration_ms": 187,
+          "size_bytes": 25282
+        },
+        {
+          "filename": "Source-Frames/navigators-point/living/23.png",
+          "duration_ms": 187,
+          "size_bytes": 25451
+        },
+        {
+          "filename": "Source-Frames/navigators-point/living/24.png",
+          "duration_ms": 187,
+          "size_bytes": 25458
+        },
+        {
+          "filename": "Source-Frames/navigators-point/living/25.png",
+          "duration_ms": 187,
+          "size_bytes": 25458
+        },
+        {
+          "filename": "Source-Frames/navigators-point/living/26.png",
+          "duration_ms": 186,
+          "size_bytes": 25502
+        },
+        {
+          "filename": "Source-Frames/navigators-point/living/27.png",
+          "duration_ms": 187,
+          "size_bytes": 25596
+        },
+        {
+          "filename": "Source-Frames/navigators-point/living/28.png",
+          "duration_ms": 187,
+          "size_bytes": 25570
+        },
+        {
+          "filename": "Source-Frames/navigators-point/living/29.png",
+          "duration_ms": 186,
+          "size_bytes": 25581
+        },
+        {
+          "filename": "Source-Frames/navigators-point/living/30.png",
+          "duration_ms": 187,
+          "size_bytes": 25642
+        },
+        {
+          "filename": "Source-Frames/navigators-point/living/31.png",
+          "duration_ms": 187,
+          "size_bytes": 25646
+        },
+        {
+          "filename": "Source-Frames/navigators-point/living/32.png",
+          "duration_ms": 187,
+          "size_bytes": 25526
+        },
+        {
+          "filename": "Source-Frames/navigators-point/living/33.png",
+          "duration_ms": 187,
+          "size_bytes": 25473
+        },
+        {
+          "filename": "Source-Frames/navigators-point/living/34.png",
+          "duration_ms": 186,
+          "size_bytes": 25430
+        },
+        {
+          "filename": "Source-Frames/navigators-point/living/35.png",
+          "duration_ms": 187,
+          "size_bytes": 25389
+        },
+        {
+          "filename": "Source-Frames/navigators-point/living/36.png",
+          "duration_ms": 187,
+          "size_bytes": 25393
+        },
+        {
+          "filename": "Source-Frames/navigators-point/living/37.png",
+          "duration_ms": 186,
+          "size_bytes": 25314
+        },
+        {
+          "filename": "Source-Frames/navigators-point/living/38.png",
+          "duration_ms": 187,
+          "size_bytes": 25263
+        },
+        {
+          "filename": "Source-Frames/navigators-point/living/39.png",
+          "duration_ms": 187,
+          "size_bytes": 25222
+        }
+      ],
+      "map_width": 1672,
+      "map_height": 941,
+      "map_sha256": "8f526dcfc2e38941f110f125080c575188b95e4e9f56cf0fa0e0ea9a4c86828b",
+      "x": 299,
+      "y": 203,
+      "width": 137,
+      "height": 91,
+      "percent": {
+        "left": 17.882775119617225,
+        "top": 21.572794899043572,
+        "width": 8.19377990430622,
+        "height": 9.670563230605739
+      },
+      "svg": {
+        "x": 143.0622009569378,
+        "y": 97.07757704569607,
+        "width": 65.55023923444976,
+        "height": 43.51753453772582
+      },
+      "duration_ms": 7470,
+      "frame_count": 40,
+      "frame_durations_ms": [
+        187,
+        187,
+        186,
+        187,
+        187,
+        186,
+        187,
+        187,
+        187,
+        187,
+        186,
+        187,
+        187,
+        186,
+        187,
+        187,
+        187,
+        187,
+        186,
+        187,
+        187,
+        186,
+        187,
+        187,
+        187,
+        187,
+        186,
+        187,
+        187,
+        186,
+        187,
+        187,
+        187,
+        187,
+        186,
+        187,
+        187,
+        186,
+        187,
+        187
+      ],
+      "loop": "infinite",
+      "stacking_order": 20,
+      "pointer_events": "none",
+      "background_replacement": "Embedded in the moving frame pixels where needed. No separate patch.",
+      "transition": "Begin at frame 00 after awakening. On later returns use living directly.",
+      "reduced_motion_frame": "Media/Sprites/Reduced-Motion/navigators-point.png",
+      "reduced_motion_bytes": 24977,
+      "file_size_bytes": 765636,
+      "png_total_bytes": 1013024
+    },
+    {
+      "slug": "seven-isles",
+      "destination_identifier": 2,
+      "encounter_href": "seven-cs.html",
+      "hotspot_selector": ".stop[data-i=\"2\"]",
+      "activation_type": "awakening",
+      "production_completion_key": "7c-seven-isles-complete",
+      "asset": "Media/Sprites/Awakening/seven-isles.webp",
+      "frames": [
+        {
+          "filename": "Source-Frames/seven-isles/awakening/00.png",
+          "duration_ms": 118,
+          "size_bytes": 363
+        },
+        {
+          "filename": "Source-Frames/seven-isles/awakening/01.png",
+          "duration_ms": 117,
+          "size_bytes": 20933
+        },
+        {
+          "filename": "Source-Frames/seven-isles/awakening/02.png",
+          "duration_ms": 117,
+          "size_bytes": 39171
+        },
+        {
+          "filename": "Source-Frames/seven-isles/awakening/03.png",
+          "duration_ms": 118,
+          "size_bytes": 42966
+        },
+        {
+          "filename": "Source-Frames/seven-isles/awakening/04.png",
+          "duration_ms": 118,
+          "size_bytes": 46208
+        },
+        {
+          "filename": "Source-Frames/seven-isles/awakening/05.png",
+          "duration_ms": 117,
+          "size_bytes": 45026
+        },
+        {
+          "filename": "Source-Frames/seven-isles/awakening/06.png",
+          "duration_ms": 117,
+          "size_bytes": 42533
+        },
+        {
+          "filename": "Source-Frames/seven-isles/awakening/07.png",
+          "duration_ms": 118,
+          "size_bytes": 42560
+        },
+        {
+          "filename": "Source-Frames/seven-isles/awakening/08.png",
+          "duration_ms": 118,
+          "size_bytes": 45644
+        },
+        {
+          "filename": "Source-Frames/seven-isles/awakening/09.png",
+          "duration_ms": 117,
+          "size_bytes": 46163
+        },
+        {
+          "filename": "Source-Frames/seven-isles/awakening/10.png",
+          "duration_ms": 117,
+          "size_bytes": 46303
+        },
+        {
+          "filename": "Source-Frames/seven-isles/awakening/11.png",
+          "duration_ms": 118,
+          "size_bytes": 43838
+        },
+        {
+          "filename": "Source-Frames/seven-isles/awakening/12.png",
+          "duration_ms": 118,
+          "size_bytes": 40938
+        },
+        {
+          "filename": "Source-Frames/seven-isles/awakening/13.png",
+          "duration_ms": 117,
+          "size_bytes": 42594
+        },
+        {
+          "filename": "Source-Frames/seven-isles/awakening/14.png",
+          "duration_ms": 117,
+          "size_bytes": 43030
+        },
+        {
+          "filename": "Source-Frames/seven-isles/awakening/15.png",
+          "duration_ms": 118,
+          "size_bytes": 39295
+        },
+        {
+          "filename": "Source-Frames/seven-isles/awakening/16.png",
+          "duration_ms": 118,
+          "size_bytes": 36942
+        },
+        {
+          "filename": "Source-Frames/seven-isles/awakening/17.png",
+          "duration_ms": 117,
+          "size_bytes": 42868
+        },
+        {
+          "filename": "Source-Frames/seven-isles/awakening/18.png",
+          "duration_ms": 117,
+          "size_bytes": 43989
+        },
+        {
+          "filename": "Source-Frames/seven-isles/awakening/19.png",
+          "duration_ms": 118,
+          "size_bytes": 39640
+        },
+        {
+          "filename": "Source-Frames/seven-isles/awakening/20.png",
+          "duration_ms": 118,
+          "size_bytes": 40012
+        },
+        {
+          "filename": "Source-Frames/seven-isles/awakening/21.png",
+          "duration_ms": 117,
+          "size_bytes": 44318
+        },
+        {
+          "filename": "Source-Frames/seven-isles/awakening/22.png",
+          "duration_ms": 117,
+          "size_bytes": 45330
+        },
+        {
+          "filename": "Source-Frames/seven-isles/awakening/23.png",
+          "duration_ms": 118,
+          "size_bytes": 40746
+        },
+        {
+          "filename": "Source-Frames/seven-isles/awakening/24.png",
+          "duration_ms": 118,
+          "size_bytes": 40846
+        },
+        {
+          "filename": "Source-Frames/seven-isles/awakening/25.png",
+          "duration_ms": 117,
+          "size_bytes": 41383
+        },
+        {
+          "filename": "Source-Frames/seven-isles/awakening/26.png",
+          "duration_ms": 117,
+          "size_bytes": 41427
+        },
+        {
+          "filename": "Source-Frames/seven-isles/awakening/27.png",
+          "duration_ms": 118,
+          "size_bytes": 43492
+        },
+        {
+          "filename": "Source-Frames/seven-isles/awakening/28.png",
+          "duration_ms": 118,
+          "size_bytes": 44993
+        },
+        {
+          "filename": "Source-Frames/seven-isles/awakening/29.png",
+          "duration_ms": 117,
+          "size_bytes": 45802
+        },
+        {
+          "filename": "Source-Frames/seven-isles/awakening/30.png",
+          "duration_ms": 117,
+          "size_bytes": 46595
+        },
+        {
+          "filename": "Source-Frames/seven-isles/awakening/31.png",
+          "duration_ms": 118,
+          "size_bytes": 46926
+        },
+        {
+          "filename": "Source-Frames/seven-isles/awakening/32.png",
+          "duration_ms": 118,
+          "size_bytes": 46974
+        },
+        {
+          "filename": "Source-Frames/seven-isles/awakening/33.png",
+          "duration_ms": 117,
+          "size_bytes": 46618
+        },
+        {
+          "filename": "Source-Frames/seven-isles/awakening/34.png",
+          "duration_ms": 117,
+          "size_bytes": 45783
+        },
+        {
+          "filename": "Source-Frames/seven-isles/awakening/35.png",
+          "duration_ms": 118,
+          "size_bytes": 44637
+        },
+        {
+          "filename": "Source-Frames/seven-isles/awakening/36.png",
+          "duration_ms": 118,
+          "size_bytes": 45017
+        },
+        {
+          "filename": "Source-Frames/seven-isles/awakening/37.png",
+          "duration_ms": 117,
+          "size_bytes": 45275
+        },
+        {
+          "filename": "Source-Frames/seven-isles/awakening/38.png",
+          "duration_ms": 117,
+          "size_bytes": 48474
+        },
+        {
+          "filename": "Source-Frames/seven-isles/awakening/39.png",
+          "duration_ms": 118,
+          "size_bytes": 50429
+        }
+      ],
+      "map_width": 1672,
+      "map_height": 941,
+      "map_sha256": "8f526dcfc2e38941f110f125080c575188b95e4e9f56cf0fa0e0ea9a4c86828b",
+      "x": 447,
+      "y": 387,
+      "width": 341,
+      "height": 214,
+      "percent": {
+        "left": 26.73444976076555,
+        "top": 41.12646121147715,
+        "width": 20.394736842105264,
+        "height": 22.741764080765144
+      },
+      "svg": {
+        "x": 213.8755980861244,
+        "y": 185.0690754516472,
+        "width": 163.1578947368421,
+        "height": 102.33793836344314
+      },
+      "duration_ms": 4700,
+      "frame_count": 40,
+      "frame_durations_ms": [
+        118,
+        117,
+        117,
+        118,
+        118,
+        117,
+        117,
+        118,
+        118,
+        117,
+        117,
+        118,
+        118,
+        117,
+        117,
+        118,
+        118,
+        117,
+        117,
+        118,
+        118,
+        117,
+        117,
+        118,
+        118,
+        117,
+        117,
+        118,
+        118,
+        117,
+        117,
+        118,
+        118,
+        117,
+        117,
+        118,
+        118,
+        117,
+        117,
+        118
+      ],
+      "loop": "once",
+      "stacking_order": 20,
+      "pointer_events": "none",
+      "background_replacement": "Embedded in the moving frame pixels where needed. No separate patch.",
+      "transition": "Final awakening PNG equals first living PNG at identical registration.",
+      "reduced_motion_frame": "Media/Sprites/Reduced-Motion/seven-isles.png",
+      "reduced_motion_bytes": 48776,
+      "file_size_bytes": 1365636,
+      "png_total_bytes": 1686081
+    },
+    {
+      "slug": "seven-isles",
+      "destination_identifier": 2,
+      "encounter_href": "seven-cs.html",
+      "hotspot_selector": ".stop[data-i=\"2\"]",
+      "activation_type": "living",
+      "production_completion_key": "7c-seven-isles-complete",
+      "asset": "Media/Sprites/Living/seven-isles.webp",
+      "frames": [
+        {
+          "filename": "Source-Frames/seven-isles/living/00.png",
+          "duration_ms": 213,
+          "size_bytes": 50429
+        },
+        {
+          "filename": "Source-Frames/seven-isles/living/01.png",
+          "duration_ms": 213,
+          "size_bytes": 49727
+        },
+        {
+          "filename": "Source-Frames/seven-isles/living/02.png",
+          "duration_ms": 214,
+          "size_bytes": 47437
+        },
+        {
+          "filename": "Source-Frames/seven-isles/living/03.png",
+          "duration_ms": 213,
+          "size_bytes": 47044
+        },
+        {
+          "filename": "Source-Frames/seven-isles/living/04.png",
+          "duration_ms": 213,
+          "size_bytes": 46344
+        },
+        {
+          "filename": "Source-Frames/seven-isles/living/05.png",
+          "duration_ms": 214,
+          "size_bytes": 48776
+        },
+        {
+          "filename": "Source-Frames/seven-isles/living/06.png",
+          "duration_ms": 213,
+          "size_bytes": 47851
+        },
+        {
+          "filename": "Source-Frames/seven-isles/living/07.png",
+          "duration_ms": 213,
+          "size_bytes": 42794
+        },
+        {
+          "filename": "Source-Frames/seven-isles/living/08.png",
+          "duration_ms": 213,
+          "size_bytes": 41969
+        },
+        {
+          "filename": "Source-Frames/seven-isles/living/09.png",
+          "duration_ms": 213,
+          "size_bytes": 41385
+        },
+        {
+          "filename": "Source-Frames/seven-isles/living/10.png",
+          "duration_ms": 214,
+          "size_bytes": 42599
+        },
+        {
+          "filename": "Source-Frames/seven-isles/living/11.png",
+          "duration_ms": 213,
+          "size_bytes": 43542
+        },
+        {
+          "filename": "Source-Frames/seven-isles/living/12.png",
+          "duration_ms": 213,
+          "size_bytes": 42542
+        },
+        {
+          "filename": "Source-Frames/seven-isles/living/13.png",
+          "duration_ms": 214,
+          "size_bytes": 38296
+        },
+        {
+          "filename": "Source-Frames/seven-isles/living/14.png",
+          "duration_ms": 213,
+          "size_bytes": 38168
+        },
+        {
+          "filename": "Source-Frames/seven-isles/living/15.png",
+          "duration_ms": 213,
+          "size_bytes": 38134
+        },
+        {
+          "filename": "Source-Frames/seven-isles/living/16.png",
+          "duration_ms": 213,
+          "size_bytes": 39748
+        },
+        {
+          "filename": "Source-Frames/seven-isles/living/17.png",
+          "duration_ms": 213,
+          "size_bytes": 40427
+        },
+        {
+          "filename": "Source-Frames/seven-isles/living/18.png",
+          "duration_ms": 214,
+          "size_bytes": 39796
+        },
+        {
+          "filename": "Source-Frames/seven-isles/living/19.png",
+          "duration_ms": 213,
+          "size_bytes": 37330
+        },
+        {
+          "filename": "Source-Frames/seven-isles/living/20.png",
+          "duration_ms": 213,
+          "size_bytes": 37195
+        },
+        {
+          "filename": "Source-Frames/seven-isles/living/21.png",
+          "duration_ms": 214,
+          "size_bytes": 36724
+        },
+        {
+          "filename": "Source-Frames/seven-isles/living/22.png",
+          "duration_ms": 213,
+          "size_bytes": 40345
+        },
+        {
+          "filename": "Source-Frames/seven-isles/living/23.png",
+          "duration_ms": 213,
+          "size_bytes": 41990
+        },
+        {
+          "filename": "Source-Frames/seven-isles/living/24.png",
+          "duration_ms": 213,
+          "size_bytes": 40992
+        },
+        {
+          "filename": "Source-Frames/seven-isles/living/25.png",
+          "duration_ms": 213,
+          "size_bytes": 39511
+        },
+        {
+          "filename": "Source-Frames/seven-isles/living/26.png",
+          "duration_ms": 214,
+          "size_bytes": 39945
+        },
+        {
+          "filename": "Source-Frames/seven-isles/living/27.png",
+          "duration_ms": 213,
+          "size_bytes": 39995
+        },
+        {
+          "filename": "Source-Frames/seven-isles/living/28.png",
+          "duration_ms": 213,
+          "size_bytes": 44428
+        },
+        {
+          "filename": "Source-Frames/seven-isles/living/29.png",
+          "duration_ms": 214,
+          "size_bytes": 44279
+        },
+        {
+          "filename": "Source-Frames/seven-isles/living/30.png",
+          "duration_ms": 213,
+          "size_bytes": 41098
+        },
+        {
+          "filename": "Source-Frames/seven-isles/living/31.png",
+          "duration_ms": 213,
+          "size_bytes": 41158
+        },
+        {
+          "filename": "Source-Frames/seven-isles/living/32.png",
+          "duration_ms": 213,
+          "size_bytes": 40985
+        },
+        {
+          "filename": "Source-Frames/seven-isles/living/33.png",
+          "duration_ms": 213,
+          "size_bytes": 43068
+        },
+        {
+          "filename": "Source-Frames/seven-isles/living/34.png",
+          "duration_ms": 214,
+          "size_bytes": 46638
+        },
+        {
+          "filename": "Source-Frames/seven-isles/living/35.png",
+          "duration_ms": 213,
+          "size_bytes": 46948
+        },
+        {
+          "filename": "Source-Frames/seven-isles/living/36.png",
+          "duration_ms": 213,
+          "size_bytes": 44464
+        },
+        {
+          "filename": "Source-Frames/seven-isles/living/37.png",
+          "duration_ms": 214,
+          "size_bytes": 45030
+        },
+        {
+          "filename": "Source-Frames/seven-isles/living/38.png",
+          "duration_ms": 213,
+          "size_bytes": 45392
+        },
+        {
+          "filename": "Source-Frames/seven-isles/living/39.png",
+          "duration_ms": 213,
+          "size_bytes": 49146
+        }
+      ],
+      "map_width": 1672,
+      "map_height": 941,
+      "map_sha256": "8f526dcfc2e38941f110f125080c575188b95e4e9f56cf0fa0e0ea9a4c86828b",
+      "x": 447,
+      "y": 387,
+      "width": 341,
+      "height": 214,
+      "percent": {
+        "left": 26.73444976076555,
+        "top": 41.12646121147715,
+        "width": 20.394736842105264,
+        "height": 22.741764080765144
+      },
+      "svg": {
+        "x": 213.8755980861244,
+        "y": 185.0690754516472,
+        "width": 163.1578947368421,
+        "height": 102.33793836344314
+      },
+      "duration_ms": 8530,
+      "frame_count": 40,
+      "frame_durations_ms": [
+        213,
+        213,
+        214,
+        213,
+        213,
+        214,
+        213,
+        213,
+        213,
+        213,
+        214,
+        213,
+        213,
+        214,
+        213,
+        213,
+        213,
+        213,
+        214,
+        213,
+        213,
+        214,
+        213,
+        213,
+        213,
+        213,
+        214,
+        213,
+        213,
+        214,
+        213,
+        213,
+        213,
+        213,
+        214,
+        213,
+        213,
+        214,
+        213,
+        213
+      ],
+      "loop": "infinite",
+      "stacking_order": 20,
+      "pointer_events": "none",
+      "background_replacement": "Embedded in the moving frame pixels where needed. No separate patch.",
+      "transition": "Begin at frame 00 after awakening. On later returns use living directly.",
+      "reduced_motion_frame": "Media/Sprites/Reduced-Motion/seven-isles.png",
+      "reduced_motion_bytes": 48776,
+      "file_size_bytes": 1390500,
+      "png_total_bytes": 1713669
+    },
+    {
+      "slug": "buccaneer-bay",
+      "destination_identifier": 3,
+      "encounter_href": "piracy.html",
+      "hotspot_selector": ".stop[data-i=\"3\"]",
+      "activation_type": "awakening",
+      "production_completion_key": "7c-piracy-complete",
+      "asset": "Media/Sprites/Awakening/buccaneer-bay.webp",
+      "frames": [
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/00.png",
+          "duration_ms": 98,
+          "size_bytes": 298
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/01.png",
+          "duration_ms": 97,
+          "size_bytes": 41436
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/02.png",
+          "duration_ms": 97,
+          "size_bytes": 63016
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/03.png",
+          "duration_ms": 98,
+          "size_bytes": 67828
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/04.png",
+          "duration_ms": 98,
+          "size_bytes": 70677
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/05.png",
+          "duration_ms": 97,
+          "size_bytes": 72035
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/06.png",
+          "duration_ms": 97,
+          "size_bytes": 72664
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/07.png",
+          "duration_ms": 98,
+          "size_bytes": 72784
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/08.png",
+          "duration_ms": 98,
+          "size_bytes": 73163
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/09.png",
+          "duration_ms": 97,
+          "size_bytes": 72732
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/10.png",
+          "duration_ms": 97,
+          "size_bytes": 73072
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/11.png",
+          "duration_ms": 98,
+          "size_bytes": 72931
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/12.png",
+          "duration_ms": 98,
+          "size_bytes": 73180
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/13.png",
+          "duration_ms": 97,
+          "size_bytes": 73174
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/14.png",
+          "duration_ms": 97,
+          "size_bytes": 73356
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/15.png",
+          "duration_ms": 98,
+          "size_bytes": 73432
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/16.png",
+          "duration_ms": 98,
+          "size_bytes": 73130
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/17.png",
+          "duration_ms": 97,
+          "size_bytes": 73153
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/18.png",
+          "duration_ms": 97,
+          "size_bytes": 72885
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/19.png",
+          "duration_ms": 98,
+          "size_bytes": 72663
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/20.png",
+          "duration_ms": 98,
+          "size_bytes": 73177
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/21.png",
+          "duration_ms": 97,
+          "size_bytes": 72727
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/22.png",
+          "duration_ms": 97,
+          "size_bytes": 72789
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/23.png",
+          "duration_ms": 98,
+          "size_bytes": 72591
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/24.png",
+          "duration_ms": 98,
+          "size_bytes": 72951
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/25.png",
+          "duration_ms": 97,
+          "size_bytes": 72874
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/26.png",
+          "duration_ms": 97,
+          "size_bytes": 72878
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/27.png",
+          "duration_ms": 98,
+          "size_bytes": 72755
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/28.png",
+          "duration_ms": 98,
+          "size_bytes": 72699
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/29.png",
+          "duration_ms": 97,
+          "size_bytes": 72546
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/30.png",
+          "duration_ms": 97,
+          "size_bytes": 72417
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/31.png",
+          "duration_ms": 98,
+          "size_bytes": 72354
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/32.png",
+          "duration_ms": 98,
+          "size_bytes": 72062
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/33.png",
+          "duration_ms": 97,
+          "size_bytes": 71895
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/34.png",
+          "duration_ms": 97,
+          "size_bytes": 71647
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/35.png",
+          "duration_ms": 98,
+          "size_bytes": 71150
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/36.png",
+          "duration_ms": 98,
+          "size_bytes": 70802
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/37.png",
+          "duration_ms": 97,
+          "size_bytes": 70451
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/38.png",
+          "duration_ms": 97,
+          "size_bytes": 70504
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/awakening/39.png",
+          "duration_ms": 98,
+          "size_bytes": 70461
+        }
+      ],
+      "map_width": 1672,
+      "map_height": 941,
+      "map_sha256": "8f526dcfc2e38941f110f125080c575188b95e4e9f56cf0fa0e0ea9a4c86828b",
+      "x": 681,
+      "y": 102,
+      "width": 378,
+      "height": 149,
+      "percent": {
+        "left": 40.729665071770334,
+        "top": 10.839532412327312,
+        "width": 22.607655502392344,
+        "height": 15.834218916046758
+      },
+      "svg": {
+        "x": 325.8373205741627,
+        "y": 48.7778958554729,
+        "width": 180.86124401913875,
+        "height": 71.25398512221041
+      },
+      "duration_ms": 3900,
+      "frame_count": 40,
+      "frame_durations_ms": [
+        98,
+        97,
+        97,
+        98,
+        98,
+        97,
+        97,
+        98,
+        98,
+        97,
+        97,
+        98,
+        98,
+        97,
+        97,
+        98,
+        98,
+        97,
+        97,
+        98,
+        98,
+        97,
+        97,
+        98,
+        98,
+        97,
+        97,
+        98,
+        98,
+        97,
+        97,
+        98,
+        98,
+        97,
+        97,
+        98,
+        98,
+        97,
+        97,
+        98
+      ],
+      "loop": "once",
+      "stacking_order": 20,
+      "pointer_events": "none",
+      "background_replacement": "Embedded in the moving frame pixels where needed. No separate patch.",
+      "transition": "Final awakening PNG equals first living PNG at identical registration.",
+      "reduced_motion_frame": "Media/Sprites/Reduced-Motion/buccaneer-bay.png",
+      "reduced_motion_bytes": 71310,
+      "file_size_bytes": 1998216,
+      "png_total_bytes": 2779339
+    },
+    {
+      "slug": "buccaneer-bay",
+      "destination_identifier": 3,
+      "encounter_href": "piracy.html",
+      "hotspot_selector": ".stop[data-i=\"3\"]",
+      "activation_type": "living",
+      "production_completion_key": "7c-piracy-complete",
+      "asset": "Media/Sprites/Living/buccaneer-bay.webp",
+      "frames": [
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/00.png",
+          "duration_ms": 178,
+          "size_bytes": 70461
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/01.png",
+          "duration_ms": 178,
+          "size_bytes": 70462
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/02.png",
+          "duration_ms": 179,
+          "size_bytes": 70563
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/03.png",
+          "duration_ms": 178,
+          "size_bytes": 70595
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/04.png",
+          "duration_ms": 178,
+          "size_bytes": 70871
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/05.png",
+          "duration_ms": 179,
+          "size_bytes": 71310
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/06.png",
+          "duration_ms": 178,
+          "size_bytes": 71230
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/07.png",
+          "duration_ms": 178,
+          "size_bytes": 70957
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/08.png",
+          "duration_ms": 178,
+          "size_bytes": 70870
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/09.png",
+          "duration_ms": 178,
+          "size_bytes": 70574
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/10.png",
+          "duration_ms": 179,
+          "size_bytes": 70578
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/11.png",
+          "duration_ms": 178,
+          "size_bytes": 70523
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/12.png",
+          "duration_ms": 178,
+          "size_bytes": 70855
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/13.png",
+          "duration_ms": 179,
+          "size_bytes": 70983
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/14.png",
+          "duration_ms": 178,
+          "size_bytes": 71019
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/15.png",
+          "duration_ms": 178,
+          "size_bytes": 71175
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/16.png",
+          "duration_ms": 178,
+          "size_bytes": 71157
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/17.png",
+          "duration_ms": 178,
+          "size_bytes": 70874
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/18.png",
+          "duration_ms": 179,
+          "size_bytes": 70753
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/19.png",
+          "duration_ms": 178,
+          "size_bytes": 71220
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/20.png",
+          "duration_ms": 178,
+          "size_bytes": 71182
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/21.png",
+          "duration_ms": 179,
+          "size_bytes": 70837
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/22.png",
+          "duration_ms": 178,
+          "size_bytes": 70866
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/23.png",
+          "duration_ms": 178,
+          "size_bytes": 70587
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/24.png",
+          "duration_ms": 178,
+          "size_bytes": 70818
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/25.png",
+          "duration_ms": 178,
+          "size_bytes": 71045
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/26.png",
+          "duration_ms": 179,
+          "size_bytes": 70988
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/27.png",
+          "duration_ms": 178,
+          "size_bytes": 71019
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/28.png",
+          "duration_ms": 178,
+          "size_bytes": 70800
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/29.png",
+          "duration_ms": 179,
+          "size_bytes": 70263
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/30.png",
+          "duration_ms": 178,
+          "size_bytes": 70459
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/31.png",
+          "duration_ms": 178,
+          "size_bytes": 70714
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/32.png",
+          "duration_ms": 178,
+          "size_bytes": 71227
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/33.png",
+          "duration_ms": 178,
+          "size_bytes": 71154
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/34.png",
+          "duration_ms": 179,
+          "size_bytes": 71207
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/35.png",
+          "duration_ms": 178,
+          "size_bytes": 71231
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/36.png",
+          "duration_ms": 178,
+          "size_bytes": 70962
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/37.png",
+          "duration_ms": 179,
+          "size_bytes": 70454
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/38.png",
+          "duration_ms": 178,
+          "size_bytes": 70296
+        },
+        {
+          "filename": "Source-Frames/buccaneer-bay/living/39.png",
+          "duration_ms": 178,
+          "size_bytes": 70511
+        }
+      ],
+      "map_width": 1672,
+      "map_height": 941,
+      "map_sha256": "8f526dcfc2e38941f110f125080c575188b95e4e9f56cf0fa0e0ea9a4c86828b",
+      "x": 681,
+      "y": 102,
+      "width": 378,
+      "height": 149,
+      "percent": {
+        "left": 40.729665071770334,
+        "top": 10.839532412327312,
+        "width": 22.607655502392344,
+        "height": 15.834218916046758
+      },
+      "svg": {
+        "x": 325.8373205741627,
+        "y": 48.7778958554729,
+        "width": 180.86124401913875,
+        "height": 71.25398512221041
+      },
+      "duration_ms": 7130,
+      "frame_count": 40,
+      "frame_durations_ms": [
+        178,
+        178,
+        179,
+        178,
+        178,
+        179,
+        178,
+        178,
+        178,
+        178,
+        179,
+        178,
+        178,
+        179,
+        178,
+        178,
+        178,
+        178,
+        179,
+        178,
+        178,
+        179,
+        178,
+        178,
+        178,
+        178,
+        179,
+        178,
+        178,
+        179,
+        178,
+        178,
+        178,
+        178,
+        179,
+        178,
+        178,
+        179,
+        178,
+        178
+      ],
+      "loop": "infinite",
+      "stacking_order": 20,
+      "pointer_events": "none",
+      "background_replacement": "Embedded in the moving frame pixels where needed. No separate patch.",
+      "transition": "Begin at frame 00 after awakening. On later returns use living directly.",
+      "reduced_motion_frame": "Media/Sprites/Reduced-Motion/buccaneer-bay.png",
+      "reduced_motion_bytes": 71310,
+      "file_size_bytes": 2017520,
+      "png_total_bytes": 2833650
+    },
+    {
+      "slug": "generatia",
+      "destination_identifier": 4,
+      "encounter_href": "self-investment.html",
+      "hotspot_selector": ".stop[data-i=\"4\"]",
+      "activation_type": "awakening",
+      "production_completion_key": "7c-generatia-complete",
+      "asset": "Media/Sprites/Awakening/generatia.webp",
+      "frames": [
+        {
+          "filename": "Source-Frames/generatia/awakening/00.png",
+          "duration_ms": 112,
+          "size_bytes": 185
+        },
+        {
+          "filename": "Source-Frames/generatia/awakening/01.png",
+          "duration_ms": 113,
+          "size_bytes": 12789
+        },
+        {
+          "filename": "Source-Frames/generatia/awakening/02.png",
+          "duration_ms": 113,
+          "size_bytes": 23988
+        },
+        {
+          "filename": "Source-Frames/generatia/awakening/03.png",
+          "duration_ms": 112,
+          "size_bytes": 25248
+        },
+        {
+          "filename": "Source-Frames/generatia/awakening/04.png",
+          "duration_ms": 112,
+          "size_bytes": 25329
+        },
+        {
+          "filename": "Source-Frames/generatia/awakening/05.png",
+          "duration_ms": 113,
+          "size_bytes": 24871
+        },
+        {
+          "filename": "Source-Frames/generatia/awakening/06.png",
+          "duration_ms": 113,
+          "size_bytes": 24179
+        },
+        {
+          "filename": "Source-Frames/generatia/awakening/07.png",
+          "duration_ms": 112,
+          "size_bytes": 23869
+        },
+        {
+          "filename": "Source-Frames/generatia/awakening/08.png",
+          "duration_ms": 112,
+          "size_bytes": 23783
+        },
+        {
+          "filename": "Source-Frames/generatia/awakening/09.png",
+          "duration_ms": 113,
+          "size_bytes": 23882
+        },
+        {
+          "filename": "Source-Frames/generatia/awakening/10.png",
+          "duration_ms": 113,
+          "size_bytes": 24068
+        },
+        {
+          "filename": "Source-Frames/generatia/awakening/11.png",
+          "duration_ms": 112,
+          "size_bytes": 24279
+        },
+        {
+          "filename": "Source-Frames/generatia/awakening/12.png",
+          "duration_ms": 112,
+          "size_bytes": 24344
+        },
+        {
+          "filename": "Source-Frames/generatia/awakening/13.png",
+          "duration_ms": 113,
+          "size_bytes": 24378
+        },
+        {
+          "filename": "Source-Frames/generatia/awakening/14.png",
+          "duration_ms": 113,
+          "size_bytes": 24260
+        },
+        {
+          "filename": "Source-Frames/generatia/awakening/15.png",
+          "duration_ms": 112,
+          "size_bytes": 24081
+        },
+        {
+          "filename": "Source-Frames/generatia/awakening/16.png",
+          "duration_ms": 112,
+          "size_bytes": 23998
+        },
+        {
+          "filename": "Source-Frames/generatia/awakening/17.png",
+          "duration_ms": 113,
+          "size_bytes": 24066
+        },
+        {
+          "filename": "Source-Frames/generatia/awakening/18.png",
+          "duration_ms": 113,
+          "size_bytes": 24129
+        },
+        {
+          "filename": "Source-Frames/generatia/awakening/19.png",
+          "duration_ms": 112,
+          "size_bytes": 24064
+        },
+        {
+          "filename": "Source-Frames/generatia/awakening/20.png",
+          "duration_ms": 112,
+          "size_bytes": 24014
+        },
+        {
+          "filename": "Source-Frames/generatia/awakening/21.png",
+          "duration_ms": 113,
+          "size_bytes": 23788
+        },
+        {
+          "filename": "Source-Frames/generatia/awakening/22.png",
+          "duration_ms": 113,
+          "size_bytes": 23538
+        },
+        {
+          "filename": "Source-Frames/generatia/awakening/23.png",
+          "duration_ms": 112,
+          "size_bytes": 23785
+        },
+        {
+          "filename": "Source-Frames/generatia/awakening/24.png",
+          "duration_ms": 112,
+          "size_bytes": 24070
+        },
+        {
+          "filename": "Source-Frames/generatia/awakening/25.png",
+          "duration_ms": 113,
+          "size_bytes": 24289
+        },
+        {
+          "filename": "Source-Frames/generatia/awakening/26.png",
+          "duration_ms": 113,
+          "size_bytes": 24470
+        },
+        {
+          "filename": "Source-Frames/generatia/awakening/27.png",
+          "duration_ms": 112,
+          "size_bytes": 24568
+        },
+        {
+          "filename": "Source-Frames/generatia/awakening/28.png",
+          "duration_ms": 112,
+          "size_bytes": 24663
+        },
+        {
+          "filename": "Source-Frames/generatia/awakening/29.png",
+          "duration_ms": 113,
+          "size_bytes": 24744
+        },
+        {
+          "filename": "Source-Frames/generatia/awakening/30.png",
+          "duration_ms": 113,
+          "size_bytes": 24779
+        },
+        {
+          "filename": "Source-Frames/generatia/awakening/31.png",
+          "duration_ms": 112,
+          "size_bytes": 24804
+        },
+        {
+          "filename": "Source-Frames/generatia/awakening/32.png",
+          "duration_ms": 112,
+          "size_bytes": 24902
+        },
+        {
+          "filename": "Source-Frames/generatia/awakening/33.png",
+          "duration_ms": 113,
+          "size_bytes": 24942
+        },
+        {
+          "filename": "Source-Frames/generatia/awakening/34.png",
+          "duration_ms": 113,
+          "size_bytes": 24937
+        },
+        {
+          "filename": "Source-Frames/generatia/awakening/35.png",
+          "duration_ms": 112,
+          "size_bytes": 24920
+        },
+        {
+          "filename": "Source-Frames/generatia/awakening/36.png",
+          "duration_ms": 112,
+          "size_bytes": 24797
+        },
+        {
+          "filename": "Source-Frames/generatia/awakening/37.png",
+          "duration_ms": 113,
+          "size_bytes": 24475
+        },
+        {
+          "filename": "Source-Frames/generatia/awakening/38.png",
+          "duration_ms": 113,
+          "size_bytes": 24606
+        },
+        {
+          "filename": "Source-Frames/generatia/awakening/39.png",
+          "duration_ms": 112,
+          "size_bytes": 24924
+        }
+      ],
+      "map_width": 1672,
+      "map_height": 941,
+      "map_sha256": "8f526dcfc2e38941f110f125080c575188b95e4e9f56cf0fa0e0ea9a4c86828b",
+      "x": 962,
+      "y": 376,
+      "width": 185,
+      "height": 147,
+      "percent": {
+        "left": 57.535885167464116,
+        "top": 39.95749202975558,
+        "width": 11.064593301435407,
+        "height": 15.621679064824654
+      },
+      "svg": {
+        "x": 460.2870813397129,
+        "y": 179.8087141339001,
+        "width": 88.51674641148325,
+        "height": 70.29755579171095
+      },
+      "duration_ms": 4500,
+      "frame_count": 40,
+      "frame_durations_ms": [
+        112,
+        113,
+        113,
+        112,
+        112,
+        113,
+        113,
+        112,
+        112,
+        113,
+        113,
+        112,
+        112,
+        113,
+        113,
+        112,
+        112,
+        113,
+        113,
+        112,
+        112,
+        113,
+        113,
+        112,
+        112,
+        113,
+        113,
+        112,
+        112,
+        113,
+        113,
+        112,
+        112,
+        113,
+        113,
+        112,
+        112,
+        113,
+        113,
+        112
+      ],
+      "loop": "once",
+      "stacking_order": 20,
+      "pointer_events": "none",
+      "background_replacement": "Embedded in the moving frame pixels where needed. No separate patch.",
+      "transition": "Final awakening PNG equals first living PNG at identical registration.",
+      "reduced_motion_frame": "Media/Sprites/Reduced-Motion/generatia.png",
+      "reduced_motion_bytes": 24921,
+      "file_size_bytes": 739754,
+      "png_total_bytes": 939805
+    },
+    {
+      "slug": "generatia",
+      "destination_identifier": 4,
+      "encounter_href": "self-investment.html",
+      "hotspot_selector": ".stop[data-i=\"4\"]",
+      "activation_type": "living",
+      "production_completion_key": "7c-generatia-complete",
+      "asset": "Media/Sprites/Living/generatia.webp",
+      "frames": [
+        {
+          "filename": "Source-Frames/generatia/living/00.png",
+          "duration_ms": 197,
+          "size_bytes": 24924
+        },
+        {
+          "filename": "Source-Frames/generatia/living/01.png",
+          "duration_ms": 197,
+          "size_bytes": 24934
+        },
+        {
+          "filename": "Source-Frames/generatia/living/02.png",
+          "duration_ms": 198,
+          "size_bytes": 24668
+        },
+        {
+          "filename": "Source-Frames/generatia/living/03.png",
+          "duration_ms": 197,
+          "size_bytes": 24580
+        },
+        {
+          "filename": "Source-Frames/generatia/living/04.png",
+          "duration_ms": 197,
+          "size_bytes": 24677
+        },
+        {
+          "filename": "Source-Frames/generatia/living/05.png",
+          "duration_ms": 198,
+          "size_bytes": 24921
+        },
+        {
+          "filename": "Source-Frames/generatia/living/06.png",
+          "duration_ms": 197,
+          "size_bytes": 24906
+        },
+        {
+          "filename": "Source-Frames/generatia/living/07.png",
+          "duration_ms": 197,
+          "size_bytes": 24687
+        },
+        {
+          "filename": "Source-Frames/generatia/living/08.png",
+          "duration_ms": 197,
+          "size_bytes": 24307
+        },
+        {
+          "filename": "Source-Frames/generatia/living/09.png",
+          "duration_ms": 197,
+          "size_bytes": 24200
+        },
+        {
+          "filename": "Source-Frames/generatia/living/10.png",
+          "duration_ms": 198,
+          "size_bytes": 24386
+        },
+        {
+          "filename": "Source-Frames/generatia/living/11.png",
+          "duration_ms": 197,
+          "size_bytes": 24585
+        },
+        {
+          "filename": "Source-Frames/generatia/living/12.png",
+          "duration_ms": 197,
+          "size_bytes": 24760
+        },
+        {
+          "filename": "Source-Frames/generatia/living/13.png",
+          "duration_ms": 198,
+          "size_bytes": 24887
+        },
+        {
+          "filename": "Source-Frames/generatia/living/14.png",
+          "duration_ms": 197,
+          "size_bytes": 25006
+        },
+        {
+          "filename": "Source-Frames/generatia/living/15.png",
+          "duration_ms": 197,
+          "size_bytes": 25212
+        },
+        {
+          "filename": "Source-Frames/generatia/living/16.png",
+          "duration_ms": 197,
+          "size_bytes": 25251
+        },
+        {
+          "filename": "Source-Frames/generatia/living/17.png",
+          "duration_ms": 197,
+          "size_bytes": 25350
+        },
+        {
+          "filename": "Source-Frames/generatia/living/18.png",
+          "duration_ms": 198,
+          "size_bytes": 25441
+        },
+        {
+          "filename": "Source-Frames/generatia/living/19.png",
+          "duration_ms": 197,
+          "size_bytes": 25462
+        },
+        {
+          "filename": "Source-Frames/generatia/living/20.png",
+          "duration_ms": 197,
+          "size_bytes": 25437
+        },
+        {
+          "filename": "Source-Frames/generatia/living/21.png",
+          "duration_ms": 198,
+          "size_bytes": 25424
+        },
+        {
+          "filename": "Source-Frames/generatia/living/22.png",
+          "duration_ms": 197,
+          "size_bytes": 25372
+        },
+        {
+          "filename": "Source-Frames/generatia/living/23.png",
+          "duration_ms": 197,
+          "size_bytes": 25441
+        },
+        {
+          "filename": "Source-Frames/generatia/living/24.png",
+          "duration_ms": 197,
+          "size_bytes": 25388
+        },
+        {
+          "filename": "Source-Frames/generatia/living/25.png",
+          "duration_ms": 197,
+          "size_bytes": 25256
+        },
+        {
+          "filename": "Source-Frames/generatia/living/26.png",
+          "duration_ms": 198,
+          "size_bytes": 24986
+        },
+        {
+          "filename": "Source-Frames/generatia/living/27.png",
+          "duration_ms": 197,
+          "size_bytes": 24523
+        },
+        {
+          "filename": "Source-Frames/generatia/living/28.png",
+          "duration_ms": 197,
+          "size_bytes": 24306
+        },
+        {
+          "filename": "Source-Frames/generatia/living/29.png",
+          "duration_ms": 198,
+          "size_bytes": 24437
+        },
+        {
+          "filename": "Source-Frames/generatia/living/30.png",
+          "duration_ms": 197,
+          "size_bytes": 24399
+        },
+        {
+          "filename": "Source-Frames/generatia/living/31.png",
+          "duration_ms": 197,
+          "size_bytes": 24400
+        },
+        {
+          "filename": "Source-Frames/generatia/living/32.png",
+          "duration_ms": 197,
+          "size_bytes": 24045
+        },
+        {
+          "filename": "Source-Frames/generatia/living/33.png",
+          "duration_ms": 197,
+          "size_bytes": 24082
+        },
+        {
+          "filename": "Source-Frames/generatia/living/34.png",
+          "duration_ms": 198,
+          "size_bytes": 24619
+        },
+        {
+          "filename": "Source-Frames/generatia/living/35.png",
+          "duration_ms": 197,
+          "size_bytes": 24876
+        },
+        {
+          "filename": "Source-Frames/generatia/living/36.png",
+          "duration_ms": 197,
+          "size_bytes": 24769
+        },
+        {
+          "filename": "Source-Frames/generatia/living/37.png",
+          "duration_ms": 198,
+          "size_bytes": 24565
+        },
+        {
+          "filename": "Source-Frames/generatia/living/38.png",
+          "duration_ms": 197,
+          "size_bytes": 24492
+        },
+        {
+          "filename": "Source-Frames/generatia/living/39.png",
+          "duration_ms": 197,
+          "size_bytes": 24760
+        }
+      ],
+      "map_width": 1672,
+      "map_height": 941,
+      "map_sha256": "8f526dcfc2e38941f110f125080c575188b95e4e9f56cf0fa0e0ea9a4c86828b",
+      "x": 962,
+      "y": 376,
+      "width": 185,
+      "height": 147,
+      "percent": {
+        "left": 57.535885167464116,
+        "top": 39.95749202975558,
+        "width": 11.064593301435407,
+        "height": 15.621679064824654
+      },
+      "svg": {
+        "x": 460.2870813397129,
+        "y": 179.8087141339001,
+        "width": 88.51674641148325,
+        "height": 70.29755579171095
+      },
+      "duration_ms": 7890,
+      "frame_count": 40,
+      "frame_durations_ms": [
+        197,
+        197,
+        198,
+        197,
+        197,
+        198,
+        197,
+        197,
+        197,
+        197,
+        198,
+        197,
+        197,
+        198,
+        197,
+        197,
+        197,
+        197,
+        198,
+        197,
+        197,
+        198,
+        197,
+        197,
+        197,
+        197,
+        198,
+        197,
+        197,
+        198,
+        197,
+        197,
+        197,
+        197,
+        198,
+        197,
+        197,
+        198,
+        197,
+        197
+      ],
+      "loop": "infinite",
+      "stacking_order": 20,
+      "pointer_events": "none",
+      "background_replacement": "Embedded in the moving frame pixels where needed. No separate patch.",
+      "transition": "Begin at frame 00 after awakening. On later returns use living directly.",
+      "reduced_motion_frame": "Media/Sprites/Reduced-Motion/generatia.png",
+      "reduced_motion_bytes": 24921,
+      "file_size_bytes": 792054,
+      "png_total_bytes": 992721
+    },
+    {
+      "slug": "royal-harbor",
+      "destination_identifier": 5,
+      "encounter_href": "relationships.html",
+      "hotspot_selector": ".stop[data-i=\"5\"]",
+      "activation_type": "awakening",
+      "production_completion_key": "7c-royal-harbor-complete",
+      "asset": "Media/Sprites/Awakening/royal-harbor.webp",
+      "frames": [
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/00.png",
+          "duration_ms": 110,
+          "size_bytes": 326
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/01.png",
+          "duration_ms": 110,
+          "size_bytes": 35771
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/02.png",
+          "duration_ms": 110,
+          "size_bytes": 70632
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/03.png",
+          "duration_ms": 110,
+          "size_bytes": 77646
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/04.png",
+          "duration_ms": 110,
+          "size_bytes": 79487
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/05.png",
+          "duration_ms": 110,
+          "size_bytes": 80952
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/06.png",
+          "duration_ms": 110,
+          "size_bytes": 80211
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/07.png",
+          "duration_ms": 110,
+          "size_bytes": 79076
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/08.png",
+          "duration_ms": 110,
+          "size_bytes": 81294
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/09.png",
+          "duration_ms": 110,
+          "size_bytes": 81329
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/10.png",
+          "duration_ms": 110,
+          "size_bytes": 81464
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/11.png",
+          "duration_ms": 110,
+          "size_bytes": 81233
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/12.png",
+          "duration_ms": 110,
+          "size_bytes": 81258
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/13.png",
+          "duration_ms": 110,
+          "size_bytes": 81030
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/14.png",
+          "duration_ms": 110,
+          "size_bytes": 80168
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/15.png",
+          "duration_ms": 110,
+          "size_bytes": 44876
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/16.png",
+          "duration_ms": 110,
+          "size_bytes": 79922
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/17.png",
+          "duration_ms": 110,
+          "size_bytes": 80818
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/18.png",
+          "duration_ms": 110,
+          "size_bytes": 80692
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/19.png",
+          "duration_ms": 110,
+          "size_bytes": 80174
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/20.png",
+          "duration_ms": 110,
+          "size_bytes": 79882
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/21.png",
+          "duration_ms": 110,
+          "size_bytes": 78641
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/22.png",
+          "duration_ms": 110,
+          "size_bytes": 77690
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/23.png",
+          "duration_ms": 110,
+          "size_bytes": 80807
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/24.png",
+          "duration_ms": 110,
+          "size_bytes": 81160
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/25.png",
+          "duration_ms": 110,
+          "size_bytes": 81647
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/26.png",
+          "duration_ms": 110,
+          "size_bytes": 81832
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/27.png",
+          "duration_ms": 110,
+          "size_bytes": 81908
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/28.png",
+          "duration_ms": 110,
+          "size_bytes": 81983
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/29.png",
+          "duration_ms": 110,
+          "size_bytes": 81945
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/30.png",
+          "duration_ms": 110,
+          "size_bytes": 81895
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/31.png",
+          "duration_ms": 110,
+          "size_bytes": 81570
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/32.png",
+          "duration_ms": 110,
+          "size_bytes": 81570
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/33.png",
+          "duration_ms": 110,
+          "size_bytes": 81398
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/34.png",
+          "duration_ms": 110,
+          "size_bytes": 81164
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/35.png",
+          "duration_ms": 110,
+          "size_bytes": 81337
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/36.png",
+          "duration_ms": 110,
+          "size_bytes": 81090
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/37.png",
+          "duration_ms": 110,
+          "size_bytes": 80454
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/38.png",
+          "duration_ms": 110,
+          "size_bytes": 78645
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/awakening/39.png",
+          "duration_ms": 110,
+          "size_bytes": 45205
+        }
+      ],
+      "map_width": 1672,
+      "map_height": 941,
+      "map_sha256": "8f526dcfc2e38941f110f125080c575188b95e4e9f56cf0fa0e0ea9a4c86828b",
+      "x": 1083,
+      "y": 156,
+      "width": 322,
+      "height": 197,
+      "percent": {
+        "left": 64.77272727272727,
+        "top": 16.578108395324122,
+        "width": 19.258373205741627,
+        "height": 20.935175345377257
+      },
+      "svg": {
+        "x": 518.1818181818181,
+        "y": 74.60148777895856,
+        "width": 154.06698564593302,
+        "height": 94.20828905419766
+      },
+      "duration_ms": 4400,
+      "frame_count": 40,
+      "frame_durations_ms": [
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110
+      ],
+      "loop": "once",
+      "stacking_order": 20,
+      "pointer_events": "none",
+      "background_replacement": "Embedded in the moving frame pixels where needed. No separate patch.",
+      "transition": "Final awakening PNG equals first living PNG at identical registration.",
+      "reduced_motion_frame": "Media/Sprites/Reduced-Motion/royal-harbor.png",
+      "reduced_motion_bytes": 80944,
+      "file_size_bytes": 2328500,
+      "png_total_bytes": 3020182
+    },
+    {
+      "slug": "royal-harbor",
+      "destination_identifier": 5,
+      "encounter_href": "relationships.html",
+      "hotspot_selector": ".stop[data-i=\"5\"]",
+      "activation_type": "living",
+      "production_completion_key": "7c-royal-harbor-complete",
+      "asset": "Media/Sprites/Living/royal-harbor.webp",
+      "frames": [
+        {
+          "filename": "Source-Frames/royal-harbor/living/00.png",
+          "duration_ms": 232,
+          "size_bytes": 45205
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/living/01.png",
+          "duration_ms": 232,
+          "size_bytes": 77800
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/living/02.png",
+          "duration_ms": 231,
+          "size_bytes": 79910
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/living/03.png",
+          "duration_ms": 232,
+          "size_bytes": 80780
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/living/04.png",
+          "duration_ms": 232,
+          "size_bytes": 80926
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/living/05.png",
+          "duration_ms": 231,
+          "size_bytes": 80944
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/living/06.png",
+          "duration_ms": 232,
+          "size_bytes": 80768
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/living/07.png",
+          "duration_ms": 232,
+          "size_bytes": 80339
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/living/08.png",
+          "duration_ms": 232,
+          "size_bytes": 78029
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/living/09.png",
+          "duration_ms": 232,
+          "size_bytes": 67808
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/living/10.png",
+          "duration_ms": 231,
+          "size_bytes": 79083
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/living/11.png",
+          "duration_ms": 232,
+          "size_bytes": 80091
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/living/12.png",
+          "duration_ms": 232,
+          "size_bytes": 80323
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/living/13.png",
+          "duration_ms": 231,
+          "size_bytes": 80066
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/living/14.png",
+          "duration_ms": 232,
+          "size_bytes": 80080
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/living/15.png",
+          "duration_ms": 232,
+          "size_bytes": 80024
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/living/16.png",
+          "duration_ms": 232,
+          "size_bytes": 79907
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/living/17.png",
+          "duration_ms": 232,
+          "size_bytes": 79961
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/living/18.png",
+          "duration_ms": 231,
+          "size_bytes": 79304
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/living/19.png",
+          "duration_ms": 232,
+          "size_bytes": 77126
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/living/20.png",
+          "duration_ms": 232,
+          "size_bytes": 44414
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/living/21.png",
+          "duration_ms": 231,
+          "size_bytes": 77024
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/living/22.png",
+          "duration_ms": 232,
+          "size_bytes": 79198
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/living/23.png",
+          "duration_ms": 232,
+          "size_bytes": 79917
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/living/24.png",
+          "duration_ms": 232,
+          "size_bytes": 79800
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/living/25.png",
+          "duration_ms": 232,
+          "size_bytes": 79328
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/living/26.png",
+          "duration_ms": 231,
+          "size_bytes": 79070
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/living/27.png",
+          "duration_ms": 232,
+          "size_bytes": 78448
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/living/28.png",
+          "duration_ms": 232,
+          "size_bytes": 76093
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/living/29.png",
+          "duration_ms": 231,
+          "size_bytes": 66330
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/living/30.png",
+          "duration_ms": 232,
+          "size_bytes": 78105
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/living/31.png",
+          "duration_ms": 232,
+          "size_bytes": 79729
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/living/32.png",
+          "duration_ms": 232,
+          "size_bytes": 80528
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/living/33.png",
+          "duration_ms": 232,
+          "size_bytes": 80765
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/living/34.png",
+          "duration_ms": 231,
+          "size_bytes": 80889
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/living/35.png",
+          "duration_ms": 232,
+          "size_bytes": 80854
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/living/36.png",
+          "duration_ms": 232,
+          "size_bytes": 81008
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/living/37.png",
+          "duration_ms": 231,
+          "size_bytes": 80815
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/living/38.png",
+          "duration_ms": 232,
+          "size_bytes": 80127
+        },
+        {
+          "filename": "Source-Frames/royal-harbor/living/39.png",
+          "duration_ms": 232,
+          "size_bytes": 77906
+        }
+      ],
+      "map_width": 1672,
+      "map_height": 941,
+      "map_sha256": "8f526dcfc2e38941f110f125080c575188b95e4e9f56cf0fa0e0ea9a4c86828b",
+      "x": 1083,
+      "y": 156,
+      "width": 322,
+      "height": 197,
+      "percent": {
+        "left": 64.77272727272727,
+        "top": 16.578108395324122,
+        "width": 19.258373205741627,
+        "height": 20.935175345377257
+      },
+      "svg": {
+        "x": 518.1818181818181,
+        "y": 74.60148777895856,
+        "width": 154.06698564593302,
+        "height": 94.20828905419766
+      },
+      "duration_ms": 9270,
+      "frame_count": 40,
+      "frame_durations_ms": [
+        232,
+        232,
+        231,
+        232,
+        232,
+        231,
+        232,
+        232,
+        232,
+        232,
+        231,
+        232,
+        232,
+        231,
+        232,
+        232,
+        232,
+        232,
+        231,
+        232,
+        232,
+        231,
+        232,
+        232,
+        232,
+        232,
+        231,
+        232,
+        232,
+        231,
+        232,
+        232,
+        232,
+        232,
+        231,
+        232,
+        232,
+        231,
+        232,
+        232
+      ],
+      "loop": "infinite",
+      "stacking_order": 20,
+      "pointer_events": "none",
+      "background_replacement": "Embedded in the moving frame pixels where needed. No separate patch.",
+      "transition": "Begin at frame 00 after awakening. On later returns use living directly.",
+      "reduced_motion_frame": "Media/Sprites/Reduced-Motion/royal-harbor.png",
+      "reduced_motion_bytes": 80944,
+      "file_size_bytes": 2355300,
+      "png_total_bytes": 3088822
+    },
+    {
+      "slug": "far-shores",
+      "destination_identifier": 6,
+      "encounter_href": "horizon.html",
+      "hotspot_selector": ".stop[data-i=\"6\"]",
+      "activation_type": "awakening",
+      "production_completion_key": "7c-far-shores-complete",
+      "asset": "Media/Sprites/Awakening/far-shores.webp",
+      "frames": [
+        {
+          "filename": "Source-Frames/far-shores/awakening/00.png",
+          "duration_ms": 105,
+          "size_bytes": 165
+        },
+        {
+          "filename": "Source-Frames/far-shores/awakening/01.png",
+          "duration_ms": 105,
+          "size_bytes": 13204
+        },
+        {
+          "filename": "Source-Frames/far-shores/awakening/02.png",
+          "duration_ms": 105,
+          "size_bytes": 17103
+        },
+        {
+          "filename": "Source-Frames/far-shores/awakening/03.png",
+          "duration_ms": 105,
+          "size_bytes": 18014
+        },
+        {
+          "filename": "Source-Frames/far-shores/awakening/04.png",
+          "duration_ms": 105,
+          "size_bytes": 18366
+        },
+        {
+          "filename": "Source-Frames/far-shores/awakening/05.png",
+          "duration_ms": 105,
+          "size_bytes": 17454
+        },
+        {
+          "filename": "Source-Frames/far-shores/awakening/06.png",
+          "duration_ms": 105,
+          "size_bytes": 18649
+        },
+        {
+          "filename": "Source-Frames/far-shores/awakening/07.png",
+          "duration_ms": 105,
+          "size_bytes": 18799
+        },
+        {
+          "filename": "Source-Frames/far-shores/awakening/08.png",
+          "duration_ms": 105,
+          "size_bytes": 18995
+        },
+        {
+          "filename": "Source-Frames/far-shores/awakening/09.png",
+          "duration_ms": 105,
+          "size_bytes": 19004
+        },
+        {
+          "filename": "Source-Frames/far-shores/awakening/10.png",
+          "duration_ms": 105,
+          "size_bytes": 18841
+        },
+        {
+          "filename": "Source-Frames/far-shores/awakening/11.png",
+          "duration_ms": 105,
+          "size_bytes": 18747
+        },
+        {
+          "filename": "Source-Frames/far-shores/awakening/12.png",
+          "duration_ms": 105,
+          "size_bytes": 18620
+        },
+        {
+          "filename": "Source-Frames/far-shores/awakening/13.png",
+          "duration_ms": 105,
+          "size_bytes": 18508
+        },
+        {
+          "filename": "Source-Frames/far-shores/awakening/14.png",
+          "duration_ms": 105,
+          "size_bytes": 18111
+        },
+        {
+          "filename": "Source-Frames/far-shores/awakening/15.png",
+          "duration_ms": 105,
+          "size_bytes": 17930
+        },
+        {
+          "filename": "Source-Frames/far-shores/awakening/16.png",
+          "duration_ms": 105,
+          "size_bytes": 18163
+        },
+        {
+          "filename": "Source-Frames/far-shores/awakening/17.png",
+          "duration_ms": 105,
+          "size_bytes": 18090
+        },
+        {
+          "filename": "Source-Frames/far-shores/awakening/18.png",
+          "duration_ms": 105,
+          "size_bytes": 18436
+        },
+        {
+          "filename": "Source-Frames/far-shores/awakening/19.png",
+          "duration_ms": 105,
+          "size_bytes": 18781
+        },
+        {
+          "filename": "Source-Frames/far-shores/awakening/20.png",
+          "duration_ms": 105,
+          "size_bytes": 19136
+        },
+        {
+          "filename": "Source-Frames/far-shores/awakening/21.png",
+          "duration_ms": 105,
+          "size_bytes": 19222
+        },
+        {
+          "filename": "Source-Frames/far-shores/awakening/22.png",
+          "duration_ms": 105,
+          "size_bytes": 19449
+        },
+        {
+          "filename": "Source-Frames/far-shores/awakening/23.png",
+          "duration_ms": 105,
+          "size_bytes": 18950
+        },
+        {
+          "filename": "Source-Frames/far-shores/awakening/24.png",
+          "duration_ms": 105,
+          "size_bytes": 19386
+        },
+        {
+          "filename": "Source-Frames/far-shores/awakening/25.png",
+          "duration_ms": 105,
+          "size_bytes": 19929
+        },
+        {
+          "filename": "Source-Frames/far-shores/awakening/26.png",
+          "duration_ms": 105,
+          "size_bytes": 20019
+        },
+        {
+          "filename": "Source-Frames/far-shores/awakening/27.png",
+          "duration_ms": 105,
+          "size_bytes": 20335
+        },
+        {
+          "filename": "Source-Frames/far-shores/awakening/28.png",
+          "duration_ms": 105,
+          "size_bytes": 20575
+        },
+        {
+          "filename": "Source-Frames/far-shores/awakening/29.png",
+          "duration_ms": 105,
+          "size_bytes": 20508
+        },
+        {
+          "filename": "Source-Frames/far-shores/awakening/30.png",
+          "duration_ms": 105,
+          "size_bytes": 20603
+        },
+        {
+          "filename": "Source-Frames/far-shores/awakening/31.png",
+          "duration_ms": 105,
+          "size_bytes": 20721
+        },
+        {
+          "filename": "Source-Frames/far-shores/awakening/32.png",
+          "duration_ms": 105,
+          "size_bytes": 20709
+        },
+        {
+          "filename": "Source-Frames/far-shores/awakening/33.png",
+          "duration_ms": 105,
+          "size_bytes": 20625
+        },
+        {
+          "filename": "Source-Frames/far-shores/awakening/34.png",
+          "duration_ms": 105,
+          "size_bytes": 20506
+        },
+        {
+          "filename": "Source-Frames/far-shores/awakening/35.png",
+          "duration_ms": 105,
+          "size_bytes": 20512
+        },
+        {
+          "filename": "Source-Frames/far-shores/awakening/36.png",
+          "duration_ms": 105,
+          "size_bytes": 20490
+        },
+        {
+          "filename": "Source-Frames/far-shores/awakening/37.png",
+          "duration_ms": 105,
+          "size_bytes": 20256
+        },
+        {
+          "filename": "Source-Frames/far-shores/awakening/38.png",
+          "duration_ms": 105,
+          "size_bytes": 20154
+        },
+        {
+          "filename": "Source-Frames/far-shores/awakening/39.png",
+          "duration_ms": 105,
+          "size_bytes": 19852
+        }
+      ],
+      "map_width": 1672,
+      "map_height": 941,
+      "map_sha256": "8f526dcfc2e38941f110f125080c575188b95e4e9f56cf0fa0e0ea9a4c86828b",
+      "x": 1456,
+      "y": 322,
+      "width": 206,
+      "height": 107,
+      "percent": {
+        "left": 87.08133971291866,
+        "top": 34.218916046758764,
+        "width": 12.320574162679426,
+        "height": 11.370882040382572
+      },
+      "svg": {
+        "x": 696.6507177033493,
+        "y": 153.98512221041446,
+        "width": 98.56459330143541,
+        "height": 51.16896918172157
+      },
+      "duration_ms": 4200,
+      "frame_count": 40,
+      "frame_durations_ms": [
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105
+      ],
+      "loop": "once",
+      "stacking_order": 20,
+      "pointer_events": "none",
+      "background_replacement": "Embedded in the moving frame pixels where needed. No separate patch.",
+      "transition": "Final awakening PNG equals first living PNG at identical registration.",
+      "reduced_motion_frame": "Media/Sprites/Reduced-Motion/far-shores.png",
+      "reduced_motion_bytes": 18816,
+      "file_size_bytes": 566886,
+      "png_total_bytes": 745917
+    },
+    {
+      "slug": "far-shores",
+      "destination_identifier": 6,
+      "encounter_href": "horizon.html",
+      "hotspot_selector": ".stop[data-i=\"6\"]",
+      "activation_type": "living",
+      "production_completion_key": "7c-far-shores-complete",
+      "asset": "Media/Sprites/Living/far-shores.webp",
+      "frames": [
+        {
+          "filename": "Source-Frames/far-shores/living/00.png",
+          "duration_ms": 205,
+          "size_bytes": 19852
+        },
+        {
+          "filename": "Source-Frames/far-shores/living/01.png",
+          "duration_ms": 205,
+          "size_bytes": 19673
+        },
+        {
+          "filename": "Source-Frames/far-shores/living/02.png",
+          "duration_ms": 206,
+          "size_bytes": 19405
+        },
+        {
+          "filename": "Source-Frames/far-shores/living/03.png",
+          "duration_ms": 205,
+          "size_bytes": 19425
+        },
+        {
+          "filename": "Source-Frames/far-shores/living/04.png",
+          "duration_ms": 205,
+          "size_bytes": 19121
+        },
+        {
+          "filename": "Source-Frames/far-shores/living/05.png",
+          "duration_ms": 206,
+          "size_bytes": 18816
+        },
+        {
+          "filename": "Source-Frames/far-shores/living/06.png",
+          "duration_ms": 205,
+          "size_bytes": 18457
+        },
+        {
+          "filename": "Source-Frames/far-shores/living/07.png",
+          "duration_ms": 205,
+          "size_bytes": 17231
+        },
+        {
+          "filename": "Source-Frames/far-shores/living/08.png",
+          "duration_ms": 205,
+          "size_bytes": 18093
+        },
+        {
+          "filename": "Source-Frames/far-shores/living/09.png",
+          "duration_ms": 205,
+          "size_bytes": 18085
+        },
+        {
+          "filename": "Source-Frames/far-shores/living/10.png",
+          "duration_ms": 206,
+          "size_bytes": 18133
+        },
+        {
+          "filename": "Source-Frames/far-shores/living/11.png",
+          "duration_ms": 205,
+          "size_bytes": 18130
+        },
+        {
+          "filename": "Source-Frames/far-shores/living/12.png",
+          "duration_ms": 205,
+          "size_bytes": 18188
+        },
+        {
+          "filename": "Source-Frames/far-shores/living/13.png",
+          "duration_ms": 206,
+          "size_bytes": 18206
+        },
+        {
+          "filename": "Source-Frames/far-shores/living/14.png",
+          "duration_ms": 205,
+          "size_bytes": 18089
+        },
+        {
+          "filename": "Source-Frames/far-shores/living/15.png",
+          "duration_ms": 205,
+          "size_bytes": 18046
+        },
+        {
+          "filename": "Source-Frames/far-shores/living/16.png",
+          "duration_ms": 205,
+          "size_bytes": 18055
+        },
+        {
+          "filename": "Source-Frames/far-shores/living/17.png",
+          "duration_ms": 205,
+          "size_bytes": 18007
+        },
+        {
+          "filename": "Source-Frames/far-shores/living/18.png",
+          "duration_ms": 206,
+          "size_bytes": 17777
+        },
+        {
+          "filename": "Source-Frames/far-shores/living/19.png",
+          "duration_ms": 205,
+          "size_bytes": 17615
+        },
+        {
+          "filename": "Source-Frames/far-shores/living/20.png",
+          "duration_ms": 205,
+          "size_bytes": 17622
+        },
+        {
+          "filename": "Source-Frames/far-shores/living/21.png",
+          "duration_ms": 206,
+          "size_bytes": 17677
+        },
+        {
+          "filename": "Source-Frames/far-shores/living/22.png",
+          "duration_ms": 205,
+          "size_bytes": 17493
+        },
+        {
+          "filename": "Source-Frames/far-shores/living/23.png",
+          "duration_ms": 205,
+          "size_bytes": 17731
+        },
+        {
+          "filename": "Source-Frames/far-shores/living/24.png",
+          "duration_ms": 205,
+          "size_bytes": 17977
+        },
+        {
+          "filename": "Source-Frames/far-shores/living/25.png",
+          "duration_ms": 205,
+          "size_bytes": 18165
+        },
+        {
+          "filename": "Source-Frames/far-shores/living/26.png",
+          "duration_ms": 206,
+          "size_bytes": 18288
+        },
+        {
+          "filename": "Source-Frames/far-shores/living/27.png",
+          "duration_ms": 205,
+          "size_bytes": 17187
+        },
+        {
+          "filename": "Source-Frames/far-shores/living/28.png",
+          "duration_ms": 205,
+          "size_bytes": 18507
+        },
+        {
+          "filename": "Source-Frames/far-shores/living/29.png",
+          "duration_ms": 206,
+          "size_bytes": 18951
+        },
+        {
+          "filename": "Source-Frames/far-shores/living/30.png",
+          "duration_ms": 205,
+          "size_bytes": 19095
+        },
+        {
+          "filename": "Source-Frames/far-shores/living/31.png",
+          "duration_ms": 205,
+          "size_bytes": 19340
+        },
+        {
+          "filename": "Source-Frames/far-shores/living/32.png",
+          "duration_ms": 205,
+          "size_bytes": 19608
+        },
+        {
+          "filename": "Source-Frames/far-shores/living/33.png",
+          "duration_ms": 205,
+          "size_bytes": 19951
+        },
+        {
+          "filename": "Source-Frames/far-shores/living/34.png",
+          "duration_ms": 206,
+          "size_bytes": 20265
+        },
+        {
+          "filename": "Source-Frames/far-shores/living/35.png",
+          "duration_ms": 205,
+          "size_bytes": 20254
+        },
+        {
+          "filename": "Source-Frames/far-shores/living/36.png",
+          "duration_ms": 205,
+          "size_bytes": 20350
+        },
+        {
+          "filename": "Source-Frames/far-shores/living/37.png",
+          "duration_ms": 206,
+          "size_bytes": 20365
+        },
+        {
+          "filename": "Source-Frames/far-shores/living/38.png",
+          "duration_ms": 205,
+          "size_bytes": 20215
+        },
+        {
+          "filename": "Source-Frames/far-shores/living/39.png",
+          "duration_ms": 205,
+          "size_bytes": 20050
+        }
+      ],
+      "map_width": 1672,
+      "map_height": 941,
+      "map_sha256": "8f526dcfc2e38941f110f125080c575188b95e4e9f56cf0fa0e0ea9a4c86828b",
+      "x": 1456,
+      "y": 322,
+      "width": 206,
+      "height": 107,
+      "percent": {
+        "left": 87.08133971291866,
+        "top": 34.218916046758764,
+        "width": 12.320574162679426,
+        "height": 11.370882040382572
+      },
+      "svg": {
+        "x": 696.6507177033493,
+        "y": 153.98512221041446,
+        "width": 98.56459330143541,
+        "height": 51.16896918172157
+      },
+      "duration_ms": 8210,
+      "frame_count": 40,
+      "frame_durations_ms": [
+        205,
+        205,
+        206,
+        205,
+        205,
+        206,
+        205,
+        205,
+        205,
+        205,
+        206,
+        205,
+        205,
+        206,
+        205,
+        205,
+        205,
+        205,
+        206,
+        205,
+        205,
+        206,
+        205,
+        205,
+        205,
+        205,
+        206,
+        205,
+        205,
+        206,
+        205,
+        205,
+        205,
+        205,
+        206,
+        205,
+        205,
+        206,
+        205,
+        205
+      ],
+      "loop": "infinite",
+      "stacking_order": 20,
+      "pointer_events": "none",
+      "background_replacement": "Embedded in the moving frame pixels where needed. No separate patch.",
+      "transition": "Begin at frame 00 after awakening. On later returns use living directly.",
+      "reduced_motion_frame": "Media/Sprites/Reduced-Motion/far-shores.png",
+      "reduced_motion_bytes": 18816,
+      "file_size_bytes": 564256,
+      "png_total_bytes": 747495
+    },
+    {
+      "svg": {
+        "x": 167.4641148325359,
+        "y": 29.64930924548353,
+        "width": 42.10526315789474,
+        "height": 18.65037194473964
+      },
+      "completion_key_candidate": null,
+      "hotspot_selector": "#north",
+      "slug": "captain-nick",
+      "destination_identifier": null,
+      "encounter_href": null,
+      "asset": "Media/Sprites/Environmental/captain-nick.webp",
+      "map_width": 1672,
+      "map_height": 941,
+      "x": 350,
+      "y": 62,
+      "width": 88,
+      "height": 39,
+      "percent": {
+        "left": 20.933014354066987,
+        "top": 6.588735387885229,
+        "width": 5.2631578947368425,
+        "height": 4.1445270988310305
+      },
+      "duration_ms": 4270,
+      "frame_count": 10,
+      "frame_durations_ms": [
+        650,
+        430,
+        360,
+        340,
+        340,
+        340,
+        340,
+        360,
+        370,
+        740
+      ],
+      "loop": "one playback by host",
+      "encoded_loop": "once",
+      "stacking_order": 20,
+      "activation": "hidden_discovery_event",
+      "masking": "No background replacement. Transparent first and last frames preserve the runway and its visual clues.",
+      "implementation_concerns": "Mount for one playback on the existing #north discovery event. Remove after playback or remount to replay.",
+      "file_size_bytes": 25962
+    },
+    {
+      "svg": {
+        "x": 665.5502392344498,
+        "y": 307.01381509032944,
+        "width": 34.92822966507177,
+        "height": 28.692879914984058
+      },
+      "completion_key_candidate": null,
+      "hotspot_selector": "a[href=\"dive-deeper.html\"]",
+      "slug": "moby",
+      "destination_identifier": null,
+      "encounter_href": null,
+      "asset": "Media/Sprites/Environmental/moby.webp",
+      "map_width": 1672,
+      "map_height": 941,
+      "x": 1391,
+      "y": 642,
+      "width": 73,
+      "height": 60,
+      "percent": {
+        "left": 83.19377990430623,
+        "top": 68.22529224229542,
+        "width": 4.366028708133971,
+        "height": 6.376195536663125
+      },
+      "duration_ms": 8160,
+      "frame_count": 10,
+      "frame_durations_ms": [
+        2050,
+        580,
+        580,
+        600,
+        560,
+        1200,
+        560,
+        550,
+        590,
+        890
+      ],
+      "loop": "infinite",
+      "encoded_loop": "infinite",
+      "stacking_order": 20,
+      "activation": "ambient_dive_deeper",
+      "masking": "Replacement seawater is embedded only in moving frames. It covers the original head and spout while retaining the surrounding ripples. The resting frame lets the untouched raster show.",
+      "implementation_concerns": "Ambient asset for the existing Dive Deeper hotspot. For reduced motion leave the original surfaced whale visible.",
+      "file_size_bytes": 16198
+    }
+  ]
+}

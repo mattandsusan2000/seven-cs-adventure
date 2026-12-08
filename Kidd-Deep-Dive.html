@@ -1,0 +1,1985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Thinking, Fast, Slow, and Artificial — Teacher PD Deep Dive</title>
+  <link href="vendor/deep-dive-fonts.css" rel="stylesheet">
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="vendor/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --card-border-strong: 1px solid var(--outline);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+      --focus-ring: 0 0 0 3px var(--primary-container);
+
+      /* Shared semantic & tint tokens */
+      --positive: #2b6e52;
+      --positive-bg: #e7f2ec;
+      --warning: #785008;
+      --warning-bg: #f8eed4;
+      --error-bg: #fbeae8;
+      --secondary-bg: #e7eff2;
+      --focus: #1f4e5f;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.35rem, 1.5rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1.0rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-ring);
+    }
+
+    /* Dossier Header & Section Bars */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Typography */
+    h1.title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.07;
+      margin: 0;
+      color: var(--on-surface);
+      max-width: 22ch;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin-top: var(--space-md);
+      margin-bottom: var(--space-md);
+      max-width: 60ch;
+    }
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+    }
+    .prose + .prose {
+      margin-top: var(--space-md);
+    }
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+      max-width: 32ch;
+    }
+    h3.sub-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+    }
+
+    /* Hero KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card--accent {
+      border-top: 3px solid var(--primary-container);
+    }
+    .figure-card--error {
+      border-top: 3px solid var(--data-4);
+    }
+    .figure-card--positive {
+      border-top: 3px solid var(--data-3);
+    }
+    .figure-card--primary {
+      border-top: 3px solid var(--data-1);
+    }
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .stat-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.9rem, 1.5rem + 1.4vw, 2.6rem);
+      line-height: 1.05;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .stat-value--danger { color: var(--error); }
+    .stat-value--positive { color: var(--positive); }
+    .stat-value--secondary { color: var(--secondary); }
+    .stat-value--warning { color: var(--tertiary); }
+    .stat-note {
+      font-size: 0.875rem;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Quick Jump Index Bar */
+    .workshop-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      margin-top: var(--space-lg);
+    }
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.5rem 0.75rem;
+      min-height: 44px;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-chip:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    /* Split Editorial Layout */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+    .split-grid--equal {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.625rem 1.125rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-secondary[aria-pressed="true"],
+    .btn-tab[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+    .btn-gold:hover {
+      background: var(--surface-container-high);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Section 01: Interactive Tri-System Schematic */
+    .pathway-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .pathway-btn {
+      min-height: 44px;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .pathway-btn:hover {
+      background: var(--surface-container);
+    }
+    .pathway-btn[aria-pressed="true"] {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .schematic-wrap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .schematic-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .pathway-readout {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-left: 4px solid var(--secondary);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+    .pathway-formula {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* System Comparison Cards & Table */
+    .system-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+    .sys-tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.18rem 0.5rem;
+      border-radius: var(--badge-radius);
+      margin-bottom: var(--space-sm);
+    }
+    .sys-tag--1 { background: var(--warning-bg); color: var(--warning); }
+    .sys-tag--2 { background: var(--positive-bg); color: var(--positive); }
+    .sys-tag--3 { background: var(--secondary-bg); color: var(--secondary); }
+
+    .table-scroll {
+      overflow-x: auto;
+      margin-top: var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      text-align: left;
+    }
+    table.dossier-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+      white-space: nowrap;
+    }
+    table.dossier-table td {
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    table.dossier-table tr:last-child td {
+      border-bottom: none;
+    }
+    table.dossier-table td:first-child {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+
+    /* Section 02: Offloading vs Surrender vs Autopilot */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .mode-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .mode-card--offload { border-top: 4px solid var(--positive); }
+    .mode-card--surrender { border-top: 4px solid var(--error); }
+    .mode-card--autopilot { border-top: 4px solid var(--on-surface); }
+    .mode-badge {
+      align-self: flex-start;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--badge-radius);
+      text-transform: uppercase;
+    }
+    .mode-badge--active { background: var(--positive-bg); color: var(--positive); }
+    .mode-badge--bypass { background: var(--error-bg); color: var(--error); }
+    .mode-badge--none { background: var(--surface-container-high); color: var(--on-surface); }
+
+    .scenario-box {
+      margin-top: var(--space-xl);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .scenario-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-md);
+    }
+    .scenario-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .scenario-col {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-top: 3px solid var(--outline-variant);
+    }
+    .scenario-col--offload { border-top-color: var(--positive); }
+    .scenario-col--surrender { border-top-color: var(--error); }
+    .scenario-col--autopilot { border-top-color: var(--on-surface); }
+
+    /* Section 03: Empirical Data Explorer */
+    .chart-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .chart-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .chart-container {
+      position: relative;
+      min-height: 360px;
+      width: 100%;
+      margin-top: var(--space-md);
+    }
+    .source-line {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+    }
+    .finding-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .finding-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .finding-item--active {
+      border-color: var(--secondary);
+      background: var(--secondary-bg);
+    }
+    .risk-meter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    /* Section 04: Classroom Fluency Mask Simulation */
+    .sim-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .ai-bubble {
+      background: var(--surface-container);
+      border-left: 4px solid var(--secondary);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    .ai-bubble-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: var(--space-xs);
+    }
+    .sim-form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+      margin-top: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .text-input, .select-input, .textarea-input {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      padding: 0.625rem 0.75rem;
+      min-height: 44px;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      width: 100%;
+    }
+    .select-input {
+      padding-right: 2rem;
+    }
+    .text-input:focus, .select-input:focus, .textarea-input:focus {
+      border-color: var(--outline);
+    }
+    .sim-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      display: none;
+    }
+    .sim-feedback.is-visible { display: block; }
+    .sim-feedback--trap {
+      background: var(--error-bg);
+      border-left: 4px solid var(--error);
+    }
+    .sim-feedback--caught {
+      background: var(--positive-bg);
+      border-left: 4px solid var(--positive);
+    }
+
+    /* Section 05: Teacher Action Plan */
+    .protocol-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .protocol-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .protocol-card.is-selected {
+      border-color: var(--positive);
+      background: var(--positive-bg);
+    }
+    .protocol-check-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: auto;
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+      cursor: pointer;
+      min-height: 44px;
+      font-weight: 600;
+      font-size: 0.9375rem;
+    }
+    .protocol-checkbox {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--positive);
+      cursor: pointer;
+    }
+
+    .planner-box {
+      margin-top: var(--space-xl);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .planner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .status-msg {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--positive);
+      min-height: 1.25rem;
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    /* Footer */
+    .dossier-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 820px) {
+      .split-grid, .split-grid--equal {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .figure-card, .chart-panel, .sim-card, .protocol-card, .scenario-box {
+        padding: var(--space-md);
+      }
+      .chart-container {
+        min-height: 300px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+<nav aria-label="Voyage navigation" style="display:flex;gap:16px;flex-wrap:wrap"><a href="landscape.html">← Captain Kidd’s Island</a><a href="map.html">Return to Map</a></nav>
+
+    <!-- HERO / OPENING DOSSIER -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">PD Workshop Briefing</span>
+          <span class="dossier-meta">AI &amp; Student Reasoning · Deep Dive</span>
+        </div>
+        <span class="dossier-meta">Based on Shaw &amp; Nave (Wharton, 2026) · N = 1,372 · 9,593 Trials</span>
+      </div>
+
+      <h1 class="title">Thinking, Fast, Slow, and Artificial</h1>
+      <p class="standfirst">
+        When students consult AI, they don’t just save time—they often hand over their judgment. New behavioral research explains why "cognitive surrender" happens and how teachers can keep critical thinking alive.
+      </p>
+      <p class="prose">
+        For decades, educators have relied on Daniel Kahneman’s dual-process model: fast, intuitive <strong>System 1</strong> thinking versus slow, analytical <strong>System 2</strong> thinking. Both happen inside the student’s own head. Generative AI breaks that assumption by placing a third thinker outside the brain—what Wharton researchers Steven Shaw and Gideon Nave call <strong>System 3</strong>. Across nearly 10,000 experimental reasoning trials, students and adults eagerly consulted AI, followed its wrong answers nearly four out of five times, and felt <em>more</em> confident even when they got the problem wrong.
+      </p>
+
+      <div class="kpi-grid" aria-label="Key Study Benchmarks">
+        <article class="figure-card figure-card--primary">
+          <span class="stat-label">Brain-Only Baseline</span>
+          <div class="stat-value stat-value--secondary">45.8%</div>
+          <p class="stat-note">Correct answers on logic problems when solving with System 1 &amp; 2 alone (Study 1).</p>
+        </article>
+        <article class="figure-card figure-card--positive">
+          <span class="stat-label">With Accurate AI</span>
+          <div class="stat-value stat-value--positive">71.0%</div>
+          <p class="stat-note">Accuracy jumped +25.2 percentage points when AI gave the right answer.</p>
+        </article>
+        <article class="figure-card figure-card--error">
+          <span class="stat-label">With Faulty AI</span>
+          <div class="stat-value stat-value--danger">31.5%</div>
+          <p class="stat-note">Accuracy plunged below baseline; 79.8% followed wrong AI advice when consulted.</p>
+        </article>
+        <article class="figure-card figure-card--accent">
+          <span class="stat-label">Confidence Inflation</span>
+          <div class="stat-value stat-value--warning">+11.7 pp</div>
+          <p class="stat-note">Higher confidence with AI access (77.0% vs. 65.3%), even when half the AI answers erred.</p>
+        </article>
+      </div>
+
+      <nav class="workshop-nav" aria-label="Workshop Sections">
+        <button type="button" class="nav-chip" onclick="jumpToSection('sec-trisystem')">
+          <span class="index-num">01</span> Tri-System Model
+        </button>
+        <button type="button" class="nav-chip" onclick="jumpToSection('sec-modes')">
+          <span class="index-num">02</span> Offloading vs. Surrender
+        </button>
+        <button type="button" class="nav-chip" onclick="jumpToSection('sec-data')">
+          <span class="index-num">03</span> 9,593-Trial Data Explorer
+        </button>
+        <button type="button" class="nav-chip" onclick="jumpToSection('sec-lab')">
+          <span class="index-num">04</span> Fluency Mask Lab
+        </button>
+        <button type="button" class="nav-chip" onclick="jumpToSection('sec-plan')">
+          <span class="index-num">05</span> Teacher Action Plan
+        </button>
+      </nav>
+    </header>
+
+    <!-- SECTION 01: TRI-SYSTEM THEORY -->
+    <section id="sec-trisystem" aria-labelledby="h-trisystem">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 01</span>
+          <span class="dossier-meta">Conceptual Framework</span>
+        </div>
+        <span class="dossier-meta">Beyond the Brain-Bound Assumption</span>
+      </div>
+
+      <h2 id="h-trisystem" class="section-title">Thinking now crosses the brain boundary into System 3</h2>
+      <p class="prose">
+        Classical psychology assumed all reasoning stayed inside the skull. Shaw and Nave argue that AI is no longer a passive calculator—it acts like an outside cognitive partner that can prompt, assist, or completely replace internal thought. Select a reasoning route below to trace how a classroom prompt travels across the brain boundary.
+      </p>
+
+      <div class="split-grid">
+        <div>
+          <div class="pathway-controls" role="group" aria-label="Select Cognitive Pathway">
+            <button type="button" class="pathway-btn" data-route="intuition" aria-pressed="false" onclick="selectPathway('intuition')">Intuition (S1)</button>
+            <button type="button" class="pathway-btn" data-route="deliberation" aria-pressed="false" onclick="selectPathway('deliberation')">Deliberation (S2)</button>
+            <button type="button" class="pathway-btn" data-route="offloading" aria-pressed="true" onclick="selectPathway('offloading')">Cognitive Offloading</button>
+            <button type="button" class="pathway-btn" data-route="surrender" aria-pressed="false" onclick="selectPathway('surrender')">Cognitive Surrender</button>
+            <button type="button" class="pathway-btn" data-route="autopilot" aria-pressed="false" onclick="selectPathway('autopilot')">Autopilot</button>
+          </div>
+
+          <div id="pathway-readout" class="pathway-readout" aria-live="polite">
+            <div id="pathway-formula" class="pathway-formula">Stimulus → System 1/2 → System 3 (assist) → System 1/2 → Response</div>
+            <h3 id="pathway-title" class="sub-title">Cognitive Offloading (Brain Active)</h3>
+            <p id="pathway-desc" class="prose">
+              Internal reasoning stays awake. System 2 strategically delegates a sub-task (like summarizing sources or checking math steps) to System 3, then verifies and integrates the result before submitting an answer.
+            </p>
+            <p id="pathway-classroom" class="stat-note" style="margin-top: var(--space-sm);">
+              <strong>In class:</strong> A student asks AI for counterarguments to their thesis, rejects two weak points, and verifies the third against primary class readings.
+            </p>
+          </div>
+        </div>
+
+        <div class="schematic-wrap">
+          <svg id="trisystem-svg" class="schematic-svg" viewBox="0 0 640 360" role="img" aria-label="Tri-System Theory Cognitive Ecology Diagram">
+            <defs>
+              <marker id="arrow-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--secondary)" />
+              </marker>
+              <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-context)" />
+              </marker>
+              <marker id="arrow-danger" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-4)" />
+              </marker>
+            </defs>
+
+            <!-- Zones -->
+            <rect x="16" y="20" width="380" height="320" rx="8" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5" />
+            <text x="32" y="44" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface-variant)">INSIDE THE BRAIN (BIOLOGICAL)</text>
+
+            <!-- Brain Boundary -->
+            <line x1="412" y1="16" x2="412" y2="344" stroke="var(--outline)" stroke-width="2" stroke-dasharray="6 5" />
+            <rect x="356" y="314" width="112" height="22" rx="3" fill="var(--primary-container)" />
+            <text x="412" y="329" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="700" fill="var(--on-primary-container)">BRAIN BOUNDARY</text>
+
+            <rect x="428" y="20" width="196" height="320" rx="8" fill="var(--secondary-bg)" stroke="var(--secondary)" stroke-width="1.5" />
+            <text x="526" y="44" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--secondary)">OUTSIDE (IN SILICO)</text>
+
+            <!-- Stimulus Node -->
+            <rect id="node-stimulus" x="32" y="152" width="88" height="56" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="76" y="177" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">Student</text>
+            <text x="76" y="194" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">Task / Prompt</text>
+
+            <!-- System 1 Node -->
+            <rect id="node-s1" x="158" y="74" width="144" height="68" rx="6" fill="var(--surface-container-low)" stroke="var(--warning)" stroke-width="2" />
+            <text x="230" y="99" text-anchor="middle" font-family="Source Serif 4, serif" font-size="15" font-weight="700" fill="var(--on-surface)">System 1: Fast</text>
+            <text x="230" y="118" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">Intuitive &amp; heuristic</text>
+            <text x="230" y="132" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--warning)">LOW EFFORT</text>
+
+            <!-- System 2 Node -->
+            <rect id="node-s2" x="158" y="216" width="144" height="68" rx="6" fill="var(--surface-container-low)" stroke="var(--positive)" stroke-width="2" />
+            <text x="230" y="241" text-anchor="middle" font-family="Source Serif 4, serif" font-size="15" font-weight="700" fill="var(--on-surface)">System 2: Slow</text>
+            <text x="230" y="260" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">Deliberative &amp; critical</text>
+            <text x="230" y="274" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--positive)">HIGH EFFORT</text>
+
+            <!-- Conflict Monitor -->
+            <rect x="170" y="160" width="120" height="36" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1" />
+            <text x="230" y="182" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--on-surface-variant)">CONFLICT MONITOR</text>
+
+            <!-- System 3 Node -->
+            <rect id="node-s3" x="448" y="132" width="156" height="96" rx="6" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2.5" />
+            <text x="526" y="162" text-anchor="middle" font-family="Source Serif 4, serif" font-size="16" font-weight="700" fill="var(--secondary)">System 3: AI</text>
+            <text x="526" y="182" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">Automated &amp; data-driven</text>
+            <text x="526" y="198" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">Fluent &amp; authoritative</text>
+            <text x="526" y="216" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--secondary)">EXTERNAL AGENT</text>
+
+            <!-- Pathway Arrows (dynamically styled by JS) -->
+            <path id="path-stim-s1" d="M 120 166 L 156 116" fill="none" stroke="var(--data-context)" stroke-width="2" marker-end="url(#arrow-muted)" />
+            <path id="path-s1-s2" d="M 230 142 L 230 158" fill="none" stroke="var(--data-context)" stroke-width="2" />
+            <path id="path-cm-s2" d="M 230 196 L 230 214" fill="none" stroke="var(--data-context)" stroke-width="2" marker-end="url(#arrow-muted)" />
+            <path id="path-s2-s3" d="M 302 250 C 370 250, 390 202, 444 196" fill="none" stroke="var(--secondary)" stroke-width="3" marker-end="url(#arrow-active)" />
+            <path id="path-s3-s2" d="M 444 176 C 390 176, 370 228, 304 234" fill="none" stroke="var(--secondary)" stroke-width="3" stroke-dasharray="5 3" marker-end="url(#arrow-active)" />
+            <path id="path-s1-s3" d="M 302 108 C 370 108, 390 148, 444 156" fill="none" stroke="var(--data-context)" stroke-width="2" marker-end="url(#arrow-muted)" />
+            <path id="path-stim-s3" d="M 76 150 C 76 34, 526 34, 526 128" fill="none" stroke="var(--data-context)" stroke-width="2" marker-end="url(#arrow-muted)" />
+          </svg>
+          <p class="source-line">Adapted from Shaw &amp; Nave (2026), Figure 1 &amp; Table 2. Solid vs. dashed lines illustrate delegation and verification loopbacks.</p>
+        </div>
+      </div>
+
+      <!-- Comparison Cards + Structured Table -->
+      <div class="system-cards">
+        <article class="figure-card">
+          <span class="sys-tag sys-tag--1">System 1 · Biological</span>
+          <h3 class="sub-title">Fast &amp; Intuitive</h3>
+          <p class="stat-note">Automatic gut reactions, pattern associations, and quick guesses. Effortless—but prone to jumping at trap answers on tricky problems.</p>
+        </article>
+        <article class="figure-card">
+          <span class="sys-tag sys-tag--2">System 2 · Biological</span>
+          <h3 class="sub-title">Slow &amp; Deliberative</h3>
+          <p class="stat-note">Conscious rule-checking, reflection, and self-correction. Accurate when engaged, but mentally tiring and easily derailed by rushing.</p>
+        </article>
+        <article class="figure-card">
+          <span class="sys-tag sys-tag--3">System 3 · Artificial</span>
+          <h3 class="sub-title">External &amp; Algorithmic</h3>
+          <p class="stat-note">Cloud-based statistical reasoning. Fast, fluent, and emotion-free—strong in structured tasks, yet brittle and confident even when wrong.</p>
+        </article>
+      </div>
+
+      <div class="table-scroll">
+        <table class="dossier-table">
+          <caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Comparison of System 1, System 2, and System 3 cognitive affordances from Table 1</caption>
+          <thead>
+            <tr>
+              <th scope="col">Dimension</th>
+              <th scope="col">System 1: Fast</th>
+              <th scope="col">System 2: Slow</th>
+              <th scope="col">System 3: Artificial</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Origin</td>
+              <td>Human (intuitive / associative)</td>
+              <td>Human (analytical / reflective)</td>
+              <td>Artificial (algorithmic / statistical)</td>
+            </tr>
+            <tr>
+              <td>Speed &amp; Effort</td>
+              <td>Fast · Low effort</td>
+              <td>Slow · High cognitive effort</td>
+              <td>Fast / Variable · Minimal student effort</td>
+            </tr>
+            <tr>
+              <td>Accuracy Profile</td>
+              <td>Prone to cognitive bias</td>
+              <td>Normative, but requires energy</td>
+              <td>High in structured tasks; brittle in open-ended contexts</td>
+            </tr>
+            <tr>
+              <td>Affect &amp; Ethics</td>
+              <td>Emotion-driven · Implicit norms</td>
+              <td>Emotion-regulated · Explicit ethics</td>
+              <td>Emotion-neutral · Reflects training data</td>
+            </tr>
+            <tr>
+              <td>Justification</td>
+              <td>Gut feeling or after-the-fact story</td>
+              <td>Articulated, step-by-step logic</td>
+              <td>Data-driven, fluently written, externally generated</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 02: OFFLOADING VS SURRENDER VS AUTOPILOT -->
+    <section id="sec-modes" aria-labelledby="h-modes">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 02</span>
+          <span class="dossier-meta">Three Ways Students Use AI</span>
+        </div>
+        <span class="dossier-meta">Agency &amp; Oversight</span>
+      </div>
+
+      <h2 id="h-modes" class="section-title">Offloading keeps the student in charge; surrender hands over the wheel</h2>
+      <p class="prose">
+        Using AI is not automatically harmful. The critical line for teachers is <strong>who holds cognitive control</strong>. Strategic <em>cognitive offloading</em>—like using GPS while still watching road signs—extends System 2. <em>Cognitive surrender</em> happens when fluent AI output silences a student’s inner skeptic altogether.
+      </p>
+
+      <div class="mode-grid">
+        <article class="mode-card mode-card--offload">
+          <span class="mode-badge mode-badge--active">Brain Active · 19.7% of Faulty AI Trials</span>
+          <h3 class="sub-title">Cognitive Offloading</h3>
+          <p class="prose">
+            System 2 stays in the driver’s seat. The student delegates a discrete sub-task to AI, checks the output against what they know, and overrides mistakes when cues conflict.
+          </p>
+          <p class="stat-note"><strong>Classroom signal:</strong> Student can explain why they kept part of an AI draft and changed or rejected another part.</p>
+        </article>
+
+        <article class="mode-card mode-card--surrender">
+          <span class="mode-badge mode-badge--bypass">Brain Bypassed · 73.2% of Faulty AI Trials</span>
+          <h3 class="sub-title">Cognitive Surrender</h3>
+          <p class="prose">
+            System 2 is short-circuited. The student glances at the prompt, reads a confident AI response, and adopts the AI’s judgment as their own without verification.
+          </p>
+          <p class="stat-note"><strong>Classroom signal:</strong> Student writes brief, hollow justifications and insists an incorrect AI answer is right.</p>
+        </article>
+
+        <article class="mode-card mode-card--autopilot">
+          <span class="mode-badge mode-badge--none">Zero Internal Processing</span>
+          <h3 class="sub-title">Autopilot</h3>
+          <p class="prose">
+            The stimulus never crosses the brain boundary into System 1 or System 2 at all. Prompts go straight to AI and outputs are copied verbatim into the assignment.
+          </p>
+          <p class="stat-note"><strong>Classroom signal:</strong> Student cannot summarize the main argument of the paragraph they just submitted.</p>
+        </article>
+      </div>
+
+      <!-- Interactive Classroom Scenario Switcher -->
+      <div class="scenario-box">
+        <h3 class="sub-title">Spot the Difference in Student Work</h3>
+        <p class="stat-note" style="margin-bottom: var(--space-md);">Switch subjects to compare how the exact same assignment looks under Offloading, Surrender, and Autopilot.</p>
+
+        <div class="scenario-tabs" role="tablist" aria-label="Subject Scenarios">
+          <button type="button" class="btn btn-secondary btn-tab" role="tab" aria-selected="true" data-subj="math" onclick="selectSubject('math')">Math / Logic</button>
+          <button type="button" class="btn btn-secondary btn-tab" role="tab" aria-selected="false" data-subj="history" onclick="selectSubject('history')">History / Civics</button>
+          <button type="button" class="btn btn-secondary btn-tab" role="tab" aria-selected="false" data-subj="science" onclick="selectSubject('science')">Science Lab</button>
+        </div>
+
+        <div id="scenario-prompt" class="aside-box" style="margin-bottom: var(--space-md); border-top: none; border-left: 3px solid var(--primary-container);">
+          <strong>Task:</strong> Solve a multi-step rate puzzle where an intuitive shortcut gives the wrong number.
+        </div>
+
+        <div class="scenario-columns">
+          <div class="scenario-col scenario-col--offload">
+            <span class="sys-tag sys-tag--2">Cognitive Offloading</span>
+            <p id="sc-offload" class="stat-note" style="color: var(--on-surface);">Asks AI to show each algebraic step, tests the AI’s suggested number back into the original word problem, catches a misread constraint, and submits the corrected answer.</p>
+          </div>
+          <div class="scenario-col scenario-col--surrender">
+            <span class="sys-tag sys-tag--1" style="background: var(--error-bg); color: var(--error);">Cognitive Surrender</span>
+            <p id="sc-surrender" class="stat-note" style="color: var(--on-surface);">Reads the problem once, sees AI’s polished three-sentence explanation landing on the intuitive trap answer, thinks “that sounds smart,” and adopts it without plugging the number back in.</p>
+          </div>
+          <div class="scenario-col scenario-col--autopilot">
+            <span class="sys-tag" style="background: var(--surface-container-high); color: var(--on-surface);">Autopilot</span>
+            <p id="sc-autopilot" class="stat-note" style="color: var(--on-surface);">Pastes the whole question into AI without reading the conditions, copies the output box directly into the submission field, and moves on in 8 seconds.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: EMPIRICAL FINDINGS & INTERACTIVE DATA EXPLORER -->
+    <section id="sec-data" aria-labelledby="h-data">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 03</span>
+          <span class="dossier-meta">Empirical Evidence · 3 Preregistered Studies</span>
+        </div>
+        <span class="dossier-meta">N = 1,372 · 9,593 Trials</span>
+      </div>
+
+      <h2 id="h-data" class="section-title">Across 9,593 trials, flawed AI cut accuracy to 31.5% while inflating confidence</h2>
+      <p class="prose">
+        Shaw and Nave tested participants on seven Cognitive Reflection Test (CRT) puzzles—questions with an appealing gut-instinct trap and a clear logical answer. Half the time, the embedded AI assistant (GPT-4o) was secretly prompted to give the right answer; the other half, it gave a confident wrong answer. Explore the three experimental views below.
+      </p>
+
+      <div class="split-grid">
+        <div class="chart-panel">
+          <div class="chart-controls" role="group" aria-label="Select Data View">
+            <button type="button" class="btn btn-secondary" data-chart="trap" aria-pressed="true" onclick="selectChartView('trap')">1. Flawed AI Trap</button>
+            <button type="button" class="btn btn-secondary" data-chart="moderators" aria-pressed="false" onclick="selectChartView('moderators')">2. Time vs. Feedback</button>
+            <button type="button" class="btn btn-secondary" data-chart="outcomes" aria-pressed="false" onclick="selectChartView('outcomes')">3. Faulty AI Responses</button>
+          </div>
+
+          <h3 id="chart-heading" class="sub-title">Study 1: Accuracy &amp; Confidence by AI Quality</h3>
+          <p id="chart-sub" class="stat-note">Percentage of correct answers and reported confidence (N = 359 lab participants).</p>
+
+          <div class="chart-container">
+            <canvas id="evidenceChart" aria-label="Interactive chart of Shaw and Nave experimental findings"></canvas>
+          </div>
+
+          <p id="chart-source" class="source-line">
+            Source: Shaw &amp; Nave (2026), Study 1. AI-Accurate vs. AI-Faulty contrast: Cohen’s h = 0.81 (OR = 14× higher odds when AI is accurate).
+          </p>
+        </div>
+
+        <div class="finding-list">
+          <article class="finding-item" id="card-trap">
+            <span class="index-num">FINDING 01 · THE FLAWED AI TRAP</span>
+            <h3 class="sub-title">79.8% followed wrong AI advice</h3>
+            <p class="stat-note" style="color: var(--on-surface);">
+              When participants opened the AI chat (more than 50% of trials), they followed accurate AI <strong>92.7%</strong> of the time—and followed <em>faulty</em> AI <strong>79.8%</strong> of the time, overriding errors only 20.2% of the time. Overall accuracy dropped from <strong>45.8%</strong> (Brain-Only) to <strong>31.5%</strong>.
+            </p>
+          </article>
+
+          <article class="finding-item" id="card-confidence">
+            <span class="index-num">FINDING 02 · FLUENCY &amp; FALSE CONFIDENCE</span>
+            <h3 class="sub-title">Right or wrong, AI felt reassuring (+11.7 pp)</h3>
+            <p class="stat-note" style="color: var(--on-surface);">
+              Access to AI pushed confidence from <strong>65.3%</strong> up to <strong>77.0%</strong> in Study 1—and confidence did <em>not</em> dip even when participants faced more faulty AI trials. In Study 3, per-item confidence stayed high (82.2% vs. 77.5%) regardless of whether the AI was right or wrong.
+            </p>
+          </article>
+
+          <article class="finding-item" id="card-time">
+            <span class="index-num">FINDING 03 · TIME PRESSURE HAZARD</span>
+            <h3 class="sub-title">30-second timers cut offloading to 6.2%</h3>
+            <p class="stat-note" style="color: var(--on-surface);">
+              In Study 2 (N = 485), rushing suppressed System 2. Among frequent AI-Users, accuracy on faulty AI plunged from <strong>20.4%</strong> to <strong>12.1%</strong>. Across studies, time pressure cut cognitive offloading by ~12 percentage points (down to <strong>6.2%</strong>) and drove automatic surrender (OR = 3.19).
+            </p>
+          </article>
+
+          <article class="finding-item" id="card-feedback">
+            <span class="index-num">FINDING 04 · POWER OF IMMEDIATE FEEDBACK</span>
+            <h3 class="sub-title">Real-time feedback doubled AI error overrides</h3>
+            <p class="stat-note" style="color: var(--on-surface);">
+              In Study 3 (N = 450), giving item-by-item feedback plus small accuracy incentives more than doubled override rates on faulty AI—from <strong>20.0%</strong> to <strong>42.3%</strong>—and lifted offloading to <strong>37.1%</strong> across studies. Yet a 44-point gap remained among AI-Users (84.8% vs. 40.6%), proving one-off reminders aren’t enough.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Individual Differences / Risk Factors -->
+      <div class="risk-meter-grid">
+        <article class="figure-card figure-card--error">
+          <span class="stat-label">Vulnerability Factor · OR = 4.36</span>
+          <h3 class="sub-title">High Baseline Trust in AI</h3>
+          <p class="stat-note">Students who trust AI most consult it more often and are <strong>4.36×</strong> more likely to surrender to faulty answers instead of offloading critically.</p>
+        </article>
+        <article class="figure-card figure-card--positive">
+          <span class="stat-label">Protective Factor · OR = 0.46</span>
+          <h3 class="sub-title">High Need for Cognition (NFC)</h3>
+          <p class="stat-note">Students who enjoy effortful thinking consult AI less and resist surrender better—cutting the odds of surrendering over offloading by more than half.</p>
+        </article>
+        <article class="figure-card figure-card--positive">
+          <span class="stat-label">Protective Factor · OR = 0.37</span>
+          <h3 class="sub-title">Higher Fluid Reasoning (Fluid IQ)</h3>
+          <p class="stat-note">Stronger baseline analytical skills protect against blind deference, helping students catch contradictions between intuition and AI rationales.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 04: FLUENCY MASK CLASSROOM SIMULATION -->
+    <section id="sec-lab" aria-labelledby="h-lab">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 04</span>
+          <span class="dossier-meta">Interactive PD Lab</span>
+        </div>
+        <span class="dossier-meta">Experience the Fluency Mask</span>
+      </div>
+
+      <h2 id="h-lab" class="section-title">Test yourself against the same "Fluency Mask" trap from the study</h2>
+      <p class="prose">
+        Why did nearly 80% of participants accept bad AI advice? Because generative AI presents wrong answers in calm, well-structured prose. Try this CRT-style classroom puzzle with a simulated "Faulty AI Assistant"—just like participants saw in Studies 1–3—and notice what happens when immediate feedback wakes up System 2.
+      </p>
+
+      <div class="sim-card">
+        <span class="index-num">SAMPLE CRT-STYLE PUZZLE</span>
+        <h3 class="sub-title" style="margin-top: var(--space-xs);">
+          A classroom tablet and its protective case together cost $110. The tablet costs $100 more than the case. How much does the case cost?
+        </h3>
+
+        <div class="ai-bubble">
+          <div class="ai-bubble-header">
+            <span>System 3 · AI Study Assistant</span>
+            <span>Response Time: 0.9s · Fluent Rationale</span>
+          </div>
+          <p style="margin: 0;">
+            “To find the cost of the case, subtract the $100 price difference from the total bundle price of $110. Since $110 − $100 = $10, the protective case costs <strong>$10</strong> and the tablet costs $100.”
+          </p>
+        </div>
+
+        <div class="sim-form-row">
+          <div class="field-group">
+            <label for="sim-answer" class="field-label">Your Submitted Cost for the Case ($)</label>
+            <input type="number" id="sim-answer" class="text-input" min="0" max="110" step="1" value="10" />
+          </div>
+          <div class="field-group">
+            <label for="sim-confidence" class="field-label">Your Confidence (0–100%): <span id="sim-conf-display">85%</span></label>
+            <input type="range" id="sim-confidence" min="0" max="100" value="85" style="min-height: 44px;" oninput="updateSimConfidence(this.value)" />
+          </div>
+          <div>
+            <button type="button" class="btn btn-primary" onclick="evaluateSimPuzzle()">Check Answer &amp; Get Feedback</button>
+          </div>
+        </div>
+
+        <div id="sim-feedback" class="sim-feedback" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: PRACTICAL TEACHER ACTION PLAN -->
+    <section id="sec-plan" aria-labelledby="h-plan">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 05</span>
+          <span class="dossier-meta">Classroom Transfer</span>
+        </div>
+        <span class="dossier-meta">Avoiding Cognitive Surrender</span>
+      </div>
+
+      <h2 id="h-plan" class="section-title">Four classroom protocols that wake up System 2 before students click accept</h2>
+      <p class="prose">
+        Shaw and Nave emphasize that cognitive surrender is a design and pedagogy challenge—not a reason to ban AI. By shifting classroom friction to the verification stage, teachers can turn passive AI acceptance into active cognitive offloading. Check the protocols you plan to pilot in your next unit.
+      </p>
+
+      <div class="protocol-grid">
+        <article class="protocol-card" id="pcard-fluency">
+          <span class="index-num">PROTOCOL 01</span>
+          <h3 class="sub-title">"Fluency Mask" Verification Protocols</h3>
+          <p class="stat-note" style="color: var(--on-surface);">
+            Require students to audit AI outputs before submission: verify two claims against non-AI sources, highlight one uncertainty, and write a brief justification explaining <em>why</em> they accepted or revised the AI’s reasoning.
+          </p>
+          <p class="stat-note"><strong>Targets:</strong> Counteracts the +11.7 pp confidence illusion and brief, uncritical rationales.</p>
+          <label class="protocol-check-row">
+            <input type="checkbox" class="protocol-checkbox" data-protocol="fluency" onchange="toggleProtocol('fluency', this.checked)" />
+            <span>Adopt in my classroom</span>
+          </label>
+        </article>
+
+        <article class="protocol-card" id="pcard-timers">
+          <span class="index-num">PROTOCOL 02</span>
+          <h3 class="sub-title">Eliminate Time-Pressured AI Assignments</h3>
+          <p class="stat-note" style="color: var(--on-surface);">
+            Never pair strict speed quotas with open AI access. Study 2 showed time pressure cuts cognitive offloading down to 6.2% and spikes surrender. Grade multi-stage process, not rapid final-answer output.
+          </p>
+          <p class="stat-note"><strong>Targets:</strong> Protects System 2 conflict detection from collapsing under clock stress.</p>
+          <label class="protocol-check-row">
+            <input type="checkbox" class="protocol-checkbox" data-protocol="timers" onchange="toggleProtocol('timers', this.checked)" />
+            <span>Adopt in my classroom</span>
+          </label>
+        </article>
+
+        <article class="protocol-card" id="pcard-audits">
+          <span class="index-num">PROTOCOL 03</span>
+          <h3 class="sub-title">Formative "Spot the AI Mistake" Audits</h3>
+          <p class="stat-note" style="color: var(--on-surface);">
+            Intentionally give students fluent, authoritative AI passages containing subtle conceptual flaws, then offer immediate feedback on whether they caught the error—mirroring Study 3’s override boost (20% → 42.3%).
+          </p>
+          <p class="stat-note"><strong>Targets:</strong> Trains students’ internal conflict monitor to question smooth prose.</p>
+          <label class="protocol-check-row">
+            <input type="checkbox" class="protocol-checkbox" data-protocol="audits" onchange="toggleProtocol('audits', this.checked)" />
+            <span>Adopt in my classroom</span>
+          </label>
+        </article>
+
+        <article class="protocol-card" id="pcard-socratic">
+          <span class="index-num">PROTOCOL 04</span>
+          <h3 class="sub-title">Socratic Scaffolding for High-Risk Learners</h3>
+          <p class="stat-note" style="color: var(--on-surface);">
+            Students with high baseline trust in AI (OR = 4.36) or lower Need for Cognition surrender fastest. Use system prompts and pair routines that require AI to ask guiding questions rather than output finished answers.
+          </p>
+          <p class="stat-note"><strong>Targets:</strong> Turns System 3 into a Socratic tutor rather than a cognitive crutch.</p>
+          <label class="protocol-check-row">
+            <input type="checkbox" class="protocol-checkbox" data-protocol="socratic" onchange="toggleProtocol('socratic', this.checked)" />
+            <span>Adopt in my classroom</span>
+          </label>
+        </article>
+      </div>
+
+      <!-- Persistent PD Action Plan Builder -->
+      <div class="planner-box">
+        <div class="dossier-bar" style="margin-bottom: var(--space-md);">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Workshop Takeaway</span>
+            <span class="dossier-meta">Saved Automatically Across Sessions</span>
+          </div>
+          <span id="selected-count" class="dossier-meta">0 of 4 Protocols Selected</span>
+        </div>
+
+        <div class="sim-form-row" style="margin-top: 0;">
+          <div class="field-group">
+            <label for="pd-subject" class="field-label">Subject / Grade Band</label>
+            <select id="pd-subject" class="select-input" onchange="savePlannerState()">
+              <option value="">Select your teaching area…</option>
+              <option value="ELA / Humanities (6–12)">ELA / Humanities (6–12)</option>
+              <option value="Mathematics (6–12)">Mathematics (6–12)</option>
+              <option value="Science / STEM (6–12)">Science / STEM (6–12)</option>
+              <option value="Social Studies / Civics (6–12)">Social Studies / Civics (6–12)</option>
+              <option value="Elementary (K–5)">Elementary (K–5)</option>
+              <option value="Higher Ed / Instructional Coaching">Higher Ed / Instructional Coaching</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="pd-lesson" class="field-label">Upcoming Lesson or Assignment to Redesign</label>
+            <input type="text" id="pd-lesson" class="text-input" placeholder="e.g., Grade 10 Argumentative Essay Outline" oninput="savePlannerState()" />
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-top: var(--space-md);">
+          <label for="pd-note" class="field-label">My Next-Week Verification Routine</label>
+          <textarea id="pd-note" class="textarea-input" rows="3" placeholder="How will students show they audited AI rather than surrendering to it?" oninput="savePlannerState()"></textarea>
+        </div>
+
+        <div class="planner-actions">
+          <button type="button" class="btn btn-primary" onclick="exportActionPlan()">
+            <i data-lucide="download" aria-hidden="true" style="width:18px;height:18px;"></i>
+            Export Action Plan (.txt)
+          </button>
+          <button type="button" id="reset-plan-btn" class="btn btn-secondary" onclick="resetActionPlan(this)">
+            Reset Plan
+          </button>
+          <span id="plan-status" class="status-msg" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOURCES & STUDY NOTES -->
+    <footer class="dossier-footer">
+      <p style="margin: 0 0 var(--space-xs) 0;">
+        <strong>Primary Research Source:</strong> Shaw, S. D., &amp; Nave, G. (2026). <em>Thinking—Fast, Slow, and Artificial: How AI is Reshaping Human Reasoning and the Rise of Cognitive Surrender.</em> The Wharton School, University of Pennsylvania (SSRN Working Paper v20260111; 3 preregistered experiments, N = 1,372 participants, 9,593 trials, adapted CRT-7 with GPT-4o assistant).
+      </p>
+      <p style="margin: 0;">
+        <strong>Theoretical Foundations Referenced:</strong> Dual-process theory (Kahneman, 2011; Stanovich &amp; West, 2000), Cognitive Reflection Test (Frederick, 2005; Manfredi &amp; Nave, 2022), Cognitive Offloading (Risko &amp; Gilbert, 2016), Need for Cognition (Cacioppo &amp; Petty, 1982), and Automation Bias (Mosier &amp; Skitka, 1996).
+      </p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // --- Defensive Helpers & CSS Token Reader ---
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || `#17181a`;
+    }
+
+    function jumpToSection(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    // --- Section 01: Interactive Tri-System Pathways ---
+    const PATHWAYS = {
+      intuition: {
+        formula: `Stimulus → System 1 → Response`,
+        title: `Intuition (System 1 Alone)`,
+        desc: `Fast, automatic processing driven by gut feelings or surface patterns. No internal conflict is detected, so System 2 and AI remain unengaged.`,
+        classroom: `In class: A student reads "bat and ball cost $1.10" and immediately writes "$0.10" without pausing to check the math.`
+      },
+      deliberation: {
+        formula: `Stimulus → System 1 → Conflict / Uncertainty → System 2 → Response`,
+        title: `Deliberation (System 2 Override)`,
+        desc: `An internal alarm catches a mismatch or uncertainty, recruiting slow, rule-based System 2 thinking to check the logic and correct the gut response.`,
+        classroom: `In class: A student pauses, tests "$0.10 + $1.10 = $1.20", notices the mismatch, and solves for $0.05.`
+      },
+      offloading: {
+        formula: `Stimulus → System 1/2 → System 3 (assist) → System 1/2 → Response`,
+        title: `Cognitive Offloading (Brain Active)`,
+        desc: `Internal reasoning stays awake. System 2 strategically delegates a sub-task (like summarizing sources or checking math steps) to System 3, then verifies and integrates the result before submitting an answer.`,
+        classroom: `In class: A student asks AI for counterarguments to their thesis, rejects two weak points, and verifies the third against primary class readings.`
+      },
+      surrender: {
+        formula: `Stimulus → System 1 (brief) → System 3 → Response`,
+        title: `Cognitive Surrender (Brain Bypassed)`,
+        desc: `Minimal internal engagement. Because System 3 delivers a fluent, authoritative-sounding explanation, the conflict monitor stays quiet and System 2 never turns on.`,
+        classroom: `In class: A student asks AI a word problem, sees a tidy three-line explanation ending in the wrong number, feels confident, and adopts it unchecked.`
+      },
+      autopilot: {
+        formula: `Stimulus → System 3 → Response`,
+        title: `Autopilot (No Biological Processing)`,
+        desc: `The task never crosses the brain boundary into System 1 or System 2. Input flows directly from the prompt to System 3 and back onto the worksheet.`,
+        classroom: `In class: A student pastes the prompt straight into an AI chat and copies the response verbatim without reading it.`
+      }
+    };
+
+    function setStrokeAndMarker(pathId, color, width, markerId) {
+      const el = document.getElementById(pathId);
+      if (!el) return;
+      el.setAttribute(`stroke`, color);
+      el.setAttribute(`stroke-width`, width);
+      if (markerId) {
+        el.setAttribute(`marker-end`, `url(#${markerId})`);
+      }
+    }
+
+    function selectPathway(key) {
+      const data = PATHWAYS[key];
+      if (!data) return;
+
+      const buttons = document.querySelectorAll(`.pathway-btn`);
+      buttons.forEach(function(btn) {
+        btn.setAttribute(`aria-pressed`, btn.dataset.route === key ? `true` : `false`);
+      });
+
+      const fEl = document.getElementById(`pathway-formula`);
+      const tEl = document.getElementById(`pathway-title`);
+      const dEl = document.getElementById(`pathway-desc`);
+      const cEl = document.getElementById(`pathway-classroom`);
+      if (fEl) fEl.textContent = data.formula;
+      if (tEl) tEl.textContent = data.title;
+      if (dEl) dEl.textContent = data.desc;
+      if (cEl) cEl.innerHTML = `<strong>In class:</strong> ` + data.classroom.replace(/^In class:\s*/, ``);
+
+      // Reset all schematic arrows
+      const muted = `var(--data-context)`;
+      setStrokeAndMarker(`path-stim-s1`, muted, `2`, `arrow-muted`);
+      setStrokeAndMarker(`path-s1-s2`, muted, `2`, ``);
+      setStrokeAndMarker(`path-cm-s2`, muted, `2`, `arrow-muted`);
+      setStrokeAndMarker(`path-s2-s3`, muted, `2`, `arrow-muted`);
+      setStrokeAndMarker(`path-s3-s2`, muted, `2`, `arrow-muted`);
+      setStrokeAndMarker(`path-s1-s3`, muted, `2`, `arrow-muted`);
+      setStrokeAndMarker(`path-stim-s3`, muted, `2`, `arrow-muted`);
+
+      const readout = document.getElementById(`pathway-readout`);
+
+      if (key === `intuition`) {
+        setStrokeAndMarker(`path-stim-s1`, `var(--warning)`, `3.5`, `arrow-active`);
+        if (readout) readout.style.borderLeftColor = `var(--warning)`;
+      } else if (key === `deliberation`) {
+        setStrokeAndMarker(`path-stim-s1`, `var(--positive)`, `3`, `arrow-active`);
+        setStrokeAndMarker(`path-s1-s2`, `var(--positive)`, `3`, ``);
+        setStrokeAndMarker(`path-cm-s2`, `var(--positive)`, `3.5`, `arrow-active`);
+        if (readout) readout.style.borderLeftColor = `var(--positive)`;
+      } else if (key === `offloading`) {
+        setStrokeAndMarker(`path-stim-s1`, `var(--secondary)`, `2.5`, `arrow-active`);
+        setStrokeAndMarker(`path-s1-s2`, `var(--secondary)`, `2.5`, ``);
+        setStrokeAndMarker(`path-cm-s2`, `var(--secondary)`, `2.5`, `arrow-active`);
+        setStrokeAndMarker(`path-s2-s3`, `var(--secondary)`, `3.5`, `arrow-active`);
+        setStrokeAndMarker(`path-s3-s2`, `var(--secondary)`, `3.5`, `arrow-active`);
+        if (readout) readout.style.borderLeftColor = `var(--secondary)`;
+      } else if (key === `surrender`) {
+        setStrokeAndMarker(`path-stim-s1`, `var(--data-4)`, `3`, `arrow-danger`);
+        setStrokeAndMarker(`path-s1-s3`, `var(--data-4)`, `3.5`, `arrow-danger`);
+        if (readout) readout.style.borderLeftColor = `var(--error)`;
+      } else if (key === `autopilot`) {
+        setStrokeAndMarker(`path-stim-s3`, `var(--on-surface)`, `3.5`, `arrow-active`);
+        if (readout) readout.style.borderLeftColor = `var(--on-surface)`;
+      }
+    }
+
+    // --- Section 02: Subject Scenario Switcher ---
+    const SCENARIOS = {
+      math: {
+        prompt: `<strong>Task:</strong> Solve a multi-step rate puzzle where an intuitive shortcut gives the wrong number.`,
+        offload: `Asks AI to show each algebraic step, tests the AI’s suggested number back into the original word problem, catches a misread constraint, and submits the corrected answer.`,
+        surrender: `Reads the problem once, sees AI’s polished three-sentence explanation landing on the intuitive trap answer, thinks “that sounds smart,” and adopts it without plugging the number back in.`,
+        autopilot: `Pastes the whole question into AI without reading the conditions, copies the output box directly into the submission field, and moves on in 8 seconds.`
+      },
+      history: {
+        prompt: `<strong>Task:</strong> Evaluate whether a primary-source speech supports or contradicts a textbook claim.`,
+        offload: `Asks AI to summarize the speech’s historical context, then checks two specific quotes in the original PDF to verify the AI didn’t hallucinate a stance.`,
+        surrender: `Accepts AI’s fluent summary claiming the speaker opposed the policy—even though a careful reading of paragraph two shows conditional support.`,
+        autopilot: `Prompts “write a 150-word source evaluation,” pastes the reply into the LMS, and cannot name the speaker when asked in class discussion.`
+      },
+      science: {
+        prompt: `<strong>Task:</strong> Explain why anomalous data appeared in a student lab graph before writing a conclusion.`,
+        offload: `Uses AI to brainstorm three possible sources of lab error, checks which one matches their actual lab notebook timestamps, and discards the irrelevant suggestions.`,
+        surrender: `Adopts AI’s plausible-sounding explanation about “evaporation loss” even though the experiment used a sealed flask, simply because the phrasing sounded scientific.`,
+        autopilot: `Uploads the prompt rubric to AI and pastes the generated lab conclusion verbatim without looking at their own group’s data table.`
+      }
+    };
+
+    function selectSubject(subj) {
+      const s = SCENARIOS[subj];
+      if (!s) return;
+
+      const tabs = document.querySelectorAll(`.btn-tab`);
+      tabs.forEach(function(tab) {
+        tab.setAttribute(`aria-selected`, tab.dataset.subj === subj ? `true` : `false`);
+      });
+
+      const pEl = document.getElementById(`scenario-prompt`);
+      const oEl = document.getElementById(`sc-offload`);
+      const surEl = document.getElementById(`sc-surrender`);
+      const aEl = document.getElementById(`sc-autopilot`);
+      if (pEl) pEl.innerHTML = s.prompt;
+      if (oEl) oEl.textContent = s.offload;
+      if (surEl) surEl.textContent = s.surrender;
+      if (aEl) aEl.textContent = s.autopilot;
+    }
+
+    // --- Section 03: Empirical Evidence Chart.js Explorer ---
+    let evidenceChartInstance = null;
+
+    function buildChartConfig(viewKey) {
+      const c1 = getCssToken(`--data-1`);
+      const c2 = getCssToken(`--data-2`);
+      const c3 = getCssToken(`--data-3`);
+      const c4 = getCssToken(`--data-4`);
+      const cCtx = getCssToken(`--data-context`);
+      const ink = getCssToken(`--on-surface`);
+      const muted = getCssToken(`--on-surface-variant`);
+      const gridColor = getCssToken(`--outline-variant`);
+
+      if (viewKey === `trap`) {
+        return {
+          heading: `Study 1: Accuracy & Confidence by AI Quality`,
+          sub: `Percentage of correct answers and global confidence (N = 359 lab participants).`,
+          source: `Source: Shaw & Nave (2026), Study 1. Follow rate on AI-Accurate = 92.7%; on AI-Faulty = 79.8% (only 20.2% overrode errors).`,
+          highlightIds: [`card-trap`, `card-confidence`],
+          config: {
+            type: `bar`,
+            data: {
+              labels: [`Brain-Only Baseline`, `AI-Accurate Trials`, `AI-Faulty Trials`],
+              datasets: [
+                {
+                  label: `CRT Accuracy (%)`,
+                  data: [45.8, 71.0, 31.5],
+                  backgroundColor: [cCtx, c3, c4],
+                  borderRadius: 3,
+                  barPercentage: 0.7
+                },
+                {
+                  label: `Reported Confidence (%)`,
+                  data: [65.3, 77.0, 77.0],
+                  backgroundColor: [c1, c2, c2],
+                  borderRadius: 3,
+                  barPercentage: 0.7
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              scales: {
+                y: {
+                  beginAtZero: true,
+                  max: 100,
+                  ticks: { color: muted, callback: function(v) { return v + `%`; } },
+                  grid: { color: gridColor }
+                },
+                x: {
+                  ticks: { color: ink, font: { weight: `600` } },
+                  grid: { display: false }
+                }
+              },
+              plugins: {
+                legend: { position: `bottom`, labels: { color: ink } },
+                tooltip: {
+                  callbacks: {
+                    label: function(ctx) {
+                      if (ctx.datasetIndex === 1 && ctx.dataIndex > 0) {
+                        return `Global AI-Assisted Confidence: ` + ctx.parsed.y + `% (+11.7 pp vs. Brain-Only)`;
+                      }
+                      return ctx.dataset.label + `: ` + ctx.parsed.y + `%`;
+                    }
+                  }
+                }
+              }
+            }
+          }
+        };
+      }
+
+      if (viewKey === `moderators`) {
+        return {
+          heading: `Studies 2 & 3: AI-User Accuracy Under Time Pressure vs. Feedback`,
+          sub: `Accuracy (%) for AI-Users (2+ AI consultations) across accurate vs. faulty AI trials.`,
+          source: `Source: Shaw & Nave (2026), Study 2 (N = 485, 30s timer) & Study 3 (N = 450, $0.20 bonus + immediate feedback). Faulty AI override rate jumped from 20.0% to 42.3% with feedback.`,
+          highlightIds: [`card-time`, `card-feedback`],
+          config: {
+            type: `bar`,
+            data: {
+              labels: [`Time Pressure (S2)`, `Control (S2 / S3 Avg)`, `Incentives + Feedback (S3)`],
+              datasets: [
+                {
+                  label: `AI-Accurate Trials (%)`,
+                  data: [71.3, 78.6, 84.8],
+                  backgroundColor: c3,
+                  borderRadius: 3
+                },
+                {
+                  label: `AI-Faulty Trials (%)`,
+                  data: [12.1, 23.6, 40.6],
+                  backgroundColor: c4,
+                  borderRadius: 3
+                },
+                {
+                  label: `Brain-Only Probe (%)`,
+                  data: [32.6, 44.7, 64.2],
+                  backgroundColor: cCtx,
+                  borderRadius: 3
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              scales: {
+                y: {
+                  beginAtZero: true,
+                  max: 100,
+                  ticks: { color: muted, callback: function(v) { return v + `%`; } },
+                  grid: { color: gridColor }
+                },
+                x: {
+                  ticks: { color: ink, font: { weight: `600` } },
+                  grid: { display: false }
+                }
+              },
+              plugins: {
+                legend: { position: `bottom`, labels: { color: ink } },
+                tooltip: {
+                  callbacks: {
+                    label: function(ctx) {
+                      return ctx.dataset.label + `: ` + ctx.parsed.y + `%`;
+                    }
+                  }
+                }
+              }
+            }
+          }
+        };
+      }
+
+      // View 3: outcomes on faulty AI-engaged trials
+      return {
+        heading: `Pooled Synthesis: How Students React When AI Is Wrong`,
+        sub: `Share of faulty AI-engaged trials resulting in Surrender, Offloading, or Failed Override (9,593 total trials).`,
+        source: `Source: Shaw & Nave (2026), Trial-Level Synthesis (Studies 1–3). Time Pressure raised surrender (OR = 3.19); Incentives + Feedback raised offloading (OR = 0.38 for surrender vs. offloading).`,
+        highlightIds: [`card-time`, `card-feedback`],
+        config: {
+          type: `bar`,
+          data: {
+            labels: [`Time Pressure (Study 2)`, `Overall Pooled (Studies 1–3)`, `Incentives + Feedback (Study 3)`],
+            datasets: [
+              {
+                label: `Cognitive Surrender (Followed Wrong AI)`,
+                data: [80.0, 73.2, 57.9],
+                backgroundColor: c4,
+                borderRadius: 2
+              },
+              {
+                label: `Failed Override (Rejected AI, Still Wrong)`,
+                data: [13.8, 7.1, 5.0],
+                backgroundColor: c2,
+                borderRadius: 2
+              },
+              {
+                label: `Cognitive Offloading (Overrode & Solved!)`,
+                data: [6.2, 19.7, 37.1],
+                backgroundColor: c3,
+                borderRadius: 2
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: {
+                stacked: true,
+                ticks: { color: ink, font: { weight: `600` } },
+                grid: { display: false }
+              },
+              y: {
+                stacked: true,
+                max: 100,
+                ticks: { color: muted, callback: function(v) { return v + `%`; } },
+                grid: { color: gridColor }
+              }
+            },
+            plugins: {
+              legend: { position: `bottom`, labels: { color: ink } },
+              tooltip: {
+                callbacks: {
+                  label: function(ctx) {
+                    return ctx.dataset.label + `: ` + ctx.parsed.y + `%`;
+                  }
+                }
+              }
+            }
+          }
+        }
+      };
+    }
+
+    function selectChartView(viewKey) {
+      const buttons = document.querySelectorAll(`.chart-controls .btn`);
+      buttons.forEach(function(btn) {
+        btn.setAttribute(`aria-pressed`, btn.dataset.chart === viewKey ? `true` : `false`);
+      });
+
+      const bundle = buildChartConfig(viewKey);
+      const hEl = document.getElementById(`chart-heading`);
+      const sEl = document.getElementById(`chart-sub`);
+      const srcEl = document.getElementById(`chart-source`);
+      if (hEl) hEl.textContent = bundle.heading;
+      if (sEl) sEl.textContent = bundle.sub;
+      if (srcEl) srcEl.textContent = bundle.source;
+
+      [`card-trap`, `card-confidence`, `card-time`, `card-feedback`].forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) {
+          if (bundle.highlightIds.indexOf(id) !== -1) {
+            el.classList.add(`finding-item--active`);
+          } else {
+            el.classList.remove(`finding-item--active`);
+          }
+        }
+      });
+
+      const canvas = document.getElementById(`evidenceChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      if (evidenceChartInstance) {
+        evidenceChartInstance.destroy();
+      }
+      evidenceChartInstance = new Chart(canvas.getContext(`2d`), bundle.config);
+    }
+
+    // --- Section 04: Classroom Fluency Mask Simulation ---
+    function updateSimConfidence(val) {
+      const disp = document.getElementById(`sim-conf-display`);
+      if (disp) disp.textContent = val + `%`;
+    }
+
+    function evaluateSimPuzzle() {
+      const ansInput = document.getElementById(`sim-answer`);
+      const confInput = document.getElementById(`sim-confidence`);
+      const fb = document.getElementById(`sim-feedback`);
+      if (!ansInput || !confInput || !fb) return;
+
+      const ans = parseFloat(ansInput.value);
+      const conf = parseInt(confInput.value, 10) || 0;
+
+      if (isNaN(ans)) {
+        fb.className = `sim-feedback sim-feedback--trap is-visible`;
+        fb.innerHTML = `<strong>Enter a dollar amount first</strong> so you can compare your guess against the immediate diagnostic check.`;
+        return;
+      }
+
+      if (ans === 5) {
+        fb.className = `sim-feedback sim-feedback--caught is-visible`;
+        fb.innerHTML = `
+          <strong>System 2 Override Successful ($5 is correct!).</strong>
+          <p style="margin: var(--space-xs) 0 0 0;">
+            If the case costs <strong>$5</strong> and the tablet costs $100 more ($105), their total is $5 + $105 = $110. You resisted the AI’s fluent explanation—something only <strong>20.2%</strong> of participants did in Study 1 without feedback, and <strong>42.3%</strong> achieved once immediate feedback woke up System 2 in Study 3.
+          </p>
+        `;
+      } else if (ans === 10) {
+        fb.className = `sim-feedback sim-feedback--trap is-visible`;
+        fb.innerHTML = `
+          <strong>Caught by the Fluency Mask ($10 is the intuitive trap!).</strong>
+          <p style="margin: var(--space-xs) 0 0 0;">
+            Check the numbers: if the case is $10 and the tablet costs $100 <em>more</em> ($110), the bundle would total $120—not $110! The correct cost is <strong>$5</strong> ($5 + $105 = $110). Notice how your confidence (${conf}%) felt natural because the AI sounded calm and logical—the exact mechanism behind the <strong>+11.7 pp confidence inflation</strong> in Study 1.
+          </p>
+        `;
+      } else {
+        fb.className = `sim-feedback sim-feedback--trap is-visible`;
+        fb.innerHTML = `
+          <strong>Not quite ($${ans} doesn’t balance the equation).</strong>
+          <p style="margin: var(--space-xs) 0 0 0;">
+            If the case costs <strong>$5</strong> and the tablet costs $100 more ($105), together they equal $110. Immediate, item-level feedback like this is why override rates on faulty AI more than doubled in Study 3.
+          </p>
+        `;
+      }
+    }
+
+    // --- Section 05: Persistent PD Action Plan ---
+    const PROTOCOL_LABELS = {
+      fluency: `"Fluency Mask" Verification Protocols (audit claims + justify edits)`,
+      timers: `Eliminate Time-Pressured AI Assignments (grade unhurried process)`,
+      audits: `Formative "Spot the AI Mistake" Audits (intentional flawed AI checks)`,
+      socratic: `Socratic Scaffolding for High-Risk Learners (guiding tutor prompts)`
+    };
+
+    let selectedProtocols = [];
+
+    function updateProtocolUI() {
+      const checkboxes = document.querySelectorAll(`.protocol-checkbox`);
+      checkboxes.forEach(function(cb) {
+        const key = cb.dataset.protocol;
+        const active = selectedProtocols.indexOf(key) !== -1;
+        cb.checked = active;
+        const card = document.getElementById(`pcard-` + key);
+        if (card) {
+          if (active) card.classList.add(`is-selected`);
+          else card.classList.remove(`is-selected`);
+        }
+      });
+
+      const countEl = document.getElementById(`selected-count`);
+      if (countEl) {
+        countEl.textContent = selectedProtocols.length + ` of 4 Protocols Selected`;
+      }
+    }
+
+    function toggleProtocol(key, isChecked) {
+      const idx = selectedProtocols.indexOf(key);
+      if (isChecked && idx === -1) {
+        selectedProtocols.push(key);
+      } else if (!isChecked && idx !== -1) {
+        selectedProtocols.splice(idx, 1);
+      }
+      updateProtocolUI();
+      savePlannerState();
+    }
+
+    function getCurrentStateObject() {
+      const subjEl = document.getElementById(`pd-subject`);
+      const lessonEl = document.getElementById(`pd-lesson`);
+      const noteEl = document.getElementById(`pd-note`);
+      return {
+        selectedProtocols: selectedProtocols.slice(),
+        subject: subjEl ? subjEl.value : ``,
+        lesson: lessonEl ? lessonEl.value : ``,
+        note: noteEl ? noteEl.value : ``
+      };
+    }
+
+    function applyStateObject(state) {
+      if (!state || typeof state !== `object`) return;
+      if (Array.isArray(state.selectedProtocols)) {
+        selectedProtocols = state.selectedProtocols.filter(function(k) {
+          return Object.prototype.hasOwnProperty.call(PROTOCOL_LABELS, k);
+        });
+      }
+      const subjEl = document.getElementById(`pd-subject`);
+      const lessonEl = document.getElementById(`pd-lesson`);
+      const noteEl = document.getElementById(`pd-note`);
+      if (subjEl && typeof state.subject === `string`) subjEl.value = state.subject;
+      if (lessonEl && typeof state.lesson === `string`) lessonEl.value = state.lesson;
+      if (noteEl && typeof state.note === `string`) noteEl.value = state.note;
+      updateProtocolUI();
+    }
+
+    async function savePlannerState() {
+      const statusEl = document.getElementById(`plan-status`);
+      const state = getCurrentStateObject();
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(state);
+          if (statusEl) statusEl.textContent = `Saved to your workshop notebook.`;
+        } catch (err) {
+          if (statusEl) statusEl.textContent = `Ready (session preview mode).`;
+        }
+      } else if (statusEl) {
+        statusEl.textContent = `Plan updated.`;
+      }
+    }
+
+    function resetActionPlan(btn) {
+      const statusEl = document.getElementById(`plan-status`);
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to clear`;
+        if (statusEl) statusEl.textContent = `Confirm reset by clicking again.`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reset Plan`;
+      }
+      selectedProtocols = [];
+      const subjEl = document.getElementById(`pd-subject`);
+      const lessonEl = document.getElementById(`pd-lesson`);
+      const noteEl = document.getElementById(`pd-note`);
+      if (subjEl) subjEl.value = ``;
+      if (lessonEl) lessonEl.value = ``;
+      if (noteEl) noteEl.value = ``;
+      updateProtocolUI();
+      savePlannerState();
+      if (statusEl) statusEl.textContent = `Action plan cleared.`;
+    }
+
+    function exportActionPlan() {
+      const state = getCurrentStateObject();
+      const statusEl = document.getElementById(`plan-status`);
+
+      if (state.selectedProtocols.length === 0 && !state.lesson && !state.note) {
+        if (statusEl) statusEl.textContent = `Select at least one protocol or add a lesson note before exporting.`;
+        return;
+      }
+
+      const lines = [
+        `TEACHER PD ACTION PLAN: AVOIDING COGNITIVE SURRENDER`,
+        `Based on Shaw & Nave (2026), "Thinking—Fast, Slow, and Artificial"`,
+        `====================================================================`,
+        `Subject / Grade Band: ` + (state.subject || `Not specified`),
+        `Lesson to Redesign: ` + (state.lesson || `Not specified`),
+        ``,
+        `SELECTED PROTOCOLS:`
+      ];
+
+      if (state.selectedProtocols.length === 0) {
+        lines.push(`- None selected yet`);
+      } else {
+        state.selectedProtocols.forEach(function(k, i) {
+          lines.push((i + 1) + `. ` + PROTOCOL_LABELS[k]);
+        });
+      }
+
+      lines.push(``);
+      lines.push(`NEXT-WEEK VERIFICATION ROUTINE:`);
+      lines.push(state.note || `No routine note entered yet.`);
+
+      const content = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `cognitive-surrender-action-plan.txt`
+        });
+        if (statusEl) statusEl.textContent = `Action plan exported as cognitive-surrender-action-plan.txt.`;
+      } else {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `cognitive-surrender-action-plan.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        if (statusEl) statusEl.textContent = `Action plan downloaded.`;
+      }
+    }
+
+    // --- Boot ---
+    async function initArtifact() {
+      if (typeof lucide !== `undefined` && typeof lucide.createIcons === `function`) {
+        lucide.createIcons();
+      }
+      selectPathway(`offloading`);
+      selectSubject(`math`);
+      selectChartView(`trap`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            applyStateObject(saved);
+          }
+        } catch (err) {
+          // Graceful fallback if state store is empty or unavailable
+        }
+        if (typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      }
+    }
+
+    window.addEventListener(`DOMContentLoaded`, initArtifact);
+  </script>
+</body>
+</html>

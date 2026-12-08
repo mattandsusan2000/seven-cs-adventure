@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moby’s Deep Dive | Navigating the Seven C’s</title>
+<style>
+:root {
+  color-scheme: dark;
+  --ink: #f4f4eb;
+  --muted: #b9d4d6;
+  --gold: #edca82;
+  --surface: #102d39;
+  --line: #355663;
+  background: #071c29;
+  color: var(--ink);
+  font: 17px/1.58 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+header {
+  background: linear-gradient(90deg, #051723ee, #051723bb 42%, #05172322 78%), url('Media/DeepDive/moby-archive.webp') 60% 47% / cover;
+  border-bottom: 1px solid #8b7952;
+}
+.banner, main { max-width: 68rem; margin-inline: auto; padding-inline: clamp(1rem, 5vw, 3rem); }
+.banner { min-height: clamp(12rem, 24vw, 15rem); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding-block: 1.4rem; }
+.back { color: var(--gold); }
+h1 { font: bold clamp(2.6rem, 8vw, 5.2rem)/1 Georgia, serif; margin: .42em 0 .15em; text-wrap: balance; }
+.subtitle { color: #e9f5f4; margin: 0; font-size: clamp(1.1rem, 3vw, 1.55rem); }
+main { padding-block: 1.6rem 3.5rem; }
+.intro { color: var(--muted); margin: 0 0 1.15rem; }
+details { border: 1px solid var(--line); border-radius: .65rem; background: var(--surface); margin-block: .65rem; overflow: clip; }
+details[open] { border-color: #8d7953; }
+summary { display: grid; grid-template-columns: 1.1rem minmax(0, 1fr) auto; gap: .85rem; align-items: center; padding: .95rem 1rem; cursor: pointer; font-weight: 680; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: '+'; font-size: 1.2rem; line-height: 1; color: var(--gold); }
+details[open] > summary::before { content: '−'; }
+summary:hover { background: #183946; }
+.resource { color: var(--gold); font-weight: 550; font-size: .84rem; }
+.panel { padding: 1.1rem clamp(1rem, 4vw, 2.15rem) 1.6rem; border-top: 1px solid var(--line); }
+.overview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .65fr); gap: 1.5rem; align-items: start; }
+h2 { font-size: 1rem; color: var(--gold); margin: 0 0 .25rem; }
+p { margin: 0 0 .9rem; }
+figure { margin: 0; }
+figure img { display: block; width: 100%; height: auto; border-radius: .45rem; border: 1px solid var(--line); }
+figcaption, .access, footer { font-size: .89rem; color: var(--muted); }
+figcaption { margin-top: .32rem; }
+.links { display: flex; flex-wrap: wrap; gap: .55rem 1rem; margin: .25rem 0 .8rem; }
+a { color: #a5eded; text-underline-offset: .18em; }
+.prompt { margin-block: 1.1rem; background: #081f2b; border: 1px solid var(--line); border-radius: .5rem; padding: .8rem 1rem; }
+.actions { display: flex; gap: .65rem 1rem; align-items: center; flex-wrap: wrap; }
+.prompt-text { margin: .55rem 0 0; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.actions a { font-weight: 650; }
+button { font: inherit; font-size: .88rem; font-weight: 700; color: #1b2826; background: var(--gold); border: 0; border-radius: .3rem; padding: .45rem .7rem; cursor: pointer; }
+.feedback { display: block; font-size: .86rem; color: #a5eded; }
+:focus-visible { outline: 3px solid #f3cb7e; outline-offset: 3px; }
+summary:focus-visible { outline-offset: -4px; }
+footer { margin-top: 1.45rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+@media (max-width: 630px) {
+  summary { grid-template-columns: 1rem minmax(0, 1fr); gap: .25rem .7rem; }
+  .resource { grid-column: 2; }
+  .overview { grid-template-columns: 1fr; gap: .6rem; }
+  figure { max-width: 24rem; }
+}
+</style>
+</head>
+<body>
+<header><div class="banner">
+  <a class="back" href="map.html">← Return to Map</a>
+  <h1>Moby’s Deep Dive</h1>
+  <p class="subtitle">How did Madd Matt…?</p>
+</div></header>
+<main>
+<p class="intro">Open a question to see the tool, try a starter prompt, and read Matt’s tip.</p>
+<!-- To add a resource, copy a complete details block and edit its question, links, prompt and illustration. -->
+<details>
+  <summary><span>How did Madd Matt turn his colleagues into pirates?</span><span class="resource">ChatGPT</span></summary>
+  <div class="panel">
+    <div class="actions">
+      <button type="button" data-copy-prompt aria-controls="prompt-1">Copy Prompt</button>
+      <a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer">Open ChatGPT</a>
+      <span class="feedback" role="status"></span>
+    </div>
+    <div class="prompt">
+      <h2 id="prompt-title-1">Starter prompt</h2>
+      <pre class="prompt-text" id="prompt-1" tabindex="-1" aria-labelledby="prompt-title-1">Transform me into an illustrated character from a 16-bit adventure video game set in the historical period I teach.
+
+Preserve my recognizable facial features. Give me clothing, accessories and an environment appropriate to that period.
+
+Make the character approachable, expressive and slightly humorous. Ask me which historical period I would like before generating the illustration.</pre>
+    </div>
+    <div class="overview">
+      <div>
+        <h2>How Madd Matt did it</h2><p>Using ChatGPT, Matt supplied reference photographs and described each character&#x27;s personality, clothing and desired artistic style. Through successive revisions, he developed recognizable characters belonging to the same illustrated world.</p>
+        <h2>Get started</h2><p>Upload a photograph of yourself into ChatGPT.</p>
+        
+        <p class="access">Image uploads and generation are subject to account settings and usage limits.</p>
+      </div>
+      <figure><img src="Media/DeepDive/crew.webp" alt="Three colleagues as pirate characters on a dock." width="560" height="420" loading="lazy">
+        <figcaption>The Seven C’s crew</figcaption></figure>
+    </div>
+    <h2>Matt’s tip</h2><p>Save a character illustration you really like. Supply it as a reference when generating additional scenes featuring that character.</p>
+  </div>
+</details>
+<details>
+  <summary><span>How did Madd Matt bring his illustrations to life?</span><span class="resource">Kling AI</span></summary>
+  <div class="panel">
+    <div class="actions">
+      <button type="button" data-copy-prompt aria-controls="prompt-2">Copy Prompt</button>
+      <a href="https://kling.ai/" target="_blank" rel="noopener noreferrer">Open Kling AI</a>
+      <span class="feedback" role="status"></span>
+    </div>
+    <div class="prompt">
+      <h2 id="prompt-title-2">Starter prompt</h2>
+      <pre class="prompt-text" id="prompt-2" tabindex="-1" aria-labelledby="prompt-title-2">Bring this illustration gently to life. Preserve the original artistic style, composition and colors.
+
+Animate the clouds drifting slowly, the water moving naturally and any vegetation swaying gently in the breeze.
+
+Keep the camera stationary. Preserve the appearance and position of all buildings and characters. Do not introduce new objects or dramatic movements.</pre>
+    </div>
+    <div class="overview">
+      <div>
+        <h2>How it works</h2><p>Kling AI can transform static illustrations into short animated video sequences. Supply an image and describe what should move, how it should move and what should remain stationary.</p>
+        <h2>Get started</h2><p>Upload a landscape or scenic illustration using the image-to-video feature.</p>
+        
+        <p class="access">Image-to-video access and generation limits vary by account and plan.</p>
+      </div>
+      <figure><img src="Media/DeepDive/generatia.webp" alt="Generatia’s violet tower on a crystal island." width="373" height="420" loading="lazy">
+        <figcaption>Generatia environment still</figcaption></figure>
+    </div>
+    <h2>Matt’s tip</h2><p>Be as specific about what should remain stationary as you are about what should move.</p>
+  </div>
+</details>
+<details>
+  <summary><span>How did Madd Matt give his characters their distinctive voices?</span><span class="resource">ElevenLabs</span></summary>
+  <div class="panel">
+    <div class="actions">
+      <button type="button" data-copy-prompt aria-controls="prompt-3">Copy Prompt</button>
+      <a href="https://elevenlabs.io/voice-design" target="_blank" rel="noopener noreferrer">Explore ElevenLabs Voice Design</a>
+      <span class="feedback" role="status"></span>
+    </div>
+    <div class="prompt">
+      <h2 id="prompt-title-3">Starter prompt</h2>
+      <pre class="prompt-text" id="prompt-3" tabindex="-1" aria-labelledby="prompt-title-3">A wonderfully eccentric, elderly British professor with a warm, resonant voice. He speaks with measured enthusiasm, intellectual curiosity and occasional dry amusement.
+
+His pronunciation is clear, his delivery expressive and his pace comfortable for young learners.
+
+He sounds genuinely delighted whenever someone asks an interesting question. Studio-quality recording with no background noise.</pre>
+    </div>
+    <div class="overview">
+      <div>
+        <h2>How Madd Matt did it</h2><p>ElevenLabs allows users to design voices by describing age, accent, personality, pitch and speaking style. Matt developed individual voices for our characters and directed their performances through carefully written dialogue.</p>
+        <h2>Get started</h2><p>Explore the Voice Design feature.</p>
+        
+        <p class="access">Voice Design uses credits, and plans differ in their custom voice slots.</p>
+      </div>
+      <figure><img src="Media/DeepDive/skinner.webp" alt="Captain Skinner with his pigeon and red EZ button." width="384" height="420" loading="lazy">
+        <figcaption>Captain Skinner</figcaption></figure>
+    </div>
+    <h2>Matt’s tip</h2><p>Describe personality and emotional delivery as well as age, accent and pitch. A voice should have a character of its own.</p>
+  </div>
+</details>
+<details>
+  <summary><span>How did Madd Matt create the sounds of his world?</span><span class="resource">ElevenLabs</span></summary>
+  <div class="panel">
+    <div class="actions">
+      <button type="button" data-copy-prompt aria-controls="prompt-4">Copy Prompt</button>
+      <a href="https://elevenlabs.io/sound-effects" target="_blank" rel="noopener noreferrer">Explore ElevenLabs Sound Effects</a>
+      <span class="feedback" role="status"></span>
+    </div>
+    <div class="prompt">
+      <h2 id="prompt-title-4">Starter prompt</h2>
+      <pre class="prompt-text" id="prompt-4" tabindex="-1" aria-labelledby="prompt-title-4">Ambient sounds of a busy medieval marketplace. Wooden cart wheels rolling over cobblestones, distant horses, merchants conversing indistinctly, the occasional strike of a blacksmith&#x27;s hammer and fabric banners fluttering in the breeze.
+
+Immersive and historically plausible. No intelligible dialogue, modern machinery or music. Suitable as quiet background ambience for a classroom activity.</pre>
+    </div>
+    <div class="overview">
+      <div>
+        <h2>How Madd Matt did it</h2><p>From O.C.&#x27;s coos to mechanical gears, creaking ships and magical manifestations, ElevenLabs can generate sound effects from written descriptions.</p>
+        <h2>Get started</h2><p>Explore the Sound Effects generator.</p>
+        
+        <p class="access">Sound Effects uses credits. Check your plan’s allowance and publishing terms.</p>
+      </div>
+      <figure><img src="Media/DeepDive/apparatus.webp" alt="Skinner offers a seed to O.C. beside the brass conditioning apparatus." width="640" height="360" loading="lazy">
+        <figcaption>O.C. and the Human Conditioning Apparatus</figcaption></figure>
+    </div>
+    <h2>Matt’s tip</h2><p>Specify what you want excluded. Background sounds should complement an experience rather than overwhelm it.</p>
+  </div>
+</details>
+<details>
+  <summary><span>How did Madd Matt create original music for the adventure?</span><span class="resource">Suno</span></summary>
+  <div class="panel">
+    <div class="actions">
+      <button type="button" data-copy-prompt aria-controls="prompt-5">Copy Prompt</button>
+      <a href="https://suno.com" target="_blank" rel="noopener noreferrer">Open Suno</a>
+      <span class="feedback" role="status"></span>
+    </div>
+    <div class="prompt">
+      <h2 id="prompt-title-5">Starter prompt</h2>
+      <pre class="prompt-text" id="prompt-5" tabindex="-1" aria-labelledby="prompt-title-5">An uplifting instrumental piece for the opening of an educational adventure game.
+
+Playful orchestral folk music with acoustic guitar, fiddle, flute and light percussion. A strong sense of curiosity, discovery and exploration.
+
+Begin gently, build toward an adventurous melody and conclude with a satisfying musical resolution.
+
+No vocals. Approximately two minutes in length.</pre>
+    </div>
+    <div class="overview">
+      <div>
+        <h2>How it works</h2><p>Suno generates music from descriptions of genre, instrumentation, mood and tempo. Users can also supply their own lyrics or request instrumental compositions.</p>
+        <h2>Get started</h2><p>Generate an instrumental piece.</p>
+        
+        <p class="access">Generation uses credits. Suno’s paid plans include commercial-use rights for songs made while subscribed, subject to its terms.</p>
+      </div>
+      <figure><img src="Media/DeepDive/guitar.webp" alt="Captain Rob plays guitar on a pier at sunset." width="640" height="159" loading="lazy">
+        <figcaption>Captain Rob’s curtain call</figcaption></figure>
+    </div>
+    <h2>Matt’s tip</h2><p>Experiment with different genres and instrumentation using the same underlying concept. Music dramatically changes how an audience experiences a scene.</p>
+  </div>
+</details>
+<details>
+  <summary><span>How did Madd Matt make sense of academic research?</span><span class="resource">Google NotebookLM</span></summary>
+  <div class="panel">
+    <div class="actions">
+      <button type="button" data-copy-prompt aria-controls="prompt-6">Copy Prompt</button>
+      <a href="https://notebooklm.google.com" target="_blank" rel="noopener noreferrer">Open Google NotebookLM</a>
+      <span class="feedback" role="status"></span>
+    </div>
+    <div class="prompt">
+      <h2 id="prompt-title-6">Starter prompt</h2>
+      <pre class="prompt-text" id="prompt-6" tabindex="-1" aria-labelledby="prompt-title-6">Using the sources I have provided, identify the most important areas of agreement and disagreement among the authors.
+
+Distinguish between findings supported by empirical evidence, proposed explanations and recommendations.
+
+Identify significant limitations in the research and questions that remain unanswered.
+
+Conclude with five practical implications for classroom educators. Cite the relevant sources for each implication.</pre>
+    </div>
+    <div class="overview">
+      <div>
+        <h2>How it works</h2><p>NotebookLM helps users investigate and synthesize a collection of source documents. It can identify common themes, compare arguments, answer questions about the supplied material and generate audio overviews.</p>
+        <h2>Get started</h2><p>Upload three or more research articles on a topic that interests you.</p>
+        
+        <p class="access">A Google account is required. School account settings and plan limits can affect source uploads and features.</p>
+      </div>
+      <figure><img src="Media/DeepDive/archive.webp" alt="Claude in his library beside books and packing boxes." width="358" height="358" loading="lazy">
+        <figcaption>Claude’s library</figcaption></figure>
+    </div>
+    <h2>Matt’s tip</h2><p>Ask AI to help you interrogate your sources rather than simply summarize them. Check the cited passages yourself.</p>
+  </div>
+</details>
+<details>
+  <summary><span>How did Madd Matt build interactive activities and games without being a professional programmer?</span><span class="resource">ChatGPT</span></summary>
+  <div class="panel">
+    <div class="actions">
+      <button type="button" data-copy-prompt aria-controls="prompt-7">Copy Prompt</button>
+      <a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer">Open ChatGPT</a>
+      <span class="feedback" role="status"></span>
+    </div>
+    <div class="prompt">
+      <h2 id="prompt-title-7">Starter prompt</h2>
+      <pre class="prompt-text" id="prompt-7" tabindex="-1" aria-labelledby="prompt-title-7">Help me develop an interactive browser-based learning activity for my students.
+
+First, ask me about my subject, grade level and what I want my students to learn.
+
+Then propose three possible interactive activities for achieving that learning goal.
+
+Once I select one, build a working prototype using HTML, CSS and JavaScript in a single downloadable HTML file that I can open in Chrome.
+
+Make it attractive, accessible and easy to operate. Explain how I can test it and request revisions.</pre>
+    </div>
+    <div class="overview">
+      <div>
+        <h2>How Madd Matt did it</h2><p>Matt described what he wanted the experience to accomplish. ChatGPT helped translate those ideas into working HTML, CSS and JavaScript. Matt tested the results, identified problems and requested revisions.</p>
+        <h2>Get started</h2><p>Begin a conversation with ChatGPT. No prior programming experience is required to attempt this activity.</p>
+        
+        <p class="access">A standalone prototype can run locally. Features such as shared multiplayer or stored progress may require a server.</p>
+      </div>
+      <figure><img src="Media/DeepDive/compass.webp" alt="Brass compass with six letter wheels." width="420" height="420" loading="lazy">
+        <figcaption>The overworld’s interactive compass</figcaption></figure>
+    </div>
+    <h2>Matt’s tip</h2><p>Begin with the learning goal rather than the technology. Test the activity yourself before sharing it with students.</p>
+  </div>
+</details>
+<details>
+  <summary><span>How did Madd Matt build so many things at once?</span><span class="resource">ChatGPT Work</span></summary>
+  <div class="panel">
+    <div class="actions">
+      <button type="button" data-copy-prompt aria-controls="prompt-8">Copy Prompt</button>
+      <a href="https://chatgpt.com/work/" target="_blank" rel="noopener noreferrer">Explore ChatGPT Work</a>
+      <span class="feedback" role="status"></span>
+    </div>
+    <div class="prompt">
+      <h2 id="prompt-title-8">Starter prompt</h2>
+      <pre class="prompt-text" id="prompt-8" tabindex="-1" aria-labelledby="prompt-title-8">Using the instructional materials I have attached, develop a visually engaging, self-contained digital review experience for my students.
+
+Preserve the academic content and learning objectives of my original materials.
+
+Exercise creative judgment regarding presentation and interaction, while ensuring factual accuracy and accessibility.
+
+Work autonomously through planning, development and quality assurance. Deliver the finished product, supporting assets and a brief explanation of what you tested.
+
+Clearly identify any assumptions, limitations or decisions that require my review.</pre>
+    </div>
+    <div class="overview">
+      <div>
+        <h2>How Madd Matt did it</h2><p>ChatGPT Work can carry out substantial, multi-step production assignments. Matt supplied project materials, established objectives and defined requirements. While he developed other parts of the adventure, Work produced the elaborate End Credits.</p>
+        <h2>Get started</h2><p>Begin a Work assignment with relevant instructional materials attached, if Work is available on your account.</p>
+        
+        <p class="access">Work access depends on your plan and platform. Check the official Work page for availability.</p>
+      </div>
+      <figure><img src="Media/DeepDive/outtake.webp" alt="Soot-covered Madd Matt in his workshop." width="617" height="420" loading="lazy">
+        <figcaption>Madd Matt’s workshop outtake</figcaption></figure>
+    </div>
+    <h2>Matt’s tip</h2><p>Give AI clear responsibilities, meaningful constraints and the freedom to exercise judgment where appropriate. Work availability depends on your ChatGPT plan.</p>
+  </div>
+</details>
+<details>
+  <summary><span>How did Madd Matt organize and manage his website&#x27;s code?</span><span class="resource">GitHub and ChatGPT</span></summary>
+  <div class="panel">
+    <div class="actions">
+      <button type="button" data-copy-prompt aria-controls="prompt-9">Copy Prompt</button>
+      <a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer">Open ChatGPT</a>
+      <span class="feedback" role="status"></span>
+    </div>
+    <div class="prompt">
+      <h2 id="prompt-title-9">Starter prompt</h2>
+      <pre class="prompt-text" id="prompt-9" tabindex="-1" aria-labelledby="prompt-title-9">I have created a small website consisting of HTML files, images and other media. I want to store my project on GitHub.
+
+Assume I have never used GitHub before.
+
+Walk me through creating a repository, uploading my files while preserving their folder structure and updating those files when I make revisions.
+
+Explain the difference between public and private repositories.
+
+Help me ensure that passwords, API keys and other sensitive information are excluded.
+
+Give me one step at a time and wait for me to confirm completion before continuing.</pre>
+    </div>
+    <div class="overview">
+      <div>
+        <h2>How Madd Matt did it</h2><p>GitHub provides a place to store project files, track revisions and maintain a development history. It also connects with hosting services that can publish updated versions of a website or application.</p>
+        <h2>Get started</h2><p>Create a GitHub account. Use ChatGPT as your personal technical coach.</p><p>The following prompt is intended for ChatGPT rather than GitHub.</p>
+        <div class="links"><a href="https://github.com" target="_blank" rel="noopener noreferrer">Open GitHub</a><a href="https://docs.github.com/en/get-started" target="_blank" rel="noopener noreferrer">Read the GitHub getting-started guide</a></div>
+        <p class="access">GitHub supports public and private repositories. Some repository features vary by plan and visibility.</p>
+      </div>
+      <figure><img src="Media/DeepDive/blueprint.webp" alt="Madd Matt puzzling over a large blueprint." width="536" height="420" loading="lazy">
+        <figcaption>Madd Matt’s blueprint outtake</figcaption></figure>
+    </div>
+    <h2>Matt’s tip</h2><p>AI makes an excellent technical coach. Screenshots of your progress can help it understand where you are having difficulty.</p>
+  </div>
+</details>
+<details>
+  <summary><span>How did Madd Matt put his creations on the internet?</span><span class="resource">Render and ChatGPT</span></summary>
+  <div class="panel">
+    <div class="actions">
+      <button type="button" data-copy-prompt aria-controls="prompt-10">Copy Prompt</button>
+      <a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer">Open ChatGPT</a>
+      <span class="feedback" role="status"></span>
+    </div>
+    <div class="prompt">
+      <h2 id="prompt-title-10">Starter prompt</h2>
+      <pre class="prompt-text" id="prompt-10" tabindex="-1" aria-labelledby="prompt-title-10">I have created a website using HTML, CSS and JavaScript, and my project files are stored on GitHub.
+
+Help me publish the website using Render.
+
+Assume I have never deployed a website before. Help me determine whether I need a static site or a web service.
+
+Explain available free hosting options and any important limitations.
+
+Guide me through the deployment process one step at a time. Then help me test the published website and understand how future updates will be deployed.
+
+Ensure that sensitive credentials are never exposed in publicly accessible files.</pre>
+    </div>
+    <div class="overview">
+      <div>
+        <h2>How Madd Matt did it</h2><p>Render provides web hosting for websites and applications. Matt used it to make his Assignment Analyzer accessible to others. It can connect directly to a GitHub repository, simplifying the process of publishing updates.</p>
+        <h2>Get started</h2><p>Create a Render account. Use ChatGPT to guide you through the hosting process.</p><p>The following prompt is intended for ChatGPT rather than Render.</p>
+        <div class="links"><a href="https://render.com" target="_blank" rel="noopener noreferrer">Open Render</a><a href="https://render.com/docs" target="_blank" rel="noopener noreferrer">Read Render’s deployment documentation</a></div>
+        <p class="access">Free hosting is available for eligible services. Service types have different limits, and server-side apps need additional configuration.</p>
+      </div>
+      <figure><img src="Media/DeepDive/hosting.webp" alt="Generatia’s tower and crystal island." width="373" height="420" loading="lazy">
+        <figcaption>Generatia, home of Chart Your Assignment</figcaption></figure>
+    </div>
+    <h2>Matt’s tip</h2><p>You needn&#x27;t understand every aspect of web infrastructure before publishing your first simple website. You should, however, understand how to maintain it.</p>
+  </div>
+</details>
+<footer>
+<p>Use tools approved by your school or district. Protect student information, get permission before using someone’s photograph or voice, and check licensing terms before publishing generated material.</p>
+<p>These starter prompts were written for educators to try.</p>
+</footer>
+</main>
+<script>
+async function copyPrompt(button) {
+  const panel = button.closest('.panel');
+  const prompt = document.getElementById(button.getAttribute('aria-controls'));
+  const status = panel.querySelector('.feedback');
+  try {
+    await navigator.clipboard.writeText(prompt.textContent);
+    status.textContent = 'Prompt copied.';
+    return;
+  } catch {
+    prompt.focus();
+    const range = document.createRange();
+    range.selectNodeContents(prompt);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    try {
+      if (document.execCommand('copy')) {
+        status.textContent = 'Prompt copied.';
+        button.focus();
+        return;
+      }
+    } catch {}
+    status.textContent = 'Prompt selected. Press Ctrl+C or ⌘C to copy.';
+  }
+}
+document.addEventListener('click', event => {
+  const button = event.target.closest('[data-copy-prompt]');
+  if (button) copyPrompt(button);
+});
+document.addEventListener('toggle', event => {
+  if (event.target instanceof HTMLDetailsElement && !event.target.open) {
+    event.target.querySelector('.feedback').textContent = '';
+  }
+}, true);
+</script>
+</body>
+</html>
