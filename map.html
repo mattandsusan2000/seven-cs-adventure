@@ -5,7 +5,15 @@
 #puzzle{width:min(540px,94vw);border:2px solid #c5a666;border-radius:12px;background:#102e39;color:#f4e4b8;padding:24px;text-align:center;box-shadow:0 15px 65px #0009}#puzzle::backdrop{background:#071e28cc}#puzzle h2{margin:4px 0 18px;color:#efc46c}.dials{display:flex;justify-content:center;gap:5px;align-items:center;margin:22px 0}.dial{display:grid;gap:5px;min-width:0;width:49px}.dial button{padding:5px 0;min-height:36px;width:100%}.dial output{display:block;border:1px solid #b59a59;background:#f3e4bb;color:#263d42;font:bold clamp(24px,6vw,36px) Georgia;padding:7px 0;border-radius:4px}.dial-sep{padding:0 3px;font-size:24px;color:#efc46c}#reset-reply p{font-size:21px;line-height:1.5}#reset-reply img{width:125px;max-height:170px;object-fit:contain}#reset-reply[hidden],#puzzle-board[hidden]{display:none}
 
 #puzzle{width:min(680px,95vw,76vh);max-height:95vh;padding:12px 18px 16px;overflow:auto}#puzzle h2{margin:3px 28px 3px;font-size:clamp(15px,2.5vw,23px)}#puzzle-board{position:relative;width:100%;aspect-ratio:1;container-type:inline-size;margin:auto}#puzzle-board>img{display:block;width:100%;height:100%;object-fit:contain;user-select:none;pointer-events:none}.dials{position:absolute;inset:0;display:block;margin:0}.dial{position:absolute;inset:0;display:block;width:auto;pointer-events:none}.dial button,.dial output{position:absolute;left:var(--x);transform:translateX(-50%);width:8.2%;padding:0;margin:0;pointer-events:auto}.dial button{height:4.7%;min-height:0;border:0;background:transparent;color:transparent;box-shadow:none;border-radius:8px;cursor:pointer}.dial button:first-child{top:57.3%}.dial button:last-child{top:72.2%}.dial button:hover{background:#fff5b52b;box-shadow:0 0 9px #ffe08c}.dial button:active{background:#4d260d55}.dial button:focus-visible{outline:3px solid #fff5c3;outline-offset:2px}.dial output{top:62.5%;height:9.3%;display:grid;place-items:center;border:0;border-radius:12%;background:linear-gradient(100deg,#eacb92 0%,#fff0c9 18%,#fff3d4 48%,#f8e1ae 80%,#dbb780 100%);color:#20150e;font:bold 8.3cqw/1 Georgia,serif;text-shadow:0 1px #fff3ce;box-shadow:inset 0 2px 5px #8c4b2040;pointer-events:none}.dial-sep{display:none}#puzzle-error:empty{display:none}#puzzle-error{margin:8px 0 0}
-</style><style>#rob-dialog{width:min(680px,94vw);max-height:90vh;overflow:auto;border:2px solid #c5a666;border-radius:12px;background:#102e39;color:#f4e4b8;padding:20px;box-shadow:0 15px 65px #0009}#rob-dialog::backdrop{background:#071e28aa}.rob-layout{display:grid;grid-template-columns:minmax(100px,34%) 1fr;gap:18px;align-items:center}.rob-layout img{width:100%;border-radius:6px}.rob-layout p{line-height:1.45;font-size:18px;white-space:pre-line}.rob-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.rob-actions button{background:#f3e4bb;color:#263d42;border:1px solid #b59a59;border-radius:5px;padding:9px 12px;font:bold 15px Georgia;cursor:pointer}#rob-note{font:13px system-ui;color:#d4c6a8}@media(max-width:550px){.rob-layout{grid-template-columns:1fr}.rob-layout img{max-height:160px;object-fit:contain}}</style></head><body><nav><a class="control" href="index.html">Return to Harbor</a><button id="begin">Begin the Voyage</button><button id="resume" hidden>Resume Voyage</button><button id="rob-consult">Consult Cap’n Rob</button><button id="sound-toggle" aria-pressed="true">Sound: On</button></nav><p id="status" role="status">Choose a destination to set sail.</p><main class="chart"><svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" aria-label="Navigating the Seven C’s interactive voyage map"><image href="Media/seven-cs-overworld.webp" width="800" height="450" preserveAspectRatio="none"/><g id="living-overworld" pointer-events="none" aria-hidden="true"></g><g id="routes" pointer-events="none"><path class="route" d="M153 354 Q184 350 192 307"/><path class="route" d="M192 307 C201 277 180 241 204 216 Q240 211 246 173"/><path class="route" d="M246 173 Q252 185 245 196 Q208 202 199 237 Q194 272 219 283 L310 282"/><path class="route" d="M310 282 Q385 282 389 249 Q390 221 426 219 L464 211"/><path class="route" d="M464 211 Q451 222 445 251 Q435 282 455 300 Q495 310 535 292"/><path class="route" d="M535 292 Q553 283 564 249 Q573 220 547 212 Q530 194 553 184 L642 180"/><path class="route" d="M642 180 Q614 204 644 215 Q666 222 672 245 L682 278"/><path class="route shortcut" data-from="2" data-to="4" d="M246 173 Q262 168 279 175 Q292 203 350 214 L464 211"/><path class="route shortcut" data-from="1" data-to="5" d="M192 307 Q208 342 330 347 Q422 353 455 314 L535 292"/><path class="route shortcut" data-from="4" data-to="6" d="M464 211 Q486 151 525 150 Q547 176 568 181 L642 180"/><path class="route shortcut" data-from="5" data-to="7" d="M535 292 Q548 287 562 278 Q612 265 682 278"/></g><a class="stop" data-i="0" href="landscape.html" aria-label="Captain Kidd’s Island"><title>Captain Kidd’s Island</title><rect class="hit" x="34" y="272" width="105" height="62" rx="4"/><rect class="hit" x="8" y="143" width="155" height="129" rx="4"/><circle class="visited-dot" cx="133" cy="278" r="3.5"/></a>
+</style><style>#rob-dialog{width:min(680px,94vw);max-height:90vh;overflow:auto;border:2px solid #c5a666;border-radius:12px;background:#102e39;color:#f4e4b8;padding:20px;box-shadow:0 15px 65px #0009}#rob-dialog::backdrop{background:#071e28aa}.rob-layout{display:grid;grid-template-columns:minmax(100px,34%) 1fr;gap:18px;align-items:center}.rob-layout img{width:100%;border-radius:6px}.rob-layout p{line-height:1.45;font-size:18px;white-space:pre-line}.rob-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.rob-actions button{background:#f3e4bb;color:#263d42;border:1px solid #b59a59;border-radius:5px;padding:9px 12px;font:bold 15px Georgia;cursor:pointer}#rob-note{font:13px system-ui;color:#d4c6a8}@media(max-width:550px){.rob-layout{grid-template-columns:1fr}.rob-layout img{max-height:160px;object-fit:contain}}</style><style>
+#logbook{width:min(760px,94vw);max-height:90vh;overflow:auto;border:2px solid #c5a666;border-radius:12px;background:#102e39;color:#f4e4b8;padding:20px;font:17px/1.4 Georgia,serif}
+#logbook::backdrop{background:#071e28aa}
+#logbook h2{margin:.25em 0 .5em}#logbook p{font-size:16px;margin:.6em 0}
+#logbook details{padding:9px 0;border-top:1px solid #c5a66666}
+#logbook summary{cursor:pointer;font-weight:bold}
+#loglink,#logbody button{background:#f3e4bb;color:#263d42;border:1px solid #b59a59;border-radius:5px;padding:9px 12px;font:bold 15px Georgia;cursor:pointer}
+#logbook [hidden]{display:none!important}
+</style></head><body><nav><a class="control" href="index.html">Return to Harbor</a><button id="begin">Begin the Voyage</button><button id="resume" hidden>Resume Voyage</button><button id="rob-consult">Consult Cap’n Rob</button><button id="sound-toggle" aria-pressed="true">Sound: On</button></nav><p id="status" role="status">Choose a destination to set sail.</p><main class="chart"><svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" aria-label="Navigating the Seven C’s interactive voyage map"><image href="Media/seven-cs-overworld.webp" width="800" height="450" preserveAspectRatio="none"/><g id="living-overworld" pointer-events="none" aria-hidden="true"></g><g id="routes" pointer-events="none"><path class="route" d="M153 354 Q184 350 192 307"/><path class="route" d="M192 307 C201 277 180 241 204 216 Q240 211 246 173"/><path class="route" d="M246 173 Q252 185 245 196 Q208 202 199 237 Q194 272 219 283 L310 282"/><path class="route" d="M310 282 Q385 282 389 249 Q390 221 426 219 L464 211"/><path class="route" d="M464 211 Q451 222 445 251 Q435 282 455 300 Q495 310 535 292"/><path class="route" d="M535 292 Q553 283 564 249 Q573 220 547 212 Q530 194 553 184 L642 180"/><path class="route" d="M642 180 Q614 204 644 215 Q666 222 672 245 L682 278"/><path class="route shortcut" data-from="2" data-to="4" d="M246 173 Q262 168 279 175 Q292 203 350 214 L464 211"/><path class="route shortcut" data-from="1" data-to="5" d="M192 307 Q208 342 330 347 Q422 353 455 314 L535 292"/><path class="route shortcut" data-from="4" data-to="6" d="M464 211 Q486 151 525 150 Q547 176 568 181 L642 180"/><path class="route shortcut" data-from="5" data-to="7" d="M535 292 Q548 287 562 278 Q612 265 682 278"/></g><a class="stop" data-i="0" href="landscape.html" aria-label="Captain Kidd’s Island"><title>Captain Kidd’s Island</title><rect class="hit" x="34" y="272" width="105" height="62" rx="4"/><rect class="hit" x="8" y="143" width="155" height="129" rx="4"/><circle class="visited-dot" cx="133" cy="278" r="3.5"/></a>
 <a class="stop" data-i="1" href="compass.html" aria-label="Navigator’s Point"><title>Navigator’s Point</title><rect class="hit" x="141" y="160" width="84" height="51" rx="4"/><rect class="hit" x="102" y="79" width="157" height="81" rx="4"/><circle class="visited-dot" cx="219" cy="166" r="3.5"/></a>
 <a class="stop" data-i="2" href="seven-cs.html" aria-label="Seven Isles"><title>Seven Isles</title><rect class="hit" x="243" y="288" width="105" height="42" rx="4"/><rect class="hit" x="207" y="180" width="176" height="107" rx="4"/><circle class="visited-dot" cx="342" cy="294" r="3.5"/></a>
 <a class="stop" data-i="3" href="piracy.html" aria-label="Buccaneer Bay"><title>Buccaneer Bay</title><rect class="hit" x="354" y="152" width="90" height="57" rx="4"/><rect class="hit" x="279" y="69" width="243" height="83" rx="4"/><circle class="visited-dot" cx="438" cy="158" r="3.5"/></a>
@@ -15,6 +23,11 @@
 <a class="secret" id="north" href="#north" aria-label="Visit the frozen runway"><title>Frozen runway</title><rect class="hit" x="203" y="26" width="32" height="26" rx="4"/></a><a class="secret" href="dive-deeper.html" aria-label="Dive Deeper"><title>Dive Deeper</title><rect class="hit" x="659" y="311" width="54" height="34" rx="4"/></a><a class="secret" id="mystery-compass" href="#mystery-compass" aria-label="Inspect mysterious compass"><rect class="hit" x="551" y="296" width="72" height="57" rx="5"/></a><g id="marker" role="button" tabindex="0" aria-label="Consult Captain Rob" style="cursor:pointer" pointer-events="all"><g id="heading"><g id="ship-wake" opacity="0" fill="none" stroke="#b9efff" stroke-width="2" stroke-linecap="round"><path d="M-22 1 Q-32 3 -47 0"/><path d="M-24 6 Q-37 10 -53 5"/></g><g class="shipbob"><image href="Media/voyage-ship.png" x="-16" y="-28" width="32" height="30.4" preserveAspectRatio="xMidYMax meet"/></g></g></g></svg></main><dialog id="encounter" aria-labelledby="encounter-title"><button class="encounter-close" id="encounter-close" aria-label="Close encounter">×</button><div class="encounter-grid"><img id="encounter-portrait" alt="Captain Kidd"><div><div class="eyebrow" id="encounter-place"></div><h2 id="encounter-title"></h2><div id="encounter-text"></div><div class="encounter-controls"><button id="encounter-replay">Replay voice</button><a id="encounter-action" class="control primary" href="landscape.html">ALL ABOARD!</a></div><p id="voice-status" class="voice-status" aria-live="polite"></p></div></div></dialog>
 
 <dialog id="puzzle" aria-labelledby="puzzle-title"><button id="puzzle-close" class="encounter-close" aria-label="Close compass">×</button><h2 id="puzzle-title">The Mysterious Compass</h2><div id="puzzle-board"><img src="Media/Environment/compass-puzzle.lossless.webp" alt="Ornate brass nautical combination compass" draggable="false"><div class="dials" id="dials"></div></div><div id="reset-reply" hidden><img src="Media/Characters/jenny-quickblade.lossless.webp" alt="Jenny Quickblade"><p>Well, aren't you clever. I wish I could remember you did this!</p><button id="reset-done">Return to the Voyage</button></div><p id="puzzle-error" role="status"></p></dialog>
+<dialog id="logbook" aria-labelledby="logtitle"><div class="rob-layout">
+<img src="Media/Characters/captain-bohinski.webp" alt="Cap’n Rob">
+<div><small>CAP’N ROB • NAVIGATOR’S COMPASS</small><h2 id="logtitle"></h2>
+<div id="logbody"></div><div class="rob-actions"><a id="loglink" hidden rel="noopener noreferrer"></a>
+<button id="logclose">Back to the map</button></div></div></div></dialog>
 <dialog id="rob-dialog" aria-labelledby="rob-title"><div class="rob-layout"><img src="Media/Characters/captain-bohinski.webp" alt="Cap’n Rob with his guitar"><div><small>CAP'N BOHINSKI JR.</small><h2 id="rob-title">Please, call me Rob!</h2><p id="rob-text"></p><div class="rob-actions"><button id="rob-go">Set sail</button><button id="rob-close">Explore on my own</button><button id="rob-replay">Replay voice</button><button id="rob-hint">Ask about the compass</button></div><p id="rob-note" role="status"></p></div></div></dialog><script src="voyage-music.js"></script>
 <script>
 const pts=[[153, 354], [192, 307], [246, 173], [310, 282], [464, 211], [535, 292], [642, 180], [682, 278]],names=["Captain Kidd’s Island", "Navigator’s Point", "Seven Isles", "Buccaneer Bay", "Generatia", "Royal Harbor", "Far Shores"];
@@ -27,8 +40,8 @@ const spriteLayer=document.querySelector('#living-overworld');
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const mountedSprites=new Map();
 let nickSpriteTimer=0;
-function completionRecorded(key){
-  try{const yes=v=>v==='1'||v==='true';if(yes(localStorage.getItem(key)))return true;
+function completionRecorded(key,actual=false){
+  try{const yes=v=>v==='1'||v==='true';if((!actual&&localStorage.getItem(key)==='display')||yes(localStorage.getItem(key)))return true;
     if(yes(sessionStorage.getItem(key))){if(!previewSprites)localStorage.setItem(key,sessionStorage.getItem(key));return true;}
   }catch{}return false;
 }
@@ -186,7 +199,7 @@ function playSecretUnlock(next){
  else resetTimer=setTimeout(finishCompassUnlock,4000);
 }
 compassUnlock.addEventListener('ended',finishCompassUnlock);compassUnlock.addEventListener('error',finishCompassUnlock);resetVoice.addEventListener('ended',finishReset);
-const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ', initialCode='ESENNE', solution='DSALMC', secretCodes=[solution,'ENABLE','GUGINO','GUITAR','VIOLIN'];let letters=[],solved=false;
+const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ', initialCode='ESENNE', solution='DSALMC', secretCodes=[solution,'ENABLE','GUGINO','GUITAR','VIOLIN','STATUS','PAPERS','PEGLEG','HELPME','MUTINY'];let letters=[],solved=false;
 function openPuzzle(){if(busy||encounter.open||puzzle.open)return;letters=[...initialCode];resetReply.querySelector('img').src='Media/Characters/jenny-quickblade.lossless.webp';resetReply.querySelector('img').alt='Jenny Quickblade';resetReply.querySelector('p').textContent="Well, aren't you clever. I wish I could remember you did this!";solved=false;resetStage='idle';document.querySelector('#puzzle-close').disabled=false;document.querySelector('#reset-done').disabled=false;document.querySelector('#reset-done').onclick=finishReset;puzzleBoard.hidden=false;resetReply.hidden=true;puzzleError.textContent='';dialBox.replaceChildren();letters.forEach((letter,i)=>{if(i===3){const sep=document.createElement('span');sep.className='dial-sep';sep.textContent='×';dialBox.append(sep);}const dial=document.createElement('div');dial.className='dial';dial.style.setProperty('--x',[19.85,30.05,40.02,60.2,70.55,80.6][i]+'%');const up=document.createElement('button'),down=document.createElement('button'),out=document.createElement('output');up.textContent='▲';down.textContent='▼';up.setAttribute('aria-label',`Next letter ${i+1}`);down.setAttribute('aria-label',`Previous letter ${i+1}`);out.textContent=letter;out.setAttribute('aria-label',`Letter ${i+1}`);out.setAttribute('aria-live','polite');up.onclick=()=>turnLetter(i,1,out);down.onclick=()=>turnLetter(i,-1,out);dial.append(up,out,down);dialBox.append(dial);});puzzle.showModal();}
 function turnLetter(i,delta,out){if(solved)return;letters[i]=alphabet[(alphabet.indexOf(letters[i])+delta+26)%26];out.textContent=letters[i];playCompassClick(i,letters[i]);const code=letters.join('');if(code===solution)resetVoyage();else if(secretCodes.includes(code))otherSecret(code);}
 // Additional secret combinations; no changes to port geometry or sprite registration.
@@ -195,11 +208,14 @@ function otherSecret(code){
  if(solved)return;
  if((code==='GUITAR'||code==='VIOLIN')&&!window.VoyageMusic){puzzleError.textContent='Music script unavailable.';return;}
  if(code==='ENABLE'){
-  try{for(const spec of spriteSpecs.filter(s=>s.key)){localStorage.setItem(spec.key,'1');localStorage.setItem(cuePrefix+spec.slug,'1');}localStorage.setItem('7c-rob-progress',robProgress());sessionStorage.removeItem('7c-rob-departed');}catch{puzzleError.textContent='Could not save completion data.';return;}
+  try{for(const spec of spriteSpecs.filter(s=>s.key)){if(!completionRecorded(spec.key,true))localStorage.setItem(spec.key,'display');localStorage.setItem(cuePrefix+spec.slug,'1');}localStorage.setItem('7c-rob-progress',robProgress());sessionStorage.removeItem('7c-rob-departed');}catch{puzzleError.textContent='Could not save completion data.';return;}
   robPending=false;clearTimeout(robPoll);refreshSprites();
  }
  solved=true;resetStage='secret-unlock';dialBox.querySelectorAll('button').forEach(b=>b.disabled=true);
  document.querySelector('#puzzle-close').disabled=true;
+ if(['STATUS','PAPERS','PEGLEG','HELPME','MUTINY'].includes(code)){
+  playSecretUnlock(()=>{resetStage='done';puzzle.close();showLog(code)});return;
+ }
  if((code==='GUITAR'||code==='VIOLIN')){
   playSecretUnlock(()=>{try{window.VoyageMusic.toggle(code==='VIOLIN'?'violin':'guitar');}catch{puzzleError.textContent='Music setting unavailable.';solved=false;resetStage='idle';dialBox.querySelectorAll('button').forEach(b=>b.disabled=false);document.querySelector('#puzzle-close').disabled=false;return;}resetStage='done';puzzle.close();});return;
  }
@@ -225,10 +241,10 @@ robDialog.addEventListener('close',robStop);window.addEventListener('pagehide',r
 const robLines=["I recommend we set sail for Captain Kidd's Island! Apparently, there's some sort of competition over there. Oh, I love a little friendly competition! You guys go ahead. I'll find something to play on my guitar.", "I'd recommend Navigator's Point. There's a brilliant fellow named Alan Turing who can help you get your bearings. Between you and me, I've been navigating these waters for years and I still get turned around. But hey! That's why we have compasses!", "Next, I'd recommend the Seven Isles. Jenny Quickblade knows more about Davy and Madd Matt than just about anybody. She's a little intense. If she asks who's captaining your vessel, can you tell her it's Cap'n Bohinski Sr.? There's no need to get into too many details...", "Jenny's sending you to Buccaneer Bay? I hear there's a professor over there who's been studying human behavior. I've heard more bird-brained suggestions in my time. I'm at your service if that's where you want to head. I can see the Bay from here.", "Oh, we should absolutely visit Generatia! There's an actual wizard living at the top of that tower! My dad used to talk about him all the time. Used to be you had to be real important to see him. Folks don't ever ask to go there now...", "Royal Harbor! Oh, you're gonna love Her Majesty! She's a wonderful lady. Really understands people. You know, for all the extraordinary things we've discovered in these waters, I suspect she's got something particularly important to share with you. Give the Queen my best! I'll keep the boat here for you.", "Are you sure you want to go to the Far Shores? There's a fellow out there named Madd Matt. Two D's. Never trust a man with two D's, my dad always said. He's always looking toward the horizon, wondering what's coming next. Willin' to make deals with Davy, people say.", "Seven destinations! You did it, you guys! What a voyage we've had! I hope you've learned a few things about these waters, and maybe a few things about yourselves. Now, I realize I spent the entire voyage on the boat. But I DID learn a new tune!"],robFiles=['kidd','navigator','seven-isles','buccaneer','generatia','royal','far-shores','voyage-complete'];
 const robHint="You know, there's a peculiar brass compass out there. I've been told the librarians know how to operate it. Something about starting over if things go terribly wrong. I've fiddled with it myself. Haven't the foggiest. Probably best to get things right the first time, eh?";
 let robNext=-1,robPending=false,robPoll=0;
-function robProgress(){return spriteSpecs.filter(s=>s.key).map(s=>completionRecorded(s.key)?'1':'0').join('')}
+function robProgress(actual=false){return spriteSpecs.filter(s=>s.key).map(s=>completionRecorded(s.key,actual)?'1':'0').join('')}
 function robRecommend(guitar='greeting'){robUpdateBack();robNext=robProgress().indexOf('0');let i=robNext<0?7:robNext;robText.textContent=robLines[i];const go=document.querySelector('#rob-go');go.hidden=robNext<0;go.textContent=robNext<0?'':'Set sail for '+names[robNext];robPlay('rob-'+robFiles[i],guitar,()=>{if(i===6&&robSound()&&robDialog.open){robGuitar.src='Media/SFX/rob-guitar-davy.mp3';robGuitar.play().catch(()=>{})}});}
-function robOpen(manual=false){if(busy||encounter.open||puzzle.open||robDialog.open||previewSprites)return;robPending=false;try{localStorage.setItem('7c-rob-progress',robProgress());sessionStorage.removeItem('7c-rob-departed')}catch{}robUpdateBack();robDialog.showModal();if(manual&&robSound()){robText.textContent="Ope! Hey! There you are! Sorry, I was working on a little chord progression. So! Where are we headed?";document.querySelector('#rob-go').hidden=true;robPlay('rob-greeting','interrupted',()=>robRecommend(''));}else robRecommend();}
-function robSchedule(){if(previewSprites)return;let previous='',departed=false;try{previous=localStorage.getItem('7c-rob-progress')||'0000000';departed=sessionStorage.getItem('7c-rob-departed')==='1'}catch{}let now=robProgress();if(departed||[...now].some((v,i)=>v==='1'&&previous[i]!=='1'))robPending=true;if(!robPending)return;clearTimeout(robPoll);const check=()=>{if(!robPending)return;if(previewSprites){robPending=false;return;}if(document.hidden||busy||encounter.open||puzzle.open||robDialog.open||[...mountedSprites.values()].some(e=>e.awakening)||[...cueAudio].some(a=>!a.paused&&!a.ended)){robPoll=setTimeout(check,250);return;}robOpen();};robPoll=setTimeout(check,350);}
+function robOpen(manual=false){if(busy||encounter.open||puzzle.open||logbook.open||robDialog.open||previewSprites)return;robPending=false;try{localStorage.setItem('7c-rob-progress',robProgress());sessionStorage.removeItem('7c-rob-departed')}catch{}robUpdateBack();robDialog.showModal();if(manual&&robSound()){robText.textContent="Ope! Hey! There you are! Sorry, I was working on a little chord progression. So! Where are we headed?";document.querySelector('#rob-go').hidden=true;robPlay('rob-greeting','interrupted',()=>robRecommend(''));}else robRecommend();}
+function robSchedule(){if(previewSprites)return;let previous='',departed=false;try{previous=localStorage.getItem('7c-rob-progress')||'0000000';departed=sessionStorage.getItem('7c-rob-departed')==='1'}catch{}let now=robProgress();if(departed||[...now].some((v,i)=>v==='1'&&previous[i]!=='1'))robPending=true;if(!robPending)return;clearTimeout(robPoll);const check=()=>{if(!robPending)return;if(previewSprites){robPending=false;return;}if(document.hidden||busy||encounter.open||puzzle.open||logbook.open||robDialog.open||[...mountedSprites.values()].some(e=>e.awakening)||[...cueAudio].some(a=>!a.paused&&!a.ended)){robPoll=setTimeout(check,250);return;}robOpen();};robPoll=setTimeout(check,350);}
 document.querySelector('#rob-consult').onclick=()=>{if([...mountedSprites.values()].some(e=>e.awakening)){robPending=true;robSchedule();return;}robOpen(true)};
 marker.addEventListener('click',e=>{e.stopPropagation();document.querySelector('#rob-consult').click()});marker.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();document.querySelector('#rob-consult').click()}});
 document.querySelector('#rob-go').onclick=()=>{const i=robProgress().indexOf('0');robDialog.close();if(i>=0)sail(i,links[i].getAttribute('href'))};
@@ -240,4 +256,74 @@ robBack.onclick=()=>{if(robProgress().indexOf('0')<0){robStop();robDialog.close(
 
 document.querySelector('#sound-toggle').addEventListener('click',()=>{if(!soundOn)robStop()});
 window.addEventListener('pageshow',robSchedule);window.addEventListener('storage',robSchedule);window.addEventListener('pagehide',()=>clearTimeout(robPoll));robSchedule();
+// Captain’s Log v0.2. Set this to the existing domain-only web app URL.
+const registryURL = 'https://script.google.com/a/macros/dpsnc.net/s/AKfycbxPCkdhytBewLKLXc3fuD2_XJZuOxszxwm8fFsFmOIdpKtKg4o7B8F4WiqZnmlyCKPx/exec';
+const logbook=document.querySelector('#logbook'), logbody=document.querySelector('#logbody'),
+      loglink=document.querySelector('#loglink');
+let mutinyTimer;
+document.querySelector('#logclose').onclick=()=>logbook.close();
+logbook.onclose=()=>clearTimeout(mutinyTimer);
+window.addEventListener('pagehide',()=>clearTimeout(mutinyTimer));
+function logText(tag,text){
+ const node=document.createElement(tag);
+ node.textContent=text;logbody.append(node);return node;
+}
+function showLog(code,restore){
+ logbody.replaceChildren();loglink.hidden=true;loglink.removeAttribute('href');
+ const papers=code==='PAPERS', title=document.querySelector('#logtitle');
+ const ports=spriteSpecs.filter(s=>s.key);
+ if(restore){
+  title.textContent='Resume your voyage';
+  logText('p','Add '+(restore.split('1').length-1)+' saved completions to this browser? Existing progress stays aboard. Use a personal browser or reset after syncing on a shared device.');
+  const add=logText('button','Add to this map');
+  add.onclick=()=>{
+   try{
+    ports.forEach(({key},i)=>{if(restore[i+1]==='1')localStorage.setItem(key,'1')});
+    refreshSprites();logbook.close();robSchedule();
+   }catch{logText('p','Check browser storage permissions and try again.')}
+  };
+ }else if(code==='MUTINY'){
+  title.textContent='Cap’n Rob';
+  logText('p','Mutiny, is it? Perhaps ye ought to acquaint yerself with the consequences before entertaining such ambitions.');
+  loglink.href='https://en.wikipedia.org/wiki/Mutiny';loglink.target='_self';
+  loglink.textContent='Read about mutiny now';loglink.hidden=false;
+  mutinyTimer=setTimeout(()=>{if(logbook.open)location.assign(loglink.href)},8500);
+ }else if(code==='STATUS'||papers){
+  title.textContent=papers?'Your certificates':'Captain’s Log';
+  const bits=robProgress(true);
+  if(papers){
+   logText('p','Check your eligibility in the district record. Certificate generation and downloads are coming in a later release.');
+  }else{
+   logText('strong','This browser · '+(bits.split('1').length-1)+'/7 complete');
+   const list=logText('ol','');
+   names.forEach((name,i)=>{const item=document.createElement('li');item.textContent=name+' · '+(bits[i]==='1'?'Complete':'Pending');list.append(item)});
+   logText('small','Earned hours and Deep Dive status await a district record check. Guided earns 1 hour at 7/7. Explorer earns 3 total after the subsequent form.');
+   logText('p','Local progress only. Open the Log to see saved stops, earned hours and Deep Dive status. Choose Save there to sync this snapshot. Repeat after new stops and before resetting.');
+  }
+  logText('p','Sign in to Google with your @dpsnc.net account. If access fails, switch accounts and retry here. Free exploration needs no sign-in.');
+  if(/^https:\/\/script\.google\.com\/(?:a\/macros\/dpsnc\.net|macros)\/s\/[\w-]+\/exec$/.test(registryURL)){
+   loglink.href=registryURL+(papers?'?view=papers':'?view=status&voyage=v'+bits);
+   loglink.target='_blank';loglink.hidden=false;loglink.textContent=papers?'Check eligibility ↗':'Review and sync ↗';
+   logText('small','If the Log fails to open, retry later. Only the district record confirms credit.');
+  }else logText('strong','District Log connection pending setup. Continue exploring locally.');
+ }else{
+  title.textContent='Having a wee bit of trouble finding yer sea legs, are ye?';
+  for(const [topic,answer] of [
+   ['Finding your way','Choose a port on the map or Consult Cap’n Rob for the next stop. Finish the first six to open Far Shores.'],
+   ['Resuming your voyage','Select Resume Voyage on this browser. On another device, use STA X TUS and bring saved completions back from the Log.'],
+   ['Earning credit','Use STA X TUS to enroll and save. Seven stops earn one Guided hour. Explorer adds a subsequent Deep Dive Google Form for three hours total. The form is forthcoming. PAP X ERS checks eligibility.'],
+   ['Technical trouble','Turn Sound on and check the tab and device volume. Allow browser storage. If syncing fails, keep local progress, check your DPS account and retry STA X TUS.'],
+   ['Contact Madd Matt','Reply to your PD invitation or contact Madd Matt through the DSA Library Media Center. Include the port, device and error message.']
+  ]){
+   const d=logText('details',''), summary=document.createElement('summary');
+   summary.textContent=topic;d.append(summary,answer);
+  }
+ }
+ logbook.showModal();
+}
+const incoming=location.hash.match(/^#restore=(v[01]{7})$/);
+if(incoming){
+ history.replaceState(null,'',location.pathname+location.search);
+ showLog('restore',incoming[1]);
+}
 </script></body></html>
