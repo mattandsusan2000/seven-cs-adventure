@@ -13,7 +13,14 @@
 #logbook summary{cursor:pointer;font-weight:bold}
 #loglink,#logbody button{background:#f3e4bb;color:#263d42;border:1px solid #b59a59;border-radius:5px;padding:9px 12px;font:bold 15px Georgia;cursor:pointer}
 #logbook [hidden]{display:none!important}
-</style></head><body><nav><a class="control" href="index.html">Return to Harbor</a><button id="begin">Begin the Voyage</button><button id="resume" hidden>Resume Voyage</button><button id="rob-consult">Consult Cap’n Rob</button><button id="sound-toggle" aria-pressed="true">Sound: On</button></nav><p id="status" role="status">Choose a destination to set sail.</p><main class="chart"><svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" aria-label="Navigating the Seven C’s interactive voyage map"><image href="Media/seven-cs-overworld.webp" width="800" height="450" preserveAspectRatio="none"/><g id="living-overworld" pointer-events="none" aria-hidden="true"></g><g id="routes" pointer-events="none"><path class="route" d="M153 354 Q184 350 192 307"/><path class="route" d="M192 307 C201 277 180 241 204 216 Q240 211 246 173"/><path class="route" d="M246 173 Q252 185 245 196 Q208 202 199 237 Q194 272 219 283 L310 282"/><path class="route" d="M310 282 Q385 282 389 249 Q390 221 426 219 L464 211"/><path class="route" d="M464 211 Q451 222 445 251 Q435 282 455 300 Q495 310 535 292"/><path class="route" d="M535 292 Q553 283 564 249 Q573 220 547 212 Q530 194 553 184 L642 180"/><path class="route" d="M642 180 Q614 204 644 215 Q666 222 672 245 L682 278"/><path class="route shortcut" data-from="2" data-to="4" d="M246 173 Q262 168 279 175 Q292 203 350 214 L464 211"/><path class="route shortcut" data-from="1" data-to="5" d="M192 307 Q208 342 330 347 Q422 353 455 314 L535 292"/><path class="route shortcut" data-from="4" data-to="6" d="M464 211 Q486 151 525 150 Q547 176 568 181 L642 180"/><path class="route shortcut" data-from="5" data-to="7" d="M535 292 Q548 287 562 278 Q612 265 682 278"/></g><a class="stop" data-i="0" href="landscape.html" aria-label="Captain Kidd’s Island"><title>Captain Kidd’s Island</title><rect class="hit" x="34" y="272" width="105" height="62" rx="4"/><rect class="hit" x="8" y="143" width="155" height="129" rx="4"/><circle class="visited-dot" cx="133" cy="278" r="3.5"/></a>
+</style><style>
+#puzzle-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:8px}
+#puzzle-tools>*{font-size:clamp(14px,2vw,16px);padding:9px 12px}
+#puzzle-board[hidden]+#puzzle-tools,#puzzle:has(#puzzle-close:disabled) #puzzle-tools{display:none}
+#puzzle-board{max-width:max(240px,calc(95vh - 130px))}
+#map-save,#compass-save{background:linear-gradient(#ffedb6,#e9bf70);border-color:#caa153}
+#map-save:hover,#compass-save:hover{background:#fff4d7}
+</style></head><body><nav><a class="control" href="index.html">Return to Harbor</a><button id="begin">Begin the Voyage</button><button id="resume" hidden>Resume Voyage</button><button id="rob-consult">Consult Cap’n Rob</button><a class="control" id="map-save" target="_blank" rel="noopener noreferrer" aria-label="Save Progress in Captain’s Log (opens a new tab)">Save Progress ↗</a><button id="sound-toggle" aria-pressed="true">Sound: On</button></nav><p id="status" role="status">Choose a destination to set sail.</p><main class="chart"><svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" aria-label="Navigating the Seven C’s interactive voyage map"><image href="Media/seven-cs-overworld.webp" width="800" height="450" preserveAspectRatio="none"/><g id="living-overworld" pointer-events="none" aria-hidden="true"></g><g id="routes" pointer-events="none"><path class="route" d="M153 354 Q184 350 192 307"/><path class="route" d="M192 307 C201 277 180 241 204 216 Q240 211 246 173"/><path class="route" d="M246 173 Q252 185 245 196 Q208 202 199 237 Q194 272 219 283 L310 282"/><path class="route" d="M310 282 Q385 282 389 249 Q390 221 426 219 L464 211"/><path class="route" d="M464 211 Q451 222 445 251 Q435 282 455 300 Q495 310 535 292"/><path class="route" d="M535 292 Q553 283 564 249 Q573 220 547 212 Q530 194 553 184 L642 180"/><path class="route" d="M642 180 Q614 204 644 215 Q666 222 672 245 L682 278"/><path class="route shortcut" data-from="2" data-to="4" d="M246 173 Q262 168 279 175 Q292 203 350 214 L464 211"/><path class="route shortcut" data-from="1" data-to="5" d="M192 307 Q208 342 330 347 Q422 353 455 314 L535 292"/><path class="route shortcut" data-from="4" data-to="6" d="M464 211 Q486 151 525 150 Q547 176 568 181 L642 180"/><path class="route shortcut" data-from="5" data-to="7" d="M535 292 Q548 287 562 278 Q612 265 682 278"/></g><a class="stop" data-i="0" href="landscape.html" aria-label="Captain Kidd’s Island"><title>Captain Kidd’s Island</title><rect class="hit" x="34" y="272" width="105" height="62" rx="4"/><rect class="hit" x="8" y="143" width="155" height="129" rx="4"/><circle class="visited-dot" cx="133" cy="278" r="3.5"/></a>
 <a class="stop" data-i="1" href="compass.html" aria-label="Navigator’s Point"><title>Navigator’s Point</title><rect class="hit" x="141" y="160" width="84" height="51" rx="4"/><rect class="hit" x="102" y="79" width="157" height="81" rx="4"/><circle class="visited-dot" cx="219" cy="166" r="3.5"/></a>
 <a class="stop" data-i="2" href="seven-cs.html" aria-label="Seven Isles"><title>Seven Isles</title><rect class="hit" x="243" y="288" width="105" height="42" rx="4"/><rect class="hit" x="207" y="180" width="176" height="107" rx="4"/><circle class="visited-dot" cx="342" cy="294" r="3.5"/></a>
 <a class="stop" data-i="3" href="piracy.html" aria-label="Buccaneer Bay"><title>Buccaneer Bay</title><rect class="hit" x="354" y="152" width="90" height="57" rx="4"/><rect class="hit" x="279" y="69" width="243" height="83" rx="4"/><circle class="visited-dot" cx="438" cy="158" r="3.5"/></a>
@@ -22,7 +29,11 @@
 <a class="stop" data-i="6" href="horizon.html" aria-label="Far Shores"><title>Far Shores</title><rect class="hit" x="689" y="232" width="87" height="49" rx="4"/><rect class="hit" x="658" y="150" width="137" height="81" rx="4"/><circle class="visited-dot" cx="770" cy="238" r="3.5"/></a>
 <a class="secret" id="north" href="#north" aria-label="Visit the frozen runway"><title>Frozen runway</title><rect class="hit" x="203" y="26" width="32" height="26" rx="4"/></a><a class="secret" href="dive-deeper.html" aria-label="Dive Deeper"><title>Dive Deeper</title><rect class="hit" x="659" y="311" width="54" height="34" rx="4"/></a><a class="secret" id="mystery-compass" href="#mystery-compass" aria-label="Inspect mysterious compass"><rect class="hit" x="551" y="296" width="72" height="57" rx="5"/></a><g id="marker" role="button" tabindex="0" aria-label="Consult Captain Rob" style="cursor:pointer" pointer-events="all"><g id="heading"><g id="ship-wake" opacity="0" fill="none" stroke="#b9efff" stroke-width="2" stroke-linecap="round"><path d="M-22 1 Q-32 3 -47 0"/><path d="M-24 6 Q-37 10 -53 5"/></g><g class="shipbob"><image href="Media/voyage-ship.png" x="-16" y="-28" width="32" height="30.4" preserveAspectRatio="xMidYMax meet"/></g></g></g></svg></main><dialog id="encounter" aria-labelledby="encounter-title"><button class="encounter-close" id="encounter-close" aria-label="Close encounter">×</button><div class="encounter-grid"><img id="encounter-portrait" alt="Captain Kidd"><div><div class="eyebrow" id="encounter-place"></div><h2 id="encounter-title"></h2><div id="encounter-text"></div><div class="encounter-controls"><button id="encounter-replay">Replay voice</button><a id="encounter-action" class="control primary" href="landscape.html">ALL ABOARD!</a></div><p id="voice-status" class="voice-status" aria-live="polite"></p></div></div></dialog>
 
-<dialog id="puzzle" aria-labelledby="puzzle-title"><button id="puzzle-close" class="encounter-close" aria-label="Close compass">×</button><h2 id="puzzle-title">The Mysterious Compass</h2><div id="puzzle-board"><img src="Media/Environment/compass-puzzle.lossless.webp" alt="Ornate brass nautical combination compass" draggable="false"><div class="dials" id="dials"></div></div><div id="reset-reply" hidden><img src="Media/Characters/jenny-quickblade.lossless.webp" alt="Jenny Quickblade"><p>Well, aren't you clever. I wish I could remember you did this!</p><button id="reset-done">Return to the Voyage</button></div><p id="puzzle-error" role="status"></p></dialog>
+<dialog id="puzzle" aria-labelledby="puzzle-title"><button id="puzzle-close" class="encounter-close" aria-label="Close compass">×</button><h2 id="puzzle-title">The Mysterious Compass</h2><div id="puzzle-board"><img src="Media/Environment/compass-puzzle.lossless.webp" alt="Ornate brass nautical combination compass" draggable="false"><div class="dials" id="dials"></div></div><div id="puzzle-tools" role="group" aria-label="Captain’s Log shortcuts">
+<a class="control" id="compass-save" target="_blank" rel="noopener noreferrer" aria-label="Save Progress in Captain’s Log (opens a new tab)">Save Progress ↗</a>
+<button id="compass-status">Status</button>
+<button id="compass-papers">Certificates</button>
+</div><div id="reset-reply" hidden><img src="Media/Characters/jenny-quickblade.lossless.webp" alt="Jenny Quickblade"><p>Well, aren't you clever. I wish I could remember you did this!</p><button id="reset-done">Return to the Voyage</button></div><p id="puzzle-error" role="status"></p></dialog>
 <dialog id="logbook" aria-labelledby="logtitle"><div class="rob-layout">
 <img src="Media/Characters/captain-bohinski.webp" alt="Cap’n Rob">
 <div><small>CAP’N ROB • NAVIGATOR’S COMPASS</small><h2 id="logtitle"></h2>
@@ -302,7 +313,7 @@ function showLog(code,restore){
   }
   logText('p','Sign in to Google with your @dpsnc.net account. If access fails, switch accounts and retry here. Free exploration needs no sign-in.');
   if(/^https:\/\/script\.google\.com\/(?:a\/macros\/dpsnc\.net|macros)\/s\/[\w-]+\/exec$/.test(registryURL)){
-   loglink.href=registryURL+(papers?'?view=papers':'?view=status&voyage=v'+bits);
+   loglink.href=papers?registryURL+'?view=papers':progressURL(bits);
    loglink.target='_blank';loglink.hidden=false;loglink.textContent=papers?'Check eligibility ↗':'Review and sync ↗';
    logText('small','If the Log fails to open, retry later. Only the district record confirms credit.');
   }else logText('strong','District Log connection pending setup. Continue exploring locally.');
@@ -320,6 +331,21 @@ function showLog(code,restore){
   }
  }
  logbook.showModal();
+}
+// Refresh the seven flags at activation, including keyboard and middle clicks.
+function progressURL(bits){return registryURL+'?view=status&voyage=v'+bits}
+for(const id of ['map-save','compass-save']){
+ const link=document.querySelector('#'+id);
+ const refresh=()=>{link.href=progressURL(robProgress(true))};
+ refresh();
+ link.onclick=link.onauxclick=link.oncontextmenu=link.onfocus=refresh;
+}
+for(const [id,code] of [['compass-status','STATUS'],['compass-papers','PAPERS']]){
+ document.querySelector('#'+id).onclick=()=>{
+  if(solved)return;
+  puzzle.close();
+  showLog(code);
+ };
 }
 const incoming=location.hash.match(/^#restore=(v[01]{7})$/);
 if(incoming){
