@@ -14,12 +14,31 @@
 #loglink,#logbody button{background:#f3e4bb;color:#263d42;border:1px solid #b59a59;border-radius:5px;padding:9px 12px;font:bold 15px Georgia;cursor:pointer}
 #logbook [hidden]{display:none!important}
 </style><style>
-#puzzle-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:8px}
-#puzzle-tools>*{font-size:clamp(14px,2vw,16px);padding:9px 12px}
-#puzzle-board[hidden]+#puzzle-tools,#puzzle:has(#puzzle-close:disabled) #puzzle-tools{display:none}
-#puzzle-board{max-width:max(240px,calc(95vh - 130px))}
 #map-save,#compass-save{background:linear-gradient(#ffedb6,#e9bf70);border-color:#caa153}
 #map-save:hover,#compass-save:hover{background:#fff4d7}
+/* Approved 1165 x 1350 instrument. All coordinates scale with the art. */
+#puzzle{width:min(760px,97vw,calc(80vh - 34px));width:min(760px,97vw,max(330px,calc(80dvh - 34px)));padding:6px;background:#002831}
+#puzzle-title{padding:3px 0 6px}
+#puzzle-close{z-index:4;top:4px;right:5px}
+#puzzle-board{aspect-ratio:1165/1350;max-width:none}
+#puzzle-board>img{border-radius:6px}
+#puzzle-board .dial button{width:8.25%;height:5.4%}
+#puzzle-board .dial button:first-child{top:40.85%}
+#puzzle-board .dial button:last-child{top:53.52%}
+#puzzle-board .dial output{top:46.28%;height:7.07%;width:7.16%;font:bold 6.9cqw/1 Georgia,serif;color:#201109;background:linear-gradient(#eab061,#ffe8b5 20%,#fff1cf 48%,#ffeac0 72%,#edb266);box-shadow:inset 0 0 .6cqw #8a4816a6;overflow:hidden}
+#puzzle-board .dial output.original-face{opacity:0}
+#puzzle-tools{position:absolute;inset:0;pointer-events:none}
+#puzzle-tools>*{position:absolute;pointer-events:auto;display:block;overflow:hidden;white-space:nowrap;text-indent:-9999px;cursor:pointer;border:0;padding:0;margin:0;border-radius:4cqw;box-shadow:none;background:transparent;transition:transform .09s,filter .12s}
+#puzzle:has(#puzzle-close:disabled) #puzzle-tools>*{pointer-events:none;visibility:hidden}
+#puzzle-tools>*:is(:hover,:focus-visible,:active){background-image:url("Media/Environment/compass-jewels-v022.png");background-position:var(--position);background-size:var(--scale);filter:brightness(1.16) saturate(1.13) drop-shadow(0 0 .55cqw #ffd578)}
+#puzzle-tools>*:focus-visible{outline:3px solid ivory;outline-offset:1px}
+#puzzle-tools>*:active{transform:translateY(.48cqw) scale(.974);filter:brightness(.85);box-shadow:0 -.5cqw .35cqw #321600}
+#puzzle-board::after{content:"";position:absolute;left:50.04%;top:22.74%;width:6.6%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;border-radius:50%;background:radial-gradient(#fffbdc,#ff516d66 47%,transparent 72%);opacity:0}
+#puzzle-board:has(.dial button:active)::after,#puzzle-board:has(#puzzle-tools>*:hover)::after,#puzzle:has(#puzzle-close:disabled) #puzzle-board::after{opacity:.84;box-shadow:0 0 2cqw #ff4747}
+@media(prefers-reduced-motion:reduce){#puzzle-tools>*{transition:none}#puzzle-tools>*:active{transform:none}}
+#puzzle-tools #compass-save{left:7.12446%;top:74.88889%;width:28.66953%;height:13.33333%;--scale:348.80240% 750.00000%;--position:9.98797% 86.41026%}
+#puzzle-tools #compass-status{left:36.90987%;top:74.88889%;width:23.17597%;height:13.33333%;--scale:431.48148% 750.00000%;--position:48.04469% 86.41026%}
+#puzzle-tools #compass-papers{left:61.03004%;top:74.88889%;width:31.93133%;height:13.33333%;--scale:313.17204% 750.00000%;--position:89.65952% 86.41026%}
 </style></head><body><nav><a class="control" href="index.html">Return to Harbor</a><button id="begin">Begin the Voyage</button><button id="resume" hidden>Resume Voyage</button><button id="rob-consult">Consult Cap’n Rob</button><a class="control" id="map-save" target="_blank" rel="noopener noreferrer" aria-label="Save Progress in Captain’s Log (opens a new tab)">Save Progress ↗</a><button id="sound-toggle" aria-pressed="true">Sound: On</button></nav><p id="status" role="status">Choose a destination to set sail.</p><main class="chart"><svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" aria-label="Navigating the Seven C’s interactive voyage map"><image href="Media/seven-cs-overworld.webp" width="800" height="450" preserveAspectRatio="none"/><g id="living-overworld" pointer-events="none" aria-hidden="true"></g><g id="routes" pointer-events="none"><path class="route" d="M153 354 Q184 350 192 307"/><path class="route" d="M192 307 C201 277 180 241 204 216 Q240 211 246 173"/><path class="route" d="M246 173 Q252 185 245 196 Q208 202 199 237 Q194 272 219 283 L310 282"/><path class="route" d="M310 282 Q385 282 389 249 Q390 221 426 219 L464 211"/><path class="route" d="M464 211 Q451 222 445 251 Q435 282 455 300 Q495 310 535 292"/><path class="route" d="M535 292 Q553 283 564 249 Q573 220 547 212 Q530 194 553 184 L642 180"/><path class="route" d="M642 180 Q614 204 644 215 Q666 222 672 245 L682 278"/><path class="route shortcut" data-from="2" data-to="4" d="M246 173 Q262 168 279 175 Q292 203 350 214 L464 211"/><path class="route shortcut" data-from="1" data-to="5" d="M192 307 Q208 342 330 347 Q422 353 455 314 L535 292"/><path class="route shortcut" data-from="4" data-to="6" d="M464 211 Q486 151 525 150 Q547 176 568 181 L642 180"/><path class="route shortcut" data-from="5" data-to="7" d="M535 292 Q548 287 562 278 Q612 265 682 278"/></g><a class="stop" data-i="0" href="landscape.html" aria-label="Captain Kidd’s Island"><title>Captain Kidd’s Island</title><rect class="hit" x="34" y="272" width="105" height="62" rx="4"/><rect class="hit" x="8" y="143" width="155" height="129" rx="4"/><circle class="visited-dot" cx="133" cy="278" r="3.5"/></a>
 <a class="stop" data-i="1" href="compass.html" aria-label="Navigator’s Point"><title>Navigator’s Point</title><rect class="hit" x="141" y="160" width="84" height="51" rx="4"/><rect class="hit" x="102" y="79" width="157" height="81" rx="4"/><circle class="visited-dot" cx="219" cy="166" r="3.5"/></a>
 <a class="stop" data-i="2" href="seven-cs.html" aria-label="Seven Isles"><title>Seven Isles</title><rect class="hit" x="243" y="288" width="105" height="42" rx="4"/><rect class="hit" x="207" y="180" width="176" height="107" rx="4"/><circle class="visited-dot" cx="342" cy="294" r="3.5"/></a>
@@ -29,11 +48,11 @@
 <a class="stop" data-i="6" href="horizon.html" aria-label="Far Shores"><title>Far Shores</title><rect class="hit" x="689" y="232" width="87" height="49" rx="4"/><rect class="hit" x="658" y="150" width="137" height="81" rx="4"/><circle class="visited-dot" cx="770" cy="238" r="3.5"/></a>
 <a class="secret" id="north" href="#north" aria-label="Visit the frozen runway"><title>Frozen runway</title><rect class="hit" x="203" y="26" width="32" height="26" rx="4"/></a><a class="secret" href="dive-deeper.html" aria-label="Dive Deeper"><title>Dive Deeper</title><rect class="hit" x="659" y="311" width="54" height="34" rx="4"/></a><a class="secret" id="mystery-compass" href="#mystery-compass" aria-label="Inspect mysterious compass"><rect class="hit" x="551" y="296" width="72" height="57" rx="5"/></a><g id="marker" role="button" tabindex="0" aria-label="Consult Captain Rob" style="cursor:pointer" pointer-events="all"><g id="heading"><g id="ship-wake" opacity="0" fill="none" stroke="#b9efff" stroke-width="2" stroke-linecap="round"><path d="M-22 1 Q-32 3 -47 0"/><path d="M-24 6 Q-37 10 -53 5"/></g><g class="shipbob"><image href="Media/voyage-ship.png" x="-16" y="-28" width="32" height="30.4" preserveAspectRatio="xMidYMax meet"/></g></g></g></svg></main><dialog id="encounter" aria-labelledby="encounter-title"><button class="encounter-close" id="encounter-close" aria-label="Close encounter">×</button><div class="encounter-grid"><img id="encounter-portrait" alt="Captain Kidd"><div><div class="eyebrow" id="encounter-place"></div><h2 id="encounter-title"></h2><div id="encounter-text"></div><div class="encounter-controls"><button id="encounter-replay">Replay voice</button><a id="encounter-action" class="control primary" href="landscape.html">ALL ABOARD!</a></div><p id="voice-status" class="voice-status" aria-live="polite"></p></div></div></dialog>
 
-<dialog id="puzzle" aria-labelledby="puzzle-title"><button id="puzzle-close" class="encounter-close" aria-label="Close compass">×</button><h2 id="puzzle-title">The Mysterious Compass</h2><div id="puzzle-board"><img src="Media/Environment/compass-puzzle.lossless.webp" alt="Ornate brass nautical combination compass" draggable="false"><div class="dials" id="dials"></div></div><div id="puzzle-tools" role="group" aria-label="Captain’s Log shortcuts">
+<dialog id="puzzle" aria-labelledby="puzzle-title"><button id="puzzle-close" class="encounter-close" aria-label="Close compass">×</button><h2 id="puzzle-title">The Mysterious Compass</h2><div id="puzzle-board"><img src="Media/Environment/compass-jewels-v022.png" alt="Ornate brass nautical combination compass" draggable="false"><div class="dials" id="dials"></div><div id="puzzle-tools" role="group" aria-label="Captain’s Log shortcuts">
 <a class="control" id="compass-save" target="_blank" rel="noopener noreferrer" aria-label="Save Progress in Captain’s Log (opens a new tab)">Save Progress ↗</a>
 <button id="compass-status">Status</button>
 <button id="compass-papers">Certificates</button>
-</div><div id="reset-reply" hidden><img src="Media/Characters/jenny-quickblade.lossless.webp" alt="Jenny Quickblade"><p>Well, aren't you clever. I wish I could remember you did this!</p><button id="reset-done">Return to the Voyage</button></div><p id="puzzle-error" role="status"></p></dialog>
+</div></div><div id="reset-reply" hidden><img src="Media/Characters/jenny-quickblade.lossless.webp" alt="Jenny Quickblade"><p>Well, aren't you clever. I wish I could remember you did this!</p><button id="reset-done">Return to the Voyage</button></div><p id="puzzle-error" role="status"></p></dialog>
 <dialog id="logbook" aria-labelledby="logtitle"><div class="rob-layout">
 <img src="Media/Characters/captain-bohinski.webp" alt="Cap’n Rob">
 <div><small>CAP’N ROB • NAVIGATOR’S COMPASS</small><h2 id="logtitle"></h2>
@@ -211,8 +230,8 @@ function playSecretUnlock(next){
 }
 compassUnlock.addEventListener('ended',finishCompassUnlock);compassUnlock.addEventListener('error',finishCompassUnlock);resetVoice.addEventListener('ended',finishReset);
 const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ', initialCode='ESENNE', solution='DSALMC', secretCodes=[solution,'ENABLE','GUGINO','GUITAR','VIOLIN','STATUS','PAPERS','PEGLEG','HELPME','MUTINY'];let letters=[],solved=false;
-function openPuzzle(){if(busy||encounter.open||puzzle.open)return;letters=[...initialCode];resetReply.querySelector('img').src='Media/Characters/jenny-quickblade.lossless.webp';resetReply.querySelector('img').alt='Jenny Quickblade';resetReply.querySelector('p').textContent="Well, aren't you clever. I wish I could remember you did this!";solved=false;resetStage='idle';document.querySelector('#puzzle-close').disabled=false;document.querySelector('#reset-done').disabled=false;document.querySelector('#reset-done').onclick=finishReset;puzzleBoard.hidden=false;resetReply.hidden=true;puzzleError.textContent='';dialBox.replaceChildren();letters.forEach((letter,i)=>{if(i===3){const sep=document.createElement('span');sep.className='dial-sep';sep.textContent='×';dialBox.append(sep);}const dial=document.createElement('div');dial.className='dial';dial.style.setProperty('--x',[19.85,30.05,40.02,60.2,70.55,80.6][i]+'%');const up=document.createElement('button'),down=document.createElement('button'),out=document.createElement('output');up.textContent='▲';down.textContent='▼';up.setAttribute('aria-label',`Next letter ${i+1}`);down.setAttribute('aria-label',`Previous letter ${i+1}`);out.textContent=letter;out.setAttribute('aria-label',`Letter ${i+1}`);out.setAttribute('aria-live','polite');up.onclick=()=>turnLetter(i,1,out);down.onclick=()=>turnLetter(i,-1,out);dial.append(up,out,down);dialBox.append(dial);});puzzle.showModal();}
-function turnLetter(i,delta,out){if(solved)return;letters[i]=alphabet[(alphabet.indexOf(letters[i])+delta+26)%26];out.textContent=letters[i];playCompassClick(i,letters[i]);const code=letters.join('');if(code===solution)resetVoyage();else if(secretCodes.includes(code))otherSecret(code);}
+function openPuzzle(){if(busy||encounter.open||puzzle.open)return;letters=[...initialCode];resetReply.querySelector('img').src='Media/Characters/jenny-quickblade.lossless.webp';resetReply.querySelector('img').alt='Jenny Quickblade';resetReply.querySelector('p').textContent="Well, aren't you clever. I wish I could remember you did this!";solved=false;resetStage='idle';document.querySelector('#puzzle-close').disabled=false;document.querySelector('#reset-done').disabled=false;document.querySelector('#reset-done').onclick=finishReset;puzzleBoard.hidden=false;resetReply.hidden=true;puzzleError.textContent='';dialBox.replaceChildren();letters.forEach((letter,i)=>{if(i===3){const sep=document.createElement('span');sep.className='dial-sep';sep.textContent='×';dialBox.append(sep);}const dial=document.createElement('div');dial.className='dial';dial.style.setProperty('--x',[284,384,484,687,788,889][i]*100/1165+'%');const up=document.createElement('button'),down=document.createElement('button'),out=document.createElement('output');up.textContent='▲';down.textContent='▼';up.setAttribute('aria-label',`Next letter ${i+1}`);down.setAttribute('aria-label',`Previous letter ${i+1}`);out.textContent=letter;out.className="original-face";out.setAttribute('aria-label',`Letter ${i+1}`);out.setAttribute('aria-live','polite');up.onclick=()=>turnLetter(i,1,out);down.onclick=()=>turnLetter(i,-1,out);dial.append(up,out,down);dialBox.append(dial);});puzzle.showModal();}
+function turnLetter(i,delta,out){if(solved)return;letters[i]=alphabet[(alphabet.indexOf(letters[i])+delta+26)%26];out.textContent=letters[i];out.className=letters[i]===initialCode[i]?"original-face":"";playCompassClick(i,letters[i]);const code=letters.join('');if(code===solution)resetVoyage();else if(secretCodes.includes(code))otherSecret(code);}
 // Additional secret combinations; no changes to port geometry or sprite registration.
 const secretVoice=new Audio(), royalFanfare=new Audio('Media/SFX/queen-fanfare.mp3');
 function otherSecret(code){
@@ -347,6 +366,12 @@ for(const [id,code] of [['compass-status','STATUS'],['compass-papers','PAPERS']]
   showLog(code);
  };
 }
+// Reuse the existing mechanical click, respecting the map mute switch.
+document.querySelector('#puzzle-tools').addEventListener('click',e=>{
+ if(!soundOn||solved||!e.target.closest('button,a'))return;
+ const tap=compassClick.cloneNode();
+ tap.play().catch(()=>{});
+},true);
 const incoming=location.hash.match(/^#restore=(v[01]{7})$/);
 if(incoming){
  history.replaceState(null,'',location.pathname+location.search);
