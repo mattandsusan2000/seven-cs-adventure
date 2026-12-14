@@ -290,10 +290,38 @@ window.addEventListener('pageshow',robSchedule);window.addEventListener('storage
 const registryURL = 'https://script.google.com/a/macros/dpsnc.net/s/AKfycbxPCkdhytBewLKLXc3fuD2_XJZuOxszxwm8fFsFmOIdpKtKg4o7B8F4WiqZnmlyCKPx/exec';
 const logbook=document.querySelector('#logbook'), logbody=document.querySelector('#logbody'),
       loglink=document.querySelector('#loglink');
-let mutinyTimer;
+let mutinyTimer,mutinyVoice=null;
+function stopMutiny(){
+ clearTimeout(mutinyTimer);
+ if(mutinyVoice){
+  mutinyVoice.onended=mutinyVoice.onplaying=mutinyVoice.onerror=mutinyVoice.onwaiting=null;
+  mutinyVoice.pause();mutinyVoice=null;
+ }
+}
+function startMutiny(){
+ stopMutiny();
+ const target=loglink.href;
+ function leave(){
+  if(!logbook.open||loglink.href!==target)return;
+  stopMutiny();location.assign(target);
+ }
+ mutinyTimer=setTimeout(leave,8500);
+ if(!soundOn)return;
+ const voice=mutinyVoice=new Audio('Media/Characters/Voice/rob-mutiny.mp3');
+ voice.onplaying=()=>clearTimeout(mutinyTimer);
+ voice.onended=leave;
+ voice.onwaiting=()=>{clearTimeout(mutinyTimer);mutinyTimer=setTimeout(leave,8500)};
+ function unavailable(){
+  if(mutinyVoice!==voice)return;
+  voice.pause();
+  if(voice.currentTime>0){clearTimeout(mutinyTimer);mutinyTimer=setTimeout(leave,8500)}
+ }
+ voice.onerror=unavailable;
+ voice.play().catch(unavailable);
+}
 document.querySelector('#logclose').onclick=()=>logbook.close();
-logbook.onclose=()=>clearTimeout(mutinyTimer);
-window.addEventListener('pagehide',()=>clearTimeout(mutinyTimer));
+logbook.onclose=stopMutiny;
+window.addEventListener('pagehide',stopMutiny);
 function logText(tag,text){
  const node=document.createElement(tag);
  node.textContent=text;logbody.append(node);return node;
@@ -317,7 +345,7 @@ function showLog(code,restore){
   logText('p','Mutiny, is it? Perhaps ye ought to acquaint yerself with the consequences before entertaining such ambitions.');
   loglink.href='https://en.wikipedia.org/wiki/Mutiny';loglink.target='_self';
   loglink.textContent='Read about mutiny now';loglink.hidden=false;
-  mutinyTimer=setTimeout(()=>{if(logbook.open)location.assign(loglink.href)},8500);
+  startMutiny();
  }else if(code==='STATUS'||papers){
   title.textContent=papers?'Your certificates':'Captain’s Log';
   const bits=robProgress(true);
