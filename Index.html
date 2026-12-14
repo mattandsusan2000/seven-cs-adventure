@@ -1,72 +1,11 @@
-<!doctype html><html lang="en"><head><base target="_top"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+<!doctype html><html lang="en"><head><title>Navigating the Seven C’s</title><link rel="icon" href="favicon.ico" type="image/x-icon"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
 *{box-sizing:border-box}body{background:#102e3a;color:#f5e7c5;font:17px/1.5 Georgia,serif;margin:0}main{max-width:760px;margin:40px auto;padding:24px}header{border-bottom:1px solid #c8a96a;margin-bottom:20px}h1{font-size:2.5rem;margin:0}small{color:#dcc69b}section{border:1px solid #a98b55;background:#193e49;padding:20px;margin:16px 0;border-radius:8px}button,a{color:#172f39;background:#f0dfb4;border:1px solid #c8a96a;padding:12px 18px;border-radius:5px;font:bold 16px Georgia;text-decoration:none;display:inline-block;margin:5px 5px 5px 0;cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:3px}#message{min-height:2em} [hidden]{display:none!important}
 li{padding:3px}h2{margin:0}#identity{overflow-wrap:anywhere}
-</style></head><body><main data-offer="<?= offer ?>" data-view="<?= view ?>">
-<header><small>NAVIGATING THE SEVEN C’S</small><h1>Captain’s Log</h1></header>
-<p>Sign in to Google with your @dpsnc.net account. If Google denies access, switch accounts and reopen the Compass link.</p>
-<p id="message" role="status"></p>
-<section id="panel" hidden>
-<small id="identity"></small><h2 id="credit"></h2>
-<p id="route"></p><ol id="ports"></ol><p id="deep"></p>
-<p id="papers" hidden></p>
-<div id="actions"><p id="offer"></p>
-<button id="guided"></button><button id="explorer"></button>
-<p><small>Save only your own work. Saving keeps your district email, voyage, milestones and dates in a private register. Explorer upgrades preserve Guided credit.</small></p></div>
-<a id="resume" hidden>Bring saved completions to this map</a>
-</section>
-<button id="refresh">Refresh saved record</button><a id="free">Explore freely</a>
-<p>Free exploration needs no registration. Return to STA X TUS after new stops to send an updated snapshot.</p></main>
-<script>
-const el=id=>document.getElementById(id);
-const {offer,view}=document.querySelector('main').dataset;
-const mapURL='https://mattandsusan2000.github.io/seven-cs-adventure/map.html';
-el('free').href=mapURL;
-const names=['Captain Kidd’s Island','Navigator’s Point','Seven Isles','Buccaneer Bay','Generatia','Royal Harbor','Far Shores'];
-let request=0;
-function render(s,saved){
-  const count=s.mask.split('1').length-1;
-  el('identity').textContent='DPS • '+s.email;
-  el('credit').textContent=count+'/7 saved · '+s.hours+' hour'+(s.hours===1?'':'s')+' earned';
-  el('route').textContent=(s.pathway==='explorer'?'Explorer’s Voyage':s.pathway?'Guided Voyage':'Unregistered')+
-    (count<7?' · Guided credit pending':' · Guided complete');
-  el('ports').replaceChildren(...names.map((name,i)=>{
-    const li=document.createElement('li');
-    li.textContent=name+' · '+(s.mask[i+1]==='1'?'Saved':offer[i+1]==='1'?'Pending save':'Incomplete');
-    return li;
-  }));
-  el('deep').textContent=s.deep?'Deep Dive complete · 3 hours total.':
-    'Deep Dive pending. After Guided completion, Explorer requires a subsequent Google Form for 3 hours total. The form is not available yet.';
-  el('papers').hidden=view!=='papers';
-  el('papers').textContent=(s.hours?'Eligible for '+s.hours+' hour'+(s.hours===1?'':'s')+'. ':'Credit pending. ')+'Certificate generation and retrieval are planned for a later release.';
-  el('actions').hidden=view==='papers';
-  el('offer').textContent=offer?'Review this map snapshot and your account before saving.':'No map snapshot. You can enroll here. To send progress, use STA X TUS.';
-  el('guided').hidden=s.pathway==='explorer';
-  el('guided').textContent=s.pathway?'Save Guided progress':'Enroll in Guided · save';
-  el('explorer').textContent=s.pathway==='explorer'?'Save Explorer progress':s.pathway?'Upgrade to Explorer · save':'Enroll in Explorer · save';
-  el('resume').hidden=!count;
-  el('resume').href=mapURL+'#restore='+s.mask;
-  el('panel').hidden=false;
-  el('message').textContent=saved?'Synchronized. The register confirmed your saved record.':'Showing the district record. Reading this page saves nothing.';
-}
-function run(pathway){
-  const id=++request;
-  el('panel').hidden=true;el('refresh').disabled=true;
-  el('message').textContent='Checking the district register…';
-  function fail(e){
-    if(id!==request)return;
-    request++;el('refresh').disabled=false;
-    el('message').textContent='Unable to confirm the record. Check your DPS sign-in and connection, then refresh. '+(e?.message||'');
-  }
-  const timer=setTimeout(()=>fail(),20000);
-  try{
-    const rpc=google.script.run.withFailureHandler(fail).withSuccessHandler(s=>{
-      if(id!==request)return;
-      clearTimeout(timer);el('refresh').disabled=false;render(s,!!pathway);
-    });
-    if(pathway)rpc.saveVoyage(pathway,offer||'v0000000');else rpc.getStatus();
-  }catch(e){fail(e)}
-}
-for(const p of ['guided','explorer'])el(p).onclick=()=>run(p);
-el('refresh').onclick=()=>run();
-run();
-</script></body></html>
+</style></head><body><main>
+<header><small>NAVIGATING THE SEVEN C’S</small><h1>Begin the Adventure</h1></header>
+<section><h2>Explore freely</h2><p>Meet Cap’n Rob in the harbor and set sail. No registration required.</p>
+<a href="index-legacy.html">Explore freely</a></section>
+<section><h2>Professional development</h2><p>Sign in with your DPS Google account to enroll or check your saved progress. The Guided Voyage earns one hour. The Explorer’s Voyage adds a follow-up Deep Dive for three hours total.</p>
+<a href="https://script.google.com/a/macros/dpsnc.net/s/AKfycbxPCkdhytBewLKLXc3fuD2_XJZuOxszxwm8fFsFmOIdpKtKg4o7B8F4WiqZnmlyCKPx/exec">Open Captain’s Log</a></section>
+<a href="map.html">Resume on this browser</a>
+</main></body></html>
