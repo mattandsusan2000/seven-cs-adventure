@@ -350,7 +350,7 @@ function showLog(code,restore){
   title.textContent=papers?'Your certificates':'Captain’s Log';
   const bits=robProgress(true);
   if(papers){
-   logText('p','Check your eligibility in the district record. Certificate generation and downloads are coming in a later release.');
+   logText('p','Sign in with your DPS account to review your name and download earned certificates. Explorer’s three hours include the Guided hour.');
   }else{
    logText('strong','This browser · '+(bits.split('1').length-1)+'/7 complete');
    const list=logText('ol','');
@@ -361,7 +361,7 @@ function showLog(code,restore){
   logText('p','Sign in to Google with your @dpsnc.net account. If access fails, switch accounts and retry here. Free exploration needs no sign-in.');
   if(/^https:\/\/script\.google\.com\/(?:a\/macros\/dpsnc\.net|macros)\/s\/[\w-]+\/exec$/.test(registryURL)){
    loglink.href=papers?registryURL+'?view=papers':progressURL(bits);
-   loglink.target='_blank';loglink.hidden=false;loglink.textContent=papers?'Check eligibility ↗':'Review and sync ↗';
+   loglink.target='_blank';loglink.hidden=false;loglink.textContent=papers?'Open my certificates ↗':'Review and sync ↗';
    logText('small','If the Log fails to open, retry later. Only the district record confirms credit.');
   }else logText('strong','District Log connection pending setup. Continue exploring locally.');
  }else{
