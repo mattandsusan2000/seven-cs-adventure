@@ -256,7 +256,7 @@ function otherSecret(code){
  const show=()=>{if(resetStage!=='secret'||!resetReply.hidden)return;clearTimeout(resetTimer);royalFanfare.pause();puzzleBoard.hidden=true;resetReply.hidden=false;const done=document.querySelector('#reset-done');done.hidden=false;done.disabled=false;done.onclick=finish;line.setAttribute('tabindex','-1');line.focus();secretVoice.src='Media/Characters/Voice/'+(queen?'queen-admonishment.mp3':'davy-enable.mp3');secretVoice.onended=finish;if(soundOn){secretVoice.play().catch(()=>{});}};
  playSecretUnlock(()=>{if(queen&&soundOn){royalFanfare.currentTime=0;royalFanfare.onended=show;royalFanfare.onerror=show;resetTimer=setTimeout(show,5000);royalFanfare.play().catch(show);}else show();});
 }
-function resetVoyage(){if(solved)return;try{for(const storage of [localStorage,sessionStorage]){for(const key of ['7c-overworld-position-v02','7c-position','7c-visited','7c-nick-visits','7c-piracy-complete','7c-seven-isles-complete','kidd-debrief','7c-turing-arrival','7c-turing-compass-complete','7c-skinner-ledger-v01','7c-generatia-complete','7c-royal-harbor-complete','7c-far-shores-complete','7c-moby-cue-pending','7c-rob-progress','7c-rob-departed','7c-guitar-enabled','7c-guitar-time','7c-music-track',...spriteSpecs.map(s=>cuePrefix+s.slug)])storage.removeItem(key);}}catch{puzzleError.textContent='Could not clear saved voyage data. Please check browser storage permissions.';return;}window.VoyageMusic?.sync();solved=true;resetStage='unlock';dialBox.querySelectorAll('button').forEach(button=>button.disabled=true);document.querySelector('#puzzle-close').disabled=true;document.querySelector('#reset-done').disabled=true;stopSea();stopCues();stopNickEffects();audio.pause();if(soundOn){compassUnlock.currentTime=0;resetTimer=setTimeout(showResetJenny,12000);compassUnlock.play().catch(()=>{clearTimeout(resetTimer);resetTimer=setTimeout(showResetJenny,4000);});}else resetTimer=setTimeout(showResetJenny,4000);}
+function resetVoyage(){if(solved)return;window.dispatchEvent(new Event('voyage-reset'));try{for(const storage of [localStorage,sessionStorage]){for(const key of ['7c-overworld-position-v02','7c-position','7c-visited','7c-nick-visits','7c-piracy-complete','7c-seven-isles-complete','kidd-debrief','7c-turing-arrival','7c-turing-compass-complete','7c-skinner-ledger-v01','7c-generatia-complete','7c-royal-harbor-complete','7c-far-shores-complete','7c-moby-cue-pending','7c-rob-progress','7c-rob-departed','7c-guitar-enabled','7c-guitar-time','7c-music-track',...spriteSpecs.map(s=>cuePrefix+s.slug)])storage.removeItem(key);}}catch{puzzleError.textContent='Could not clear saved voyage data. Please check browser storage permissions.';return;}window.VoyageMusic?.sync();solved=true;resetStage='unlock';dialBox.querySelectorAll('button').forEach(button=>button.disabled=true);document.querySelector('#puzzle-close').disabled=true;document.querySelector('#reset-done').disabled=true;stopSea();stopCues();stopNickEffects();audio.pause();if(soundOn){compassUnlock.currentTime=0;resetTimer=setTimeout(showResetJenny,12000);compassUnlock.play().catch(()=>{clearTimeout(resetTimer);resetTimer=setTimeout(showResetJenny,4000);});}else resetTimer=setTimeout(showResetJenny,4000);}
 
 document.querySelector('a[href="dive-deeper.html"]').addEventListener('click',()=>{if(!readFlag(cuePrefix+'moby'))writeFlag('7c-moby-cue-pending')});
 document.querySelector('#mystery-compass').addEventListener('click',e=>{e.preventDefault();openPuzzle();});document.querySelector('#puzzle-close').onclick=()=>{if(!solved)puzzle.close();};document.querySelector('#reset-done').onclick=finishReset;puzzle.addEventListener('cancel',e=>{if(solved&&resetStage!=='done')e.preventDefault();});puzzle.addEventListener('close',stopCompassAudio);window.addEventListener('pagehide',stopCompassAudio);
@@ -355,21 +355,24 @@ function showLog(code,restore){
    logText('strong','This browser · '+(bits.split('1').length-1)+'/7 complete');
    const list=logText('ol','');
    names.forEach((name,i)=>{const item=document.createElement('li');item.textContent=name+' · '+(bits[i]==='1'?'Complete':'Pending');list.append(item)});
-   logText('small','Earned hours and Deep Dive status await a district record check. Guided earns 1 hour at 7/7. Explorer earns 3 total after the subsequent form.');
-   logText('p','Local progress only. Open the Log to see saved stops, earned hours and Deep Dive status. Choose Save there to sync this snapshot. Repeat after new stops and before resetting.');
+   logText('p','Once you enroll, each Complete button saves your progress on this browser and sends it to the Captain’s Log automatically.');
+   logText('p',bits==='1111111'?'All seven stops are complete here. Check your district record to confirm credit and see your Deep Dive status.':'Check your district record to see which stops have saved. If any are missing, choose Save there.');
+   logText('small','Guided earns 1 hour for seven saved stops. Explorer earns 3 hours total after you complete the Deep Dive form.');
   }
-  logText('p','Sign in to Google with your @dpsnc.net account. If access fails, switch accounts and retry here. Free exploration needs no sign-in.');
+  if(papers)logText('p','Sign in to Google with your @dpsnc.net account. If access fails, switch accounts and retry here. Free exploration needs no sign-in.');
+  else logText('p','Use your @dpsnc.net account to enroll or check your record. You can explore without signing in.');
   if(/^https:\/\/script\.google\.com\/(?:a\/macros\/dpsnc\.net|macros)\/s\/[\w-]+\/exec$/.test(registryURL)){
    loglink.href=papers?registryURL+'?view=papers':progressURL(bits);
-   loglink.target='_blank';loglink.hidden=false;loglink.textContent=papers?'Open my certificates ↗':'Review and sync ↗';
-   logText('small','If the Log fails to open, retry later. Only the district record confirms credit.');
+   loglink.target='_blank';loglink.hidden=false;loglink.textContent=papers?'Open my certificates ↗':'Check my district record ↗';
+   if(!papers&&bits==='1111111')logText('small','If any stops are missing, choose Save in the Log before resetting.');
+   if(papers)logText('small','If the Log fails to open, retry later. Only the district record confirms credit.');
   }else logText('strong','District Log connection pending setup. Continue exploring locally.');
  }else{
   title.textContent='Having a wee bit of trouble finding yer sea legs, are ye?';
   for(const [topic,answer] of [
    ['Finding your way','Choose a port on the map or Consult Cap’n Rob for the next stop. Finish the first six to open Far Shores.'],
    ['Resuming your voyage','Select Resume Voyage on this browser. On another device, use STA X TUS and bring saved completions back from the Log.'],
-   ['Earning credit','Use STA X TUS to enroll and save. Seven stops earn one Guided hour. Explorer adds a subsequent Deep Dive Google Form for three hours total. The form is forthcoming. PAP X ERS checks eligibility.'],
+   ['Earning credit','Use STA X TUS to enroll. Completed stops then save automatically. If a save fails, use Save Progress on the map. Seven stops earn one Guided hour. Explorer adds a subsequent Deep Dive Google Form for three hours total. The form is forthcoming. PAP X ERS checks eligibility.'],
    ['Technical trouble','Turn Sound on and check the tab and device volume. Allow browser storage. If syncing fails, keep local progress, check your DPS account and retry STA X TUS.'],
    ['Contact Madd Matt','Reply to your PD invitation or contact Madd Matt through the DSA Library Media Center. Include the port, device and error message.']
   ]){
@@ -405,4 +408,65 @@ if(incoming){
  history.replaceState(null,'',location.pathname+location.search);
  showLog('restore',incoming[1]);
 }
-</script></body></html>
+</script><script>
+(()=>{
+ const notice=document.createElement('div');
+ notice.setAttribute('role','status');
+ notice.style.cssText='text-align:center;background:#103d47;color:#fff3d0;padding:5px 8px;font:16px Georgia,serif';
+ notice.hidden=true;
+ document.querySelector('#status').after(notice);
+ let cancel=()=>{};
+ function reset(){
+  cancel();notice.hidden=true;
+  for(let i=0;i<7;i++)sessionStorage.removeItem('7c-sync-'+i);
+ }
+ window.addEventListener('voyage-reset',reset);
+ function start(){
+  cancel();
+  if(previewSprites||window!==top)return;
+  let bits;
+  try{bits=[...robProgress(true)].map((b,i)=>b==='1'&&sessionStorage.getItem('7c-sync-'+i)==='1'?'1':'0').join('')}catch{return}
+  if(!bits.includes('1'))return;
+  notice.hidden=false;
+  notice.textContent='Saved on this browser. Checking the Captain’s Log…';
+  const frame=document.createElement('iframe');
+  frame.hidden=true;frame.title='Captain’s Log sync';
+  const ticket=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+  let peer=null,origin='';
+  const timer=setTimeout(()=>finish('failed'),25000);
+  cancel=()=>{clearTimeout(timer);removeEventListener('message',receive);frame.remove()};
+  function finish(state){
+   cancel();
+   const ok=state==='saved'||state==='earned';
+   if(ok||state==='guest')try{[...bits].forEach((b,i)=>{if(b==='1')sessionStorage.removeItem('7c-sync-'+i)})}catch{}
+   notice.textContent=ok?'Saved to your Captain’s Log. ':state==='guest'?'Saved on this browser. To earn credit, choose Save Progress and enroll. ':'Saved on this browser. Captain’s Log sync unconfirmed. ';
+   if(state==='earned'||!ok){
+    const link=document.createElement('a');
+    link.href=ok?registryURL+'?view=papers':progressURL(robProgress(true));
+    link.target='_blank';link.rel='noopener noreferrer';link.style.color='#ffe29e';
+    link.textContent=ok?'View certificate ↗':'Save Progress ↗';notice.append(link);
+   }
+   if(!ok&&state!=='guest'){
+    const retry=document.createElement('button');retry.textContent='Retry';retry.onclick=start;notice.append(' ',retry);
+   }
+  }
+  function receive(e){
+   if(e.data?.ticket!==ticket||!/^https:\/\/(?:script\.google\.com|[a-z0-9-]+\.googleusercontent\.com)$/.test(e.origin))return;
+   if(!peer&&e.data.state==='ready'){
+    let w=e.source;
+    try{while(w&&w!==top&&w!==frame.contentWindow)w=w.parent}catch{return}
+    if(w!==frame.contentWindow)return;
+    peer=e.source;origin=e.origin;
+    peer.postMessage({ticket,mask:'v'+bits},origin);
+   }else if(peer&&e.source===peer&&e.origin===origin&&['guest','saved','earned','failed'].includes(e.data.state))finish(e.data.state);
+  }
+  addEventListener('message',receive);
+  frame.src=registryURL+'?view=sync&ticket='+ticket;
+  document.body.append(frame);
+ }
+ addEventListener('pagehide',()=>cancel());
+ addEventListener('pageshow',e=>{if(e.persisted)start()});
+ start();
+})();
+</script>
+</body></html>
