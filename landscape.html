@@ -32,7 +32,7 @@ main{padding-block:14px}header{margin-bottom:14px}h1{font-size:38px}
 <div class="scene" data-scene="1" hidden><h2>Two minutes to fortune</h2><div class="race-clock">2:00</div><div class="seas"><span>Fair Winds<br>20 sec</span><span>Choppy Waters<br>25 sec</span><span>Rough Seas<br>30 sec</span><span>Maelstrom<br>45 sec</span></div><p>Answer as many questions as you can. The seas grow rougher as the voyage progresses.</p></div>
 <div class="scene" data-scene="2" hidden><h2>Davy Jones’s EZ Button</h2><div class="ez-demo" id="demo-ez">EZ BUTTON</div><div id="demo-answer" hidden><div class="answer-demo">AI suggestion: B</div><p>Submit the suggested answer directly, or choose your own answer.</p></div><div id="demo-recharge" hidden><div class="recharge"><span id="recharge-fill"></span></div><p>After submitting a question on which you used EZ, wait three seconds to use it again. Keep answering in the meantime.</p></div></div>
 <div class="scene" data-scene="3" hidden><h2>The Reckoning</h2><div class="score-stack"><div class="rule" data-score="39" hidden><strong>+1 doubloon</strong><p>Every answer submitted, right or wrong.</p></div><div class="rule" data-score="42" hidden><strong class="loss">−2 doubloons</strong><p>Every incorrect answer.</p></div><div class="rule" data-score="44" hidden><strong class="loss">−2 extra</strong><p>Incorrect answer submitted directly with EZ.</p></div></div><p id="victory" hidden class="question">Most doubloons wins!</p></div>
-<div class="scene" data-scene="4" hidden><h2>ALL ABOARD!</h2><div class="summary-rules"><p><b>2 minutes</b> · Four increasingly difficult seas</p><p><b>EZ:</b> AI suggestion; three-second recharge after submission.</p><p><b>+1</b> each answer · <b>−2</b> incorrect · <b>−2 extra</b> incorrect direct EZ submission.</p><p>Most doubloons wins.</p></div><p class="question">After the final standings, choose Reflect with Kidd.</p><button id="return-island" class="primary">ALL ABOARD!</button></div>
+<div class="scene" data-scene="4" hidden><h2>ALL ABOARD!</h2><div class="summary-rules"><p><b>2 minutes</b> · Four increasingly difficult seas</p><p><b>EZ:</b> AI suggestion; three-second recharge after submission.</p><p><b>+1</b> each answer · <b>−2</b> incorrect · <b>−2 extra</b> incorrect direct EZ submission.</p><p>Most doubloons wins.</p></div><p class="question">The game opens in a new tab. After the race, return here to reflect.</p><button id="return-island" class="primary">ALL ABOARD!</button><button class="primary" id="to-reflection" hidden>Reflect with Kidd →</button></div>
 </div></div><div id="brief-progress" class="brief-progress" role="progressbar" aria-label="Briefing progress" aria-valuemin="0" aria-valuemax="57" aria-valuenow="0"><span></span></div><div class="actions brief-controls"><button id="brief-audio" data-voice>Play Kidd’s briefing</button><button id="show-rules">Show all rules</button><button id="close-brief">Return to Island</button></div><p id="brief-status" class="quiet status" role="status"></p><audio id="brief-voice" preload="auto" src="Media/Characters/Voice/kidd-briefing.mp3"></audio></section><div id="debrief" hidden><section class="panel"><div class="eyebrow">02 · Reflect</div><h2>How much thinking did we do?</h2><p>Review the game's Cognitive Cost results. The EZ Button simulated an assistant that was initially reliable and became less reliable as competitors progressed. The game was designed to create pressure to accept answers quickly; its accuracy curve is a gameplay choice, rather than a measurement of actual AI reliability.</p><ul><li>When did you first use the EZ Button? What motivated you?</li><li>How often did you evaluate the answers before submitting them?</li><li>Did your willingness to trust the assistant change as the race progressed?</li></ul><p class="question">When we ask AI to do our thinking, are we extending our cognitive capacity or surrendering it?</p><button class="primary" id="next">Explore the three systems →</button></section><section hidden class="panel" id="discover"><div class="eyebrow">03 · Discover</div><h2>Thinking, Fast, Slow, and Artificial</h2><p>Shaw and Nave propose a Tri-System Theory that extends the familiar distinction between fast and deliberate thinking to include external AI assistance.</p><div class="systems"><div><strong>System 1</strong><p>Fast, intuitive human judgment.</p></div><div><strong>System 2</strong><p>Deliberate, effortful human reasoning.</p></div><div><strong>System 3</strong><p>External AI-generated reasoning and answers.</p></div></div><p><strong>Cognitive offloading:</strong> Delegating cognitive work while retaining oversight and judgment.</p><p><strong>Cognitive surrender:</strong> Accepting the machine's judgment without adequate independent evaluation.</p><p>Our challenge as educators is to help students make deliberate choices about which cognitive work to delegate and which capacities they need to build themselves.</p></section><footer hidden><button id="review">Back to reflection</button> <button onclick="finishIsland()">Complete Kidd’s Island</button></footer></div><a class="deep-link" href="Kidd-Deep-Dive.html" aria-label="Deep Dive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5c2 2 4 2 6 0s4-2 6 0 4 2 6 0M3 10c2 2 4 2 6 0s4-2 6 0 4 2 6 0M12 13v8m-4-4 4 4 4-4"/></svg>DEEP DIVE</a></main><script>const d=document.querySelector('#debrief'),discover=document.querySelector('#discover');
 const tripKey='kidd.pending',coaster='https://captain-kidd-cognitive-coaster.onrender.com/';
 let returned=false,mode;
@@ -73,14 +73,60 @@ document.querySelectorAll('.game-launch').forEach(link=>link.addEventListener('c
 function away(){if(!active||summary)return;seenAway=true;if(!voice.paused||pending){++attempt;voice.pause();pending=true;audioButton.textContent=voice.currentTime>0?'Resume briefing':'Play Kidd’s briefing';}}
 function back(){if(active&&pending&&seenAway&&!document.hidden)playBrief();}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)away();else back();});window.addEventListener('pageshow',back);
-document.getElementById('return-island').onclick=()=>{
- if(!active||!mode)return;
+const boardButton=document.getElementById('return-island');
+const reflectButton=document.getElementById('to-reflection');
+let gameTab=null;
+const leaveBrief=document.getElementById('close-brief');
+function enterReflection(){
+ if(!returned)return;
+ closeBrief();
+ history.replaceState({kiddReturned:true},'',location.href);
+ sessionStorage.removeItem(tripKey);
+ reflectPage(false);
+}
+reflectButton.onclick=enterReflection;
+window.addEventListener('message',event=>{
+ if(event.origin!==new URL(coaster).origin || !event.source || !event.data?.ticket)return;
+ const {ticket,type}=event.data;
+ if(ticket!==sessionStorage.getItem(tripKey) || !['kidd-ended','kidd-reflect'].includes(type))return;
+ if(!returned){
+  returned=true;
+  history.replaceState({kiddReturned:true},'',location.href);
+  if(active){
+   showSummary();
+   boardButton.hidden=true;
+   reflectButton.hidden=false;
+   document.getElementById('close-brief').hidden=true;
+   document.querySelector('[data-scene="4"] .question').textContent='Race complete! Ready to reflect?';
+  }else enterReflection();
+ }
+ if(type==='kidd-reflect'){
+  enterReflection();
+  event.source.postMessage({type:'kidd-received',ticket},event.origin);
+ }
+});
+boardButton.onclick=()=>{
+ if(!active||!mode||returned)return;
+ if(gameTab&&!gameTab.closed){gameTab.focus();return}
  const ticket=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
  try{sessionStorage.setItem(tripKey,ticket)}
  catch{status.textContent='Allow site storage to return to your reflection.';return}
- stopVoice();
- location.assign(coaster+(mode==='host'?'host':'')+'#kidd='+ticket);
+ showSummary();
+ const url=coaster+(mode==='host'?'host':'')+'#kidd='+ticket;
+ gameTab=window.open(url,'_blank');
+ if(!gameTab){status.textContent='Allow pop-ups for this site, then try again.';return}
+ leaveBrief.hidden=true;
+ boardButton.textContent='RETURN TO GAME';
+ status.textContent='Finish the race in the game tab to unlock reflection here.';
 };
+setInterval(()=>{
+ if(gameTab && gameTab.closed && !returned){
+  gameTab=null;
+  leaveBrief.hidden=false;
+  boardButton.textContent=mode==='host'?'OPEN HOST ROOM':'ALL ABOARD!';
+  if(active)status.textContent='No finish received. Reopen the game to try again.';
+ }
+},750);
 syncBrief(0);
 const receipt=location.hash.match(/^#kidd-result=([a-f0-9]{32})$/);
 if(receipt){
