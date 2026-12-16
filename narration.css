@@ -1,0 +1,30 @@
+button.voice-toggle[hidden],.voice-replaced{display:none!important}
+button.voice-toggle{min-width:5.2em;cursor:pointer}
+button.voice-toggle:focus-visible,button[data-voice]:focus-visible{outline:3px solid #ffda75;outline-offset:2px}
+#gate-pause{grid-column:1/-1}
+#reset-reply button.voice-toggle{margin:4px}
+#inlineTitle .voice-toggle,.voice h3 .voice-toggle{font:bold 15px Georgia,serif;background:#f4dfae;color:#173c45;border:1px solid #b59a59;border-radius:5px;padding:4px 9px;margin-left:10px}
+/* Keep the transport within the stage on laptop displays. Do not clip transcripts. */
+@media (min-width:960px) and (max-height:900px){
+ main:has(.tools .voice-toggle,.tools #play[data-voice],#jenny-pause,#finale:not([hidden])){
+   padding:8px 14px 10px;max-width:min(1380px,calc(220dvh - 405px))
+ }
+ main:has(#jenny-pause){max-width:min(1280px,calc(218dvh - 405px))}
+ main:has(#finale:not([hidden])){max-width:min(1080px,calc(177dvh - 305px))}
+ main:has(.tools .voice-toggle,.tools #play[data-voice],#jenny-pause,#finale:not([hidden])) header{margin-bottom:6px}
+ main:has(.tools .voice-toggle,.tools #play[data-voice],#jenny-pause,#finale:not([hidden])) h1{margin:0;font-size:clamp(25px,4dvh,34px)}
+ .panel:has(.tools .voice-toggle,.tools #play[data-voice]),#tour{padding:10px}
+ .panel:has(.tools .voice-toggle,.tools #play[data-voice]) .progress,#tour .progress{margin:6px 0}
+ .panel:has(.tools .voice-toggle,.tools #play[data-voice]) .tools{margin-top:4px}
+ .panel:has(.tools .voice-toggle,.tools #play[data-voice]) .tools button{font-size:14px}
+ .panel:has(.tools .voice-toggle,.tools #play[data-voice]) .status:empty,#tour .status:empty{margin:0;min-height:0}
+ .no-portrait:has(#claude-pause) .screen{max-height:calc(100dvh - 213px);margin:auto}
+ main:has(.tools .voice-toggle,.tools #play[data-voice],#jenny-pause) .deep-link{bottom:7px;right:9px;padding:6px 10px;font-size:13px}
+ #finalStatus,#finale nav{margin:5px auto}
+}
+@media(min-width:960px) and (max-height:900px){
+ body main:has(#finale:not([hidden])) #finale{max-width:min(1080px,calc(177dvh - 390px))}
+ body.brief-active main:has(#brief-audio[data-voice]){padding-bottom:8px}
+ body.brief-active main:has(#brief-audio[data-voice]) header{margin-bottom:5px}
+ .no-portrait:has(#claude-pause) .screen{width:min(100%,calc(177dvh - 445px))}
+}
