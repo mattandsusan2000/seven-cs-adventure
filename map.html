@@ -85,6 +85,80 @@ function readFlag(key){try{return localStorage.getItem(key)==='1'}catch{return f
 function writeFlag(key){try{localStorage.setItem(key,'1')}catch{}}
 function playCue(path,entry,offset=0){if(!soundOn||previewSprites)return;const effect=new Audio(path);effect.preload='auto';entry.effect=effect;cueAudio.add(effect);const release=()=>cueAudio.delete(effect);effect.addEventListener('ended',release,{once:true});effect.addEventListener('error',release,{once:true});entry.audioTimer=setTimeout(()=>{if(soundOn)effect.play().catch(release);else release()},Math.max(0,offset));}
 function stopCues(){for(const entry of mountedSprites.values()){clearTimeout(entry.audioTimer);if(entry.effect)entry.effect.pause()}cueAudio.clear()}
+// Animate only the pennants and surf. All coordinates are local to the illustration.
+function seaBreeze(group,large){
+ const ns='http://www.w3.org/2000/svg';
+ const add=(tag,attrs,parent=group)=>{
+  const el=document.createElementNS(ns,tag);
+  for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+  parent.append(el);return el;
+ };
+ const flags=Array.from(group.children).filter(e=>e.localName==='g');
+ const pref=matchMedia('(prefers-reduced-motion: reduce)');
+ 
+ const layer=add('g',{'pointer-events':'none'});
+ group.insertBefore(layer,flags[0]);
+ const surf=large?[
+ 'M302 221 Q292 246 423 270 T701 278 Q818 262 819 227',
+ 'M871 219 Q866 259 1170 261 T1450 224',
+ 'M27 472 Q27 511 165 553 T398 545 Q527 516 508 480',
+ 'M548 537 Q532 578 712 626 Q835 695 1012 609 Q1143 572 1131 546',
+ 'M1136 474 Q1131 519 1330 550 T1637 474',
+ 'M202 778 Q183 831 393 856 Q491 919 680 842 Q780 810 756 782',
+ 'M888 785 Q876 844 1130 873 Q1260 932 1400 843 Q1501 810 1461 780'
+ ]:[
+ 'M110 109 Q105 125 173 131 T236 112','M245 111 Q241 123 296 126 T353 111',
+ 'M58 184 Q55 204 111 208 T176 188','M179 192 Q177 208 225 218 T306 191',
+ 'M303 187 Q308 207 363 210 T428 187','M89 251 Q80 269 150 283 T232 254',
+ 'M245 255 Q234 271 305 283 T393 255'
+ ];
+ const loops=[];
+ const animate=(e,frames,period,phase)=>loops.push([e,frames,{duration:period,delay:-phase,iterations:Infinity}]);
+ surf.forEach((d,i)=>{
+  for(let k=0;k<2;k++){
+   const arc=add('path',{d,fill:'none',stroke:k?'#5beeff':'#fffdec','stroke-linecap':'round','stroke-width':large?4.8:1.85,pathLength:100,'stroke-dasharray':'4 3 1 9 8 12 3 6 1 13 6 5 2 7 4 16',opacity:0},layer);
+   animate(arc,[{opacity:0,strokeDashoffset:'0',transform:'translateY('+(k?(large?6:2):0)+'px)'},{opacity:k?.68:.99,offset:.38},{opacity:0,strokeDashoffset:'-26',transform:'translateY('+(large?14:5)+'px)'}],2450+(i%4)*280,970*i+1300*k);
+  }
+ });
+ flags.forEach((flag,i)=>{
+  const paths=Array.from(flag.children),face=paths[3];
+  const icon=add('g',{},flag);
+  paths.slice(4,-1).forEach(el=>icon.append(el));
+  const period=2550+(i%4)*180,phase=i*643;
+  const shapes=[],emblems=[],lights=[];
+  const fold=add('path',{fill:'#b7ebff',opacity:0,'pointer-events':'none'},flag);
+  for(let frame=0;frame<=24;frame++){
+   const a=2*Math.PI*frame/24;
+   const point=(x,y)=>{
+    const u=(y-5)/55,v=(x-3)/46,angle=a-5*u-1.8*v;
+    return (x+u*(5+5.5*Math.sin(angle))).toFixed(2)+' '+(y+u*(2.8*Math.sin(angle+1.4)-1)).toFixed(2);
+   };
+   const outline=[[3,5],[49,5]];
+   for(let j=1;j<=10;j++)outline.push([49,5+4.4*j]);
+   outline.push([26,60],[3,49]);
+   for(let j=9;j>0;j--)outline.push([3,5+4.4*j]);
+   shapes.push({d:'path("M'+outline.map(p=>point(...p)).join(' L')+' Z")'});
+   const [dx,dy]=point(26,28).split(' ').map(Number);
+   emblems.push({transform:'translate('+(dx-26)+'px,'+(dy-28)+'px) skewX('+(-8*Math.cos(a-3))+'deg)'});
+   const x=23+10*Math.sin(a);
+   lights.push({d:'path("M'+point(x,8)+' L'+point(x+10,8)+' L'+point(x+6,47)+' L'+point(x-7,46)+' Z")',opacity:.07+.065*Math.cos(a)});
+  }
+  icon.style.transformOrigin='26px 28px';
+  for(const p of [paths[2],face])animate(p,shapes,period,phase);
+  animate(icon,emblems,period,phase);animate(fold,lights,period,phase);
+ });
+ let running=[];
+ function update(){
+  running.forEach(a=>a.cancel());running=[];
+  if(!pref.matches)running=loops.map(([el,frames,options])=>el.animate(frames,options));
+ }
+ update();
+ const change=()=>{if(group.isConnected)update()};
+ pref.addEventListener('change',change);
+ return ()=>{pref.removeEventListener('change',change);running.forEach(a=>a.cancel())};
+}
+
+seaBreeze(document.getElementById('updated-isles'),false);
 const islesGlow='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0ODAiIGhlaWdodD0iMzUwIj48cGF0aCBmaWxsPSIjZmZmYWQzIiBzdHJva2U9IiNlN2E3MmUiIHN0cm9rZS13aWR0aD0iMC43IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNzIgNTQpIiBkPSJNMC03TDEuNi0xLjYgNiAwIDEuNiAxLjYgMCA3IC0xLjYgMS42IC02IDAgLTEuNi0xLjZaIi8+PHBhdGggZmlsbD0iI2ZmZmFkMyIgc3Ryb2tlPSIjZTdhNzJlIiBzdHJva2Utd2lkdGg9IjAuNyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzEwIDcwKSIgZD0iTTAtN0wxLjYtMS42IDYgMCAxLjYgMS42IDAgNyAtMS42IDEuNiAtNiAwIC0xLjYtMS42WiIvPjxwYXRoIGZpbGw9IiNmZmZhZDMiIHN0cm9rZT0iI2U3YTcyZSIgc3Ryb2tlLXdpZHRoPSIwLjciIHRyYW5zZm9ybT0idHJhbnNsYXRlKDcyIDE0NSkiIGQ9Ik0wLTdMMS42LTEuNiA2IDAgMS42IDEuNiAwIDcgLTEuNiAxLjYgLTYgMCAtMS42LTEuNloiLz48cGF0aCBmaWxsPSIjZmZmYWQzIiBzdHJva2U9IiNlN2E3MmUiIHN0cm9rZS13aWR0aD0iMC43IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNjMgMTQzKSIgZD0iTTAtN0wxLjYtMS42IDYgMCAxLjYgMS42IDAgNyAtMS42IDEuNiAtNiAwIC0xLjYtMS42WiIvPjxwYXRoIGZpbGw9IiNmZmZhZDMiIHN0cm9rZT0iI2U3YTcyZSIgc3Ryb2tlLXdpZHRoPSIwLjciIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE4NSAxNDYpIiBkPSJNMC03TDEuNi0xLjYgNiAwIDEuNiAxLjYgMCA3IC0xLjYgMS42IC02IDAgLTEuNi0xLjZaIi8+PHBhdGggZmlsbD0iI2ZmZmFkMyIgc3Ryb2tlPSIjZTdhNzJlIiBzdHJva2Utd2lkdGg9IjAuNyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTQgMjE0KSIgZD0iTTAtN0wxLjYtMS42IDYgMCAxLjYgMS42IDAgNyAtMS42IDEuNiAtNiAwIC0xLjYtMS42WiIvPjxwYXRoIGZpbGw9IiNmZmZhZDMiIHN0cm9rZT0iI2U3YTcyZSIgc3Ryb2tlLXdpZHRoPSIwLjciIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM2OSAyMTQpIiBkPSJNMC03TDEuNi0xLjYgNiAwIDEuNiAxLjYgMCA3IC0xLjYgMS42IC02IDAgLTEuNi0xLjZaIi8+PC9zdmc+';
 const islesSpec=spriteSpecs.find(s=>s.slug==='seven-isles');
 islesSpec.static=islesGlow;
