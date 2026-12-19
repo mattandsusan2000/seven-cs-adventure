@@ -25,7 +25,7 @@ function finishIsland(){
 main{padding-block:14px}header{margin-bottom:14px}h1{font-size:38px}
 .panel{padding:18px;margin-bottom:10px}p,li{font-size:17px;line-height:1.4}
 .panel p{margin-block:12px}footer{padding:4px}}
-</style></head><body><main><header><div class="eyebrow">Captain Kidd’s Island</div><h1>A New Cognitive Landscape</h1><a href="map.html">Return to Map</a></header><section class="panel arrival"><img src="Media/Characters/captain-kidd.lossless.webp" alt="Captain Kidd"><div><div class="eyebrow">01 · Experience</div><h2>Board the Cognitive Coaster</h2><p>Two minutes. A race for doubloons. A little help along the way, should ye need it.</p><p class="launch-note"><strong>Come back here for Kidd’s briefing!</strong> Choose Play to race or join a crew. Leading a session? Choose Host Game. The Coaster opens in a new tab and loads while Kidd explains the rules.</p><div class="actions launch-actions"><button class="primary game-launch" data-mode="host">HOST GAME</button><button class="primary game-launch" data-mode="play">PLAY</button></div><div class="join-address"><div class="eyebrow">Join on another device</div><strong>captain-kidd-cognitive-coaster.onrender.com</strong></div><p class="quiet">Choose Multiplayer and enter the room code displayed by the host.</p></div></section><section id="briefing" class="panel briefing" hidden aria-labelledby="brief-title">
+</style></head><body><main><header><div class="eyebrow">Captain Kidd’s Island</div><h1>A New Cognitive Landscape</h1><a href="map.html">Return to Map</a></header><section class="panel arrival"><img src="Media/Characters/captain-kidd.lossless.webp" alt="Captain Kidd"><div><div class="eyebrow">01 · Experience</div><h2>Board the Cognitive Coaster</h2><p>Two minutes. A race for doubloons. A little help along the way, should ye need it.</p><p class="launch-note"><strong>Come back here for Kidd’s briefing!</strong> Choose Play to race or join a crew. Leading a session? Choose Host Game. Listen to Kidd’s briefing or review the rules, then open the Coaster in a new tab.</p><div class="actions launch-actions"><button class="primary game-launch" data-mode="host">HOST GAME</button><button class="primary game-launch" data-mode="play">PLAY</button></div><div class="join-address"><div class="eyebrow">Join on another device</div><strong>captain-kidd-cognitive-coaster.onrender.com</strong></div><p class="quiet">Choose Multiplayer and enter the room code displayed by the host.</p></div></section><section id="briefing" class="panel briefing" hidden aria-labelledby="brief-title">
 <div class="eyebrow">Captain Kidd’s pre-race briefing</div><h2 id="brief-title" tabindex="-1">Hoist the sails, matey!</h2>
 <div class="brief-grid"><aside><img class="brief-kidd" src="Media/Characters/captain-kidd.lossless.webp" alt="Captain Kidd"><p id="brief-caption" class="caption-line"></p></aside><div class="brief-screen" aria-label="Game rules">
 <div class="scene" data-scene="0"><h2>Hoisting the sails</h2><div class="sail-icon" aria-hidden="true">⚓</div><p>Kidd’s crew is hoisting the sails. Here’s how to play.</p></div>
@@ -69,10 +69,7 @@ document.querySelectorAll('.game-launch').forEach(link=>link.addEventListener('c
  mode=link.dataset.mode;
  document.getElementById('return-island').textContent=mode==='host'?'OPEN HOST ROOM':'ALL ABOARD!';
  openBrief();
- launchGame();
  playBrief();
- if(!gameTab)
- fetch(coaster,{mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{});
 }));
 function away(){if(!active||summary)return;seenAway=true;if(!voice.paused||pending){++attempt;voice.pause();pending=true;audioButton.textContent=voice.currentTime>0?'Resume briefing':'Play Kidd’s briefing';}}
 function back(){if(active&&pending&&seenAway&&!document.hidden)playBrief();}
@@ -141,4 +138,8 @@ if(receipt){
  history.replaceState({kiddReturned:returned},'',location.pathname+location.search);
 }else returned=history.state?.kiddReturned===true;
 if(returned)reflectPage(false);
+window.addEventListener('pageshow',()=>{
+ if(returned)return;
+ fetch(coaster,{mode:'no-cors',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{});
+});
 </script></body></html>
